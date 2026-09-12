@@ -21,8 +21,8 @@
                       Si se omite, se usa un placeholder generado
                       con CSS (gradiente + monograma) — reemplázalo
                       cuando tengas el asset final.
-       size       -> (opcional) "sm" | "md" | "lg" — controla el
-                      diámetro de la esfera dentro del cluster.
+     Todas las esferas se dibujan del mismo tamaño, acomodadas en
+     rombo (ver layoutDiamond más abajo) — no hay campo de tamaño.
      ======================================================= */
   const PROJECTS = [
     // ---- Collaborations ----
@@ -34,34 +34,33 @@
       category: "collab",
       tag: "Campaña automotriz",
       href: "#",
-      size: "lg",
       image: "assets/img/projects/seat-arona.jpg",
       imageWebp: "assets/img/projects/seat-arona.webp",
     },
     { title: "Nissan", category: "collab", tag: "Dirección de arte", href: "#" },
 
     // ---- Brand Development ----
-    { title: "Reinmex", category: "brand", tag: "Identidad de marca", href: "#", size: "lg" },
+    { title: "Reinmex", category: "brand", tag: "Identidad de marca", href: "#" },
     { title: "Agro", category: "brand", tag: "Naming & branding", href: "#" },
     { title: "Cactus Feliz", category: "brand", tag: "Identidad visual", href: "#" },
     { title: "Mostaza", category: "brand", tag: "Lettering & marca", href: "#" },
     { title: "NieBest", category: "brand", tag: "Logotipo", href: "#" },
-    { title: "Trap Cars", category: "brand", tag: "Branding automotriz", href: "#", size: "sm" },
-    { title: "Hidrotec", category: "brand", tag: "Identidad corporativa", href: "#", size: "sm" },
+    { title: "Trap Cars", category: "brand", tag: "Branding automotriz", href: "#" },
+    { title: "Hidrotec", category: "brand", tag: "Identidad corporativa", href: "#" },
 
     // ---- Collaborations (cont.) ----
     { title: "Mitsubishi Motors", category: "collab", tag: "Campaña", href: "#" },
     { title: "Movimiento Ciudadano", category: "collab", tag: "Comunicación gráfica", href: "#" },
     { title: "Gobierno de Tlaquepaque", category: "collab", tag: "Campaña institucional", href: "#" },
-    { title: "Porter", category: "collab", tag: "Colaboración de marca", href: "#", size: "sm" },
-    { title: "Cuarto de Kilo", category: "collab", tag: "Colaboración creativa", href: "#", size: "sm" },
+    { title: "Porter", category: "collab", tag: "Colaboración de marca", href: "#" },
+    { title: "Cuarto de Kilo", category: "collab", tag: "Colaboración creativa", href: "#" },
 
     // ---- Random Projects ----
     { title: "Velada Cultural", category: "random", tag: "Proyecto editorial", href: "#" },
     { title: "Consume Local", category: "random", tag: "Campaña social", href: "#" },
-    { title: "Vota Unidos", category: "random", tag: "Diseño de campaña", href: "#", size: "sm" },
+    { title: "Vota Unidos", category: "random", tag: "Diseño de campaña", href: "#" },
     // PLACEHOLDER — duplica este bloque para sumar tus propios proyectos random:
-    { title: "Proyecto Random 01", category: "random", tag: "Reemplaza este proyecto", href: "#", size: "sm" },
+    { title: "Proyecto Random 01", category: "random", tag: "Reemplaza este proyecto", href: "#" },
     { title: "Proyecto Random 02", category: "random", tag: "Reemplaza este proyecto", href: "#" },
   ];
 
@@ -90,10 +89,8 @@
   }
 
   function buildProjectCard(project, index) {
-    // NOTE: the <li> (not the inner <a>) must carry the size-* class —
-    // it's the flex item the bubble diameter (--size) is set on.
     const li = document.createElement("li");
-    li.className = `project-card${project.size ? ` size-${project.size}` : ""}`;
+    li.className = "project-card";
     li.dataset.category = project.category;
     li.setAttribute("data-reveal", "");
     li.style.setProperty("--reveal-delay", index % 8);
@@ -159,6 +156,77 @@
   }
 
   /* =======================================================
+     Diamond layout — arranges N same-size circles into a
+     rhombus (row counts 1,2,3…peak…3,2,1), like the "Random
+     Projects" page of the source book. Positions are expressed
+     as unitless --cx/--cy row-pitch multiples; the actual pixel
+     math lives in CSS (var(--bubble-d) etc.) so this only ever
+     needs to run again when the visible item count changes
+     (initial render, or a filter switch) — never on resize.
+     ======================================================= */
+  function diamondRowCounts(n) {
+    if (n <= 0) return [];
+    const peak = Math.max(1, Math.floor(Math.sqrt(n)));
+    const rows = [];
+    for (let i = 1; i <= peak; i++) rows.push(i);
+    for (let i = peak - 1; i >= 1; i--) rows.push(i);
+
+    // Distribute whatever's left over from the perfect peak*peak
+    // diamond by thickening rows outward from the centre, so the
+    // shape stays symmetric and strictly non-increasing either side.
+    let remainder = n - peak * peak;
+    const mid = peak - 1;
+    let radius = 0;
+    while (remainder > 0 && radius <= mid + 1) {
+      if (radius === 0) {
+        rows[mid] += 1;
+        remainder -= 1;
+      } else {
+        const left = mid - radius;
+        const right = mid + radius;
+        if (left >= 0 && remainder > 0) { rows[left] += 1; remainder -= 1; }
+        if (right < rows.length && remainder > 0) { rows[right] += 1; remainder -= 1; }
+      }
+      radius += 1;
+    }
+    return rows;
+  }
+
+  function layoutDiamond(count) {
+    const HEX_PITCH = 0.866; // sqrt(3)/2 — vertical spacing for rows offset by half a circle
+    const rowCounts = diamondRowCounts(count);
+    const peak = rowCounts.reduce((max, c) => Math.max(max, c), 1);
+    const positions = [];
+    let cy = 0;
+    rowCounts.forEach((rowCount, rowIndex) => {
+      if (rowIndex > 0) {
+        const prevCount = rowCounts[rowIndex - 1];
+        const isOffset = Math.abs(rowCount - prevCount) % 2 === 1;
+        cy += isOffset ? HEX_PITCH : 1;
+      }
+      for (let col = 0; col < rowCount; col++) {
+        positions.push({ cx: col - (rowCount - 1) / 2, cy });
+      }
+    });
+    return { positions, peak, totalRows: cy + 1 };
+  }
+
+  function applyDiamondLayout(category) {
+    const grid = document.getElementById("projectGrid");
+    if (!grid) return;
+    const visible = Array.from(grid.querySelectorAll(".project-card")).filter(
+      (card) => category === "all" || card.dataset.category === category
+    );
+    const { positions, peak, totalRows } = layoutDiamond(visible.length);
+    visible.forEach((card, i) => {
+      card.style.setProperty("--cx", positions[i].cx);
+      card.style.setProperty("--cy", positions[i].cy);
+    });
+    grid.style.setProperty("--peak", peak);
+    grid.style.setProperty("--cluster-rows", totalRows);
+  }
+
+  /* =======================================================
      Portfolio filters
      ======================================================= */
   function setupFilters() {
@@ -179,6 +247,7 @@
           const show = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("is-hidden", !show);
         });
+        applyDiamondLayout(filter);
       });
     });
   }
@@ -489,6 +558,7 @@
      ======================================================= */
   document.addEventListener("DOMContentLoaded", () => {
     renderProjects();
+    applyDiamondLayout("all");
     setupFilters();
     setupPreloader();
     setupViewSwitching();

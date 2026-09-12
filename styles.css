@@ -657,41 +657,58 @@ body.is-loading{ overflow: hidden; }
 .filter-pill.is-active{ background: var(--lime); color: var(--lime-ink); }
 
 /* Bubble cluster — recreates the "Random Projects" sphere-cluster menu
-   from the CV/BOOK: an organic cluster of circular thumbnails, not a grid. */
+   from the CV/BOOK: same-size circles packed into a diamond/rhombus,
+   not a grid. Each card is placed with a translate() computed from
+   --cx/--cy (set per card by layoutDiamond() in script.js) so the
+   whole thing is pure CSS math off a single --bubble-d diameter —
+   resizing or refiltering never needs a JS re-measure pass. */
 .bubble-cluster{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(10px, 2vw, 22px);
-  max-width: 900px;
+  --bubble-gap: clamp(6px, 2cqw, 16px);
+  --bubble-d: min(150px, calc((100cqw - (var(--peak, 1) - 1) * var(--bubble-gap)) / var(--peak, 1)));
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 760px);
+  height: calc(var(--cluster-rows, 1) * (var(--bubble-d) + var(--bubble-gap)));
   margin-inline: auto;
   padding-block: 10px 6px;
 }
 
 .project-card{
-  --size: 132px;
-  position: relative;
-  width: var(--size);
-  height: var(--size);
-  flex: 0 0 auto;
+  position: absolute;
+  top: 0; left: 0;
+  width: var(--bubble-d);
+  height: var(--bubble-d);
+  transform:
+    translate(
+      calc(50cqw + var(--cx, 0) * (var(--bubble-d) + var(--bubble-gap)) - var(--bubble-d) / 2),
+      calc(var(--cy, 0) * (var(--bubble-d) + var(--bubble-gap)))
+    );
   will-change: transform;
 }
-.project-card.size-lg{ --size: clamp(140px, 15vw, 188px); }
-.project-card.size-md{ --size: clamp(108px, 11.5vw, 140px); }
-.project-card.size-sm{ --size: clamp(80px, 8.5vw, 104px); }
 .project-card.is-hidden{ display: none; }
 
-/* Loosely staggered vertical rhythm so the cluster reads as packed
-   spheres rather than a rigid grid — echoes the PDF's diamond layout
-   without depending on a fixed item count. */
-.project-card:nth-child(4n+1){ margin-block: 0 22px; }
-.project-card:nth-child(4n+2){ margin-block: 30px 0; }
-.project-card:nth-child(4n+3){ margin-block: 10px 12px; }
-.project-card:nth-child(4n+4){ margin-block: 20px 4px; }
-
 #projectGrid.bubble-cluster .project-card{
-  transition: transform .35s var(--ease-soft), opacity .8s var(--ease);
+  transition: transform .5s var(--ease-soft), opacity .8s var(--ease);
+}
+
+/* .project-card also carries [data-reveal] for its entrance fade —
+   that rule sets its own generic `transform: translateY(28px→0)`,
+   which at equal specificity would otherwise clobber the diamond
+   placement above. Redeclare here (class+attribute beats either
+   alone) folding the reveal offset into the same translate(). */
+.project-card[data-reveal]{
+  transform:
+    translate(
+      calc(50cqw + var(--cx, 0) * (var(--bubble-d) + var(--bubble-gap)) - var(--bubble-d) / 2),
+      calc(var(--cy, 0) * (var(--bubble-d) + var(--bubble-gap)) + 28px)
+    );
+}
+.project-card[data-reveal].is-visible{
+  transform:
+    translate(
+      calc(50cqw + var(--cx, 0) * (var(--bubble-d) + var(--bubble-gap)) - var(--bubble-d) / 2),
+      calc(var(--cy, 0) * (var(--bubble-d) + var(--bubble-gap)))
+    );
 }
 
 .project-link{
@@ -725,7 +742,7 @@ body.is-loading{ overflow: hidden; }
 
 .project-mark{
   font-family: var(--font-display);
-  font-size: calc(var(--size) * .3);
+  font-size: calc(var(--bubble-d) * .3);
   opacity: .55;
   letter-spacing: -.02em;
 }
@@ -789,10 +806,6 @@ body.is-loading{ overflow: hidden; }
   font-size: .82rem; font-weight: 600;
 }
 .cluster-hint svg{ width: 18px; height: 18px; }
-
-@media (max-width: 640px){
-  .project-card:nth-child(n){ margin-block: 6px; }
-}
 
 /* Scroll cue — sits at the bottom of any view whose content overflows
    the viewport, so it's clear the panel scrolls internally (the page
