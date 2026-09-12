@@ -110,16 +110,20 @@
         <div class="figure-stage is-photo" id="figurePanel">
           <div class="splat splat-figure" aria-hidden="true"><i></i><i></i><i></i></div>
           <svg class="reg-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6" stroke="currentColor" stroke-width="1.2"/></svg>
-          <picture>
-            <source srcset="assets/img/cristian-photo.webp" type="image/webp">
-            <img
-              class="figure-img"
-              id="figureImg"
-              src="assets/img/cristian-photo.jpg"
-              alt="Retrato de Cristian Potenciano con gorra, lentes de sol y una taza naranja, enmarcado en un círculo."
-              width="720" height="720"
-              loading="eager" fetchpriority="high">
-          </picture>
+          <div class="figure-photo">
+            <picture>
+              <source srcset="assets/img/cristian-photo.webp" type="image/webp">
+              <img
+                class="figure-img"
+                id="figureImg"
+                src="assets/img/cristian-photo.jpg"
+                alt="Retrato de Cristian Potenciano con gorra, lentes de sol y una taza naranja, enmarcado en un círculo."
+                width="720" height="720"
+                loading="eager" fetchpriority="high">
+            </picture>
+            <span class="figure-photo-tint" aria-hidden="true"></span>
+            <span class="figure-photo-grain" aria-hidden="true"></span>
+          </div>
           <span class="figure-label">Diseñador Gráfico <em>· Desde 2010</em></span>
         </div>
       </div>
