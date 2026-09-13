@@ -66,16 +66,6 @@ body{
   overflow: hidden;
   position: relative;
 }
-/* Soft vignette matching the gray-paper tone of the source documents */
-body::before{
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, transparent 45%, rgba(0,0,0,.16) 100%),
-              radial-gradient(ellipse at 50% 100%, transparent 40%, rgba(0,0,0,.22) 100%);
-}
 img{ max-width: 100%; display: block; }
 a{ color: inherit; }
 ul, ol{ margin: 0; padding: 0; list-style: none; }
@@ -132,7 +122,7 @@ button{ font: inherit; color: inherit; background: none; border: none; cursor: p
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(2.6rem, 1.7rem + 6vw, 6.2rem);
+  font-size: clamp(2.4rem, 1.3rem + 4.6vw, 5.2rem);
   line-height: .96;
   letter-spacing: -.02em;
   color: var(--ink);
@@ -178,26 +168,12 @@ button{ font: inherit; color: inherit; background: none; border: none; cursor: p
   color: var(--ink-onbg);
   max-width: 46ch;
   line-height: 1.6;
+  margin-top: 24px;
 }
 
 /* =========================================================
-   Ambient decoration — blobs + grain
+   Ambient decoration — grain
    ========================================================= */
-.blob{
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  pointer-events: none;
-  z-index: 0;
-  opacity: .55;
-  will-change: transform;
-}
-.blob-lime{ background: radial-gradient(circle at 35% 35%, var(--lime), transparent 70%); opacity: .35; }
-.blob-gray{ background: radial-gradient(circle at 40% 40%, var(--black), transparent 70%); opacity: .16; }
-
-.blob-a{ width: 620px; height: 620px; top: -220px; right: -160px; }
-.blob-b{ width: 520px; height: 520px; bottom: -180px; left: -180px; }
-.blob-c{ width: 560px; height: 560px; top: -180px; left: 50%; transform: translateX(-50%); opacity: .22; }
 
 .grain{
   position: absolute; inset: 0;
@@ -498,8 +474,8 @@ body.is-loading{ overflow: hidden; }
 }
 
 /* ---- Photo variant — a real portrait instead of the 3D cutout,
-   framed as a circle (echoes the bubble-cluster/reg-mark circles
-   used everywhere else) instead of a standing full-body figure. */
+   framed as a circle (echoes the bubble-cluster circles used
+   elsewhere) instead of a standing full-body figure. */
 .figure-stage.is-photo .figure-ground{ display: none; }
 .figure-stage.is-photo .figure-img{
   border-radius: 50%;
@@ -584,6 +560,10 @@ body.is-loading{ overflow: hidden; }
   cursor: default;
   transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
+/* Real app badges — same Adobe CC colorway everyone recognizes
+   (dark tinted square + accent-colored two-letter mark). */
+.soft-chip.soft-fg{ background: var(--charcoal-soft); padding: 8px; }
+.soft-chip.soft-fg svg{ width: 100%; height: 100%; }
 .soft-chip em{
   position: absolute; bottom: calc(100% + 8px); left: 50%;
   transform: translateX(-50%) translateY(4px);
@@ -595,6 +575,22 @@ body.is-loading{ overflow: hidden; }
 }
 .soft-chip:hover{ transform: translateY(-4px); border-color: var(--lime); color: var(--lime); }
 .soft-chip:hover em{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Real app badges — same Adobe CC colorway everyone recognizes
+   (dark tinted square + accent-colored two-letter mark), kept on
+   top of the generic hover state above so each keeps its own color. */
+.soft-chip.soft-ai{ background: #330000; border-color: transparent; }
+.soft-chip.soft-ps{ background: #001E36; border-color: transparent; }
+.soft-chip.soft-id{ background: #49021F; border-color: transparent; }
+.soft-chip.soft-pr{ background: #00005B; border-color: transparent; }
+.soft-chip.soft-ae{ background: #00005B; border-color: transparent; }
+.soft-chip.soft-ai, .soft-chip.soft-ai:hover{ color: #FF9A00; }
+.soft-chip.soft-ps, .soft-chip.soft-ps:hover{ color: #31A8FF; }
+.soft-chip.soft-id, .soft-chip.soft-id:hover{ color: #FF3366; }
+.soft-chip.soft-pr, .soft-chip.soft-pr:hover{ color: #9999FF; }
+.soft-chip.soft-ae, .soft-chip.soft-ae:hover{ color: #CF9FFF; }
+.soft-chip.soft-ai:hover, .soft-chip.soft-ps:hover, .soft-chip.soft-id:hover,
+.soft-chip.soft-pr:hover, .soft-chip.soft-ae:hover{ filter: brightness(1.25); }
 
 /* ---------- Detail grid ---------- */
 .detail-grid{
@@ -635,16 +631,17 @@ body.is-loading{ overflow: hidden; }
 
 .interest-row{ display: flex; flex-wrap: wrap; gap: 10px; }
 .interest-row li{
-  width: 42px; height: 42px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 12px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 8px;
+  border-radius: var(--radius-pill);
   background: var(--charcoal);
   border: 1px solid var(--line);
   transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
-.interest-row svg{ width: 18px; height: 18px; color: var(--ink-soft); }
-.interest-row li:hover{ transform: translateY(-3px) rotate(-4deg); border-color: var(--lime); }
-.interest-row li:hover svg{ color: var(--lime); }
+.interest-row svg{ width: 18px; height: 18px; color: var(--ink-soft); flex-shrink: 0; }
+.interest-row span{ font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+.interest-row li:hover{ transform: translateY(-3px); border-color: var(--lime); }
+.interest-row li:hover svg, .interest-row li:hover span{ color: var(--lime); }
 
 /* =========================================================
    Portfolio
@@ -977,21 +974,8 @@ body.is-loading{ overflow: hidden; }
   .splat-contact{ display: none; }
 }
 
-/* ---- Registration marks — small print-production crosshairs ---- */
-.reg-mark{
-  position: absolute;
-  width: 20px; height: 20px;
-  color: var(--ink-onbg);
-  opacity: .45;
-  pointer-events: none;
-  z-index: 0;
-}
-.reg-mark.on-dark{ color: var(--white); opacity: .3; }
 .detail-card{ position: relative; overflow: visible; }
-.detail-card .reg-mark{ top: -8px; right: -8px; width: 16px; height: 16px; }
 .contact-card{ position: relative; }
-.contact-card .reg-mark{ bottom: -8px; left: -8px; width: 16px; height: 16px; }
-.figure-stage .reg-mark{ top: -10px; left: -10px; }
 
 /* ---- Marquee — full-bleed looping strip ---- */
 .marquee{
