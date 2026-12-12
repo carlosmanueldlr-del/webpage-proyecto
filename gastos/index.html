@@ -507,6 +507,58 @@
     .toast .ok svg { width: 14px; height: 14px; }
     @media (prefers-color-scheme: dark) { .toast { background: #F4F1FB; color: #17131F; } }
 
+    /* =========================================================
+       9. ANIMACIONES (entrada en cascada, moneda al guardar, etc.)
+       ========================================================= */
+    /* Entrada en cascada: cada elemento lleva --i (su orden) */
+    .view.enter { animation: none; }
+    .view.enter .enter-item { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* Carita: aparece, sonríe y parpadea */
+    .face.hello { animation: pop .55s cubic-bezier(.3, 1.6, .5, 1) .1s both; }
+    .face.hello .eyes { transform-box: fill-box; transform-origin: center; animation: blink .28s .75s 2; }
+    .face.hello .smile { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .45s .4s forwards; }
+    @keyframes pop { from { transform: scale(.4) rotate(-25deg); } to { transform: none; } }
+    @keyframes blink { 50% { transform: scaleY(.1); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Botón "Guardar gasto" que se convierte en ✓ */
+    .btn.saved {
+      width: 56px; padding: 0; margin: 0 auto; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 4px 0 #178552;
+      transition: width .3s cubic-bezier(.2, .8, .2, 1), border-radius .3s, background .2s;
+    }
+    .btn.saved svg { width: 26px; height: 26px; animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+
+    /* Moneda que vuela a la tarjeta de la categoría */
+    .coin {
+      position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #17131F;
+      background: var(--c); box-shadow: inset 0 -3px 0 var(--cd), 0 0 0 2px rgba(255, 255, 255, .9), 0 8px 16px -4px rgba(0, 0, 0, .3);
+    }
+    .coin[data-color="social"] { color: #fff; }
+
+    /* La tarjeta "recibe" la moneda */
+    .bump { animation: bump .5s cubic-bezier(.3, 1.5, .5, 1); }
+    @keyframes bump {
+      0% { transform: none; }
+      30% { transform: scale(1.04, .92) translateY(4px); }
+      65% { transform: scale(.98, 1.03); }
+      100% { transform: none; }
+    }
+    /* Latido rojo al pasarse del límite */
+    .over-pulse { animation: overPulse .6s ease-in-out 2; }
+    @keyframes overPulse {
+      0%, 100% { box-shadow: 0 5px 0 var(--cd), 0 0 0 0 rgba(229, 72, 77, 0); }
+      45% { box-shadow: 0 5px 0 var(--cd), 0 0 0 6px rgba(229, 72, 77, .6); }
+    }
+    /* Gasto recién agregado en "Últimos gastos" */
+    .row-new { animation: rowIn .5s cubic-bezier(.2, .8, .2, 1), glow 1.8s ease-out; }
+    @keyframes rowIn { from { opacity: 0; transform: translateY(-12px) scale(.97); } }
+    @keyframes glow { from { box-shadow: 0 0 0 3px var(--primary); } to { box-shadow: 0 3px 0 var(--line); } }
+
     /* Respeta a quienes prefieren menos movimiento */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -805,10 +857,10 @@ function renderAdd() {
     <div class="card hero">
       <div>
         <div class="label">Gastado esta semana</div>
-        <div class="amount-xl num">${money(weekTotal)}</div>
+        <div class="amount-xl num" id="week-total">${money(weekTotal)}</div>
       </div>
       <div class="face" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="10.5" cy="12" r="2.4" fill="#fff"/><circle cx="19.5" cy="12" r="2.4" fill="#fff"/><path d="M9.5 18.5c3 3 8 3 11 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><g class="eyes"><circle cx="10.5" cy="12" r="2.4" fill="#fff"/><circle cx="19.5" cy="12" r="2.4" fill="#fff"/></g><path class="smile" d="M9.5 18.5c3 3 8 3 11 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
       </div>
     </div>
 
@@ -1053,13 +1105,21 @@ function openExpenseForm(catId, expense = null, after = null) {
     const detail = String(fd.get('detail') || '').trim();
     if (editing) {
       Object.assign(expense, { cat: selCat, amount, date, detail });
-    } else {
-      data.expenses.push({ id: uid(), cat: selCat, date, amount, detail, createdAt: Date.now() });
+      saveData();
+      renderAll();
+      toast('Cambios guardados');
+      return after ? after() : closeSheet();
     }
+
+    // Gasto nuevo: guardamos y luego animamos (✓ → moneda → tarjeta → total)
+    const newExpense = { id: uid(), cat: selCat, date, amount, detail, createdAt: Date.now() };
+    const weekBefore = currentWeekTotal();
+    const catBefore = catWeekTotal(selCat, date);
+    data.expenses.push(newExpense);
     saveData();
-    renderAll();
-    toast(editing ? 'Cambios guardados' : `Gasto guardado · ${money(amount)}`);
-    after ? after() : closeSheet();
+    const limit = data.limits[selCat];
+    const crossedLimit = limit && catBefore <= limit && catWeekTotal(selCat, date) > limit;
+    playSaveAnimation({ form, expense: newExpense, weekBefore, crossedLimit, after });
   });
 
   $('#f-delete')?.addEventListener('click', () => deleteExpense(expense.id, after));
@@ -1615,6 +1675,137 @@ function openHabitForm(habit = null) {
 }
 
 /* =================================================================
+   9b. ANIMACIONES
+   ================================================================= */
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Total gastado en la semana actual. */
+function currentWeekTotal() {
+  const m = startOfWeek(new Date());
+  return sum(expensesBetween(toISO(m), toISO(addDays(m, 6))));
+}
+/** Total de una categoría en la semana de la fecha dada. */
+function catWeekTotal(cat, iso) {
+  const m = startOfWeek(fromISO(iso));
+  return sum(expensesBetween(toISO(m), toISO(addDays(m, 6))).filter(e => e.cat === cat));
+}
+
+/** Hace "rodar" un monto de `from` a `to` (como contador). */
+function countUp(el, from, to, ms = 700) {
+  if (!el) return;
+  if (reduceMotion() || from === to) { el.textContent = money(to); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = money(from + (to - from) * eased);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/** Agrega una clase de animación y la quita al terminar (para poder repetirla). */
+function flash(el, cls, ms = 1300) {
+  if (!el || reduceMotion()) return;
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), ms);
+}
+
+/** Entrada en cascada de los elementos de una pantalla. */
+function playEnter(view) {
+  if (!view || reduceMotion()) return;
+  const groups = '.stack, .cat-grid, .list';
+  const items = [];
+  for (const child of view.children) {
+    if (child.matches(groups)) items.push(...child.children);
+    else items.push(child);
+  }
+  items.forEach((el, i) => { el.classList.add('enter-item'); el.style.setProperty('--i', Math.min(i, 12)); });
+  view.classList.add('enter');
+  clearTimeout(view._enterTimer);
+  view._enterTimer = setTimeout(() => {
+    view.classList.remove('enter');
+    items.forEach(el => el.classList.remove('enter-item'));
+  }, 1200);
+}
+
+/** Animación al abrir la app: cascada + total que cuenta desde $0 + carita que sonríe. */
+function playIntro() {
+  playEnter(document.querySelector('.view.active'));
+  if (ui.tab !== 'add') return;
+  const el = $('#week-total');
+  const total = currentWeekTotal();
+  if (el && total > 0 && !reduceMotion()) {
+    el.textContent = money(0);
+    setTimeout(() => countUp(el, 0, total, 900), 200);
+  }
+  flash($('#view-add .face'), 'hello', 1500);
+}
+
+/** Moneda que vuela desde el botón hasta la tarjeta de la categoría. */
+function flyCoin(fromRect, target, cat) {
+  return new Promise(resolve => {
+    if (!target || reduceMotion() || !Element.prototype.animate) return resolve();
+    const to = target.getBoundingClientRect();
+    if (to.bottom < 0 || to.top > innerHeight) return resolve(); // tarjeta fuera de pantalla
+    const coin = document.createElement('div');
+    coin.className = 'coin';
+    coin.dataset.color = cat;
+    coin.textContent = '$';
+    document.body.appendChild(coin);
+    const x0 = fromRect.left + fromRect.width / 2 - 18, y0 = fromRect.top + fromRect.height / 2 - 18;
+    const x1 = to.left + to.width / 2 - 18, y1 = to.top + to.height / 2 - 18;
+    const anim = coin.animate([
+      { transform: `translate(${x0}px, ${y0}px) scale(.5)`, opacity: 0 },
+      { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 110}px) scale(1.15) rotate(180deg)`, opacity: 1, offset: .45 },
+      { transform: `translate(${x1}px, ${y1}px) scale(.55) rotate(360deg)`, opacity: .9 },
+    ], { duration: 600, easing: 'cubic-bezier(.45, 0, .55, 1)' });
+    anim.onfinish = () => { coin.remove(); resolve(); };
+  });
+}
+
+/**
+ * Secuencia al guardar un gasto nuevo (≈0.9 s):
+ * botón → ✓, cierra la hoja, la moneda vuela a la tarjeta, la tarjeta rebota,
+ * el total "rueda" y el gasto nuevo entra en la lista.
+ */
+function playSaveAnimation({ form, expense, weekBefore, crossedLimit, after }) {
+  const c = catById(expense.cat);
+  const btn = form.querySelector('[type=submit]');
+  form.querySelectorAll('button, input').forEach(el => { el.disabled = true; });
+  btn.innerHTML = ICONS.check;
+  btn.classList.add('saved');
+  if (navigator.vibrate) navigator.vibrate(15);
+
+  setTimeout(() => {
+    const fromRect = btn.getBoundingClientRect();
+    const onAddScreen = !after && ui.tab === 'add';
+    renderAll();
+    if (onAddScreen) $('#week-total').textContent = money(weekBefore);
+    after ? after() : closeSheet();
+
+    const card = onAddScreen
+      ? document.querySelector(`#view-add .cat-card[data-add-cat="${expense.cat}"]`)
+      : document.querySelector(`#view-week [data-week-cat="${expense.cat}"]`);
+
+    flyCoin(onAddScreen ? fromRect : null, onAddScreen ? card : null, expense.cat).then(() => {
+      if (onAddScreen) {
+        flash(card, 'bump', 600);
+        countUp($('#week-total'), weekBefore, currentWeekTotal());
+        flash(document.querySelector(`#view-add [data-edit-expense="${expense.id}"]`), 'row-new', 1900);
+      }
+      if (crossedLimit) {
+        flash(card, 'over-pulse', 1300);
+        if (navigator.vibrate) navigator.vibrate([30, 60, 30]);
+        toast(`Te pasaste del límite de ${c.short}`, false);
+      } else {
+        toast(`Gasto guardado · ${money(expense.amount)}`);
+      }
+    });
+  }, reduceMotion() ? 0 : 380);
+}
+
+/* =================================================================
    10. AJUSTES · RESPALDO (exportar / importar JSON)
    ================================================================= */
 function openSettings() {
@@ -1631,7 +1822,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.2</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.3</p>
   `);
 }
 
@@ -1767,6 +1958,7 @@ function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
   window.scrollTo(0, 0);
+  playEnter($('#view-' + tab));
 }
 
 /** Un solo "escuchador" de clics para toda la app (delegación de eventos). */
@@ -1859,12 +2051,14 @@ $('#import-file').addEventListener('change', ev => {
   ev.target.value = '';
 });
 
-// Si la app queda abierta y cambia el día, refresca "hoy" al volver
+// Al volver a la app: refresca datos y "hoy"; si estuvo fuera más de 30 s, repite la animación de entrada
+let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !sheetOpen) {
-    data = loadData();
-    renderAll();
-  }
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+  if (sheetOpen) return;
+  data = loadData();
+  renderAll();
+  if (hiddenAt && Date.now() - hiddenAt > 30000) playIntro();
 });
 
 /* =================================================================
@@ -1872,6 +2066,7 @@ document.addEventListener('visibilitychange', () => {
    ================================================================= */
 data = loadData();
 renderAll();
+playIntro();
 
 // Service worker: permite abrir la app sin internet (sólo si se sirve por http/https)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
