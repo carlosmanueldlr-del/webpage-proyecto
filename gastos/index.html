@@ -559,6 +559,40 @@
     @keyframes rowIn { from { opacity: 0; transform: translateY(-12px) scale(.97); } }
     @keyframes glow { from { box-shadow: 0 0 0 3px var(--primary); } to { box-shadow: 0 3px 0 var(--line); } }
 
+    /* Bienvenida: la carita saluda con un billete y vuela a su lugar */
+    .splash {
+      position: fixed; inset: 0; z-index: 80; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+      padding-bottom: 8vh; transition: background-color .45s ease;
+    }
+    .splash.leaving { background-color: transparent; pointer-events: none; }
+    .splash-hero { position: relative; width: 132px; height: 132px; }
+    .splash-face {
+      position: relative; z-index: 2; width: 132px; height: 132px; border-radius: 50%;
+      background: var(--primary); box-shadow: 0 8px 0 var(--primary-dark);
+      display: grid; place-items: center;
+      animation: pop .55s cubic-bezier(.3, 1.6, .5, 1) both;
+    }
+    .splash-face svg { width: 74px; height: 74px; }
+    /* Guiño: el ojo derecho se cierra y aparece una rayita curva */
+    .splash-face .eye-r { transform-box: fill-box; transform-origin: center; animation: winkEye .5s .65s both; }
+    .splash-face .wink { opacity: 0; animation: winkLine .5s .65s both; }
+    .splash-face .smile { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .3s forwards; }
+    @keyframes winkEye { 0%, 100% { transform: none; } 30%, 75% { transform: scaleY(0); } }
+    @keyframes winkLine { 0%, 100% { opacity: 0; } 30%, 75% { opacity: 1; } }
+    .bill {
+      position: absolute; z-index: 1; width: 118px; left: 78px; top: -34px;
+      transform-origin: 10% 90%;
+      animation: billIn .45s .25s cubic-bezier(.3, 1.5, .5, 1) both, billWave .32s .7s ease-in-out 3 alternate;
+    }
+    .bill svg { display: block; width: 100%; filter: drop-shadow(0 6px 10px rgba(40, 120, 70, .25)); }
+    @keyframes billIn { from { opacity: 0; transform: translate(-50px, 46px) rotate(-40deg) scale(.4); } to { opacity: 1; transform: rotate(-6deg); } }
+    @keyframes billWave { from { transform: rotate(-6deg); } to { transform: rotate(14deg); } }
+    .splash-text { text-align: center; animation: rise .45s .45s cubic-bezier(.2, .8, .2, 1) both; }
+    .splash-text b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -.03em; }
+    .splash-text span { color: var(--muted); font-size: 16px; font-weight: 500; }
+    .splash .fade-out { animation: none !important; transition: opacity .2s, transform .2s; opacity: 0; transform: scale(.9); }
+
     /* Respeta a quienes prefieren menos movimiento */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -1729,17 +1763,76 @@ function playEnter(view) {
   }, 1200);
 }
 
-/** Animación al abrir la app: cascada + total que cuenta desde $0 + carita que sonríe. */
-function playIntro() {
-  playEnter(document.querySelector('.view.active'));
-  if (ui.tab !== 'add') return;
-  const el = $('#week-total');
-  const total = currentWeekTotal();
-  if (el && total > 0 && !reduceMotion()) {
-    el.textContent = money(0);
-    setTimeout(() => countUp(el, 0, total, 900), 200);
-  }
-  flash($('#view-add .face'), 'hello', 1500);
+/**
+ * Bienvenida al abrir la app (≈1.4 s): la carita aparece al centro, saluda con un billete,
+ * guiña un ojo y dice "¡Hola!"; luego vuela a su lugar en la tarjeta del total.
+ * Tocar la pantalla la salta. No se muestra con "Reducir movimiento".
+ */
+function playSplash() {
+  if (reduceMotion() || !Element.prototype.animate) return;
+  const target = $('#view-add .face');
+  if (!target || ui.tab !== 'add') return;
+
+  const splash = document.createElement('div');
+  splash.className = 'splash';
+  splash.setAttribute('aria-hidden', 'true');
+  splash.innerHTML = `
+    <div class="splash-hero">
+      <div class="bill">
+        <svg viewBox="0 0 120 64">
+          <rect x="2" y="2" width="116" height="60" rx="10" fill="#CDEFD9" stroke="#7CC796" stroke-width="3"/>
+          <rect x="10" y="10" width="100" height="44" rx="6" fill="none" stroke="#93D2AA" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="32" r="15" fill="#A9DDBA"/>
+          <text x="60" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#2E7D4F">$</text>
+          <circle cx="24" cy="32" r="5" fill="#A9DDBA"/><circle cx="96" cy="32" r="5" fill="#A9DDBA"/>
+        </svg>
+      </div>
+      <div class="splash-face">
+        <svg viewBox="0 0 30 30" fill="none">
+          <circle cx="10.5" cy="12" r="2.4" fill="#fff"/>
+          <circle class="eye-r" cx="19.5" cy="12" r="2.4" fill="#fff"/>
+          <path class="wink" d="M17.2 12.3q2.3-2 4.6 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path class="smile" d="M9.5 18.5c3 3 8 3 11 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="splash-text"><b>¡Hola! 👋</b><span>¿Qué registramos hoy?</span></div>`;
+  document.body.appendChild(splash);
+  target.style.visibility = 'hidden';
+
+  let done = false;
+  const finish = (fast = false) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    const face = splash.querySelector('.splash-face');
+    splash.querySelector('.bill').classList.add('fade-out');
+    splash.querySelector('.splash-text').classList.add('fade-out');
+    splash.classList.add('leaving');
+
+    // La carita vuela y se encoge hasta su lugar en la tarjeta del total
+    const from = face.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+    const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+    face.style.animation = 'none';
+    const fly = face.animate([
+      { transform: 'none' },
+      { transform: `translate(${dx}px, ${dy}px) scale(${to.width / from.width})` },
+    ], { duration: fast ? 260 : 520, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      target.style.visibility = '';
+      splash.remove();
+      flash(target, 'bump', 600);
+    };
+    fly.onfinish = cleanup;
+    setTimeout(cleanup, (fast ? 260 : 520) + 400); // seguro: nunca dejar la bienvenida pegada
+  };
+  const timer = setTimeout(() => finish(), 1350);
+  splash.addEventListener('pointerdown', () => finish(true));
 }
 
 /** Moneda que vuela desde el botón hasta la tarjeta de la categoría. */
@@ -1822,7 +1915,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.3</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.4</p>
   `);
 }
 
@@ -2051,14 +2144,11 @@ $('#import-file').addEventListener('change', ev => {
   ev.target.value = '';
 });
 
-// Al volver a la app: refresca datos y "hoy"; si estuvo fuera más de 30 s, repite la animación de entrada
-let hiddenAt = 0;
+// Al volver a la app: refresca datos y "hoy"
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
-  if (sheetOpen) return;
+  if (document.visibilityState !== 'visible' || sheetOpen) return;
   data = loadData();
   renderAll();
-  if (hiddenAt && Date.now() - hiddenAt > 30000) playIntro();
 });
 
 /* =================================================================
@@ -2066,7 +2156,7 @@ document.addEventListener('visibilitychange', () => {
    ================================================================= */
 data = loadData();
 renderAll();
-playIntro();
+playSplash();
 
 // Service worker: permite abrir la app sin internet (sólo si se sirve por http/https)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
