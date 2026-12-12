@@ -1631,7 +1631,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.1</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.2</p>
   `);
 }
 
@@ -1875,7 +1875,26 @@ renderAll();
 
 // Service worker: permite abrir la app sin internet (sólo si se sirve por http/https)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(reg => {
+        // Al volver a la app, revisa si hay una versión nueva
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      })
+      .catch(() => {});
+  });
+  // Cuando se instala una versión nueva, recarga una vez para mostrarla
+  // (sólo si ya había una versión anterior controlando la página)
+  if (navigator.serviceWorker.controller) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded || sheetOpen) return;
+      reloaded = true;
+      location.reload();
+    });
+  }
 }
 </script>
 </body>
