@@ -1,6 +1,6 @@
 /* Service worker de Mis Gastos: guarda la app en caché para abrirla sin internet.
    Si cambias index.html, sube el número de CACHE para forzar la actualización. */
-const CACHE = 'mis-gastos-v1';
+const CACHE = 'mis-gastos-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

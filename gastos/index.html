@@ -13,7 +13,7 @@
 
     Índice del código:
       1. <style>  → variables de color, componentes y modo oscuro
-      2. <body>   → estructura: 3 pantallas, barra inferior, hoja inferior,
+      2. <body>   → estructura: 4 pantallas, barra inferior, hoja inferior,
                     diálogo de confirmación y aviso (toast)
       3. <script> → configuración, almacenamiento, utilidades, pantallas,
                     formularios, respaldo e inicio
@@ -332,6 +332,71 @@
     }
 
     /* =========================================================
+       6b. HÁBITOS
+       ========================================================= */
+    .habit-card { position: relative; overflow: hidden; padding: 16px; margin-bottom: 18px; }
+    .habit-top { display: flex; align-items: center; gap: 12px; }
+    .habit-top .info { flex: 1; min-width: 0; }
+    .habit-top .title { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .habit-top .count { font-size: 14px; margin-top: 2px; }
+    .tree-box {
+      width: 86px; height: 86px; border-radius: 22px; flex: none;
+      background: rgba(255, 255, 255, .6); overflow: hidden;
+    }
+    .tree-box svg { width: 100%; height: 100%; display: block; transform-origin: 50% 92%; }
+    .tree-box.grow svg { animation: grow .7s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes grow { 0% { transform: scale(.82); } 55% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    .streak {
+      display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 99px;
+      background: rgba(255, 255, 255, .65); font-size: 12px; font-weight: 600;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    }
+    /* Celulares angostos (iPhone SE): árbol un poco más chico para dar espacio al texto */
+    @media (max-width: 360px) {
+      .habit-card .tree-box { width: 70px; height: 70px; }
+      .habit-top { gap: 10px; }
+    }
+    .mini-btn.ghost { background: rgba(255, 255, 255, .55); color: #17131F; }
+    .days-head, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .days-head { margin-top: 14px; text-align: center; font-size: 12px; font-weight: 700; color: rgba(23, 19, 31, .55); }
+    .days { margin-top: 4px; }
+    .day {
+      min-height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .65); color: #fff;
+      transition: transform .12s, background .2s;
+    }
+    .day:active { transform: scale(.88); }
+    .day.done { background: var(--tree); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15); }
+    .day.today { box-shadow: inset 0 0 0 2.5px #17131F; }
+    .day.done.today { box-shadow: inset 0 0 0 2.5px #17131F, inset 0 -3px 0 rgba(0, 0, 0, .15); }
+    .day:disabled { opacity: .35; }
+    .day svg { width: 20px; height: 20px; }
+    .confetti {
+      position: absolute; left: var(--x); top: 38%; font-size: 20px; pointer-events: none;
+      animation: fly 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
+    }
+    @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+    /* Bosque: árboles de semanas completadas sobre una franja de pasto */
+    .forest { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: 0 4px 0 var(--line), var(--shadow); }
+    .forest-grid {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px;
+      margin-top: 12px; padding: 8px 6px 4px; border-radius: 16px;
+      background: linear-gradient(to top, #A9DDBA 0 12px, rgba(160, 220, 180, .22) 12px);
+    }
+    .mini-tree { width: 52px; height: 50px; }
+    .mini-tree svg { width: 100%; height: 100%; display: block; }
+    .mini-tree:active { transform: scale(.9); }
+
+    /* Selector de meta con botones grandes */
+    .stepper { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 18px; padding: 8px; box-shadow: 0 3px 0 var(--line); }
+    .step-btn { width: 56px; height: 56px; border-radius: 14px; background: var(--surface-2); font-size: 28px; font-weight: 700; flex: none; }
+    .step-btn:active { transform: scale(.92); }
+    .step-val { flex: 1; text-align: center; }
+    .step-val b { font-size: 34px; font-weight: 800; display: block; line-height: 1; }
+    .step-val small { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+    /* =========================================================
        7. BARRA DE NAVEGACIÓN INFERIOR
        ========================================================= */
     .tabbar {
@@ -341,11 +406,11 @@
       -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
       border-top: 1px solid var(--line);
     }
-    .tabbar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tabbar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .tab {
       min-height: 56px; border-radius: 18px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      color: var(--muted); font-size: 12px; font-weight: 600;
+      color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap;
       transition: background .2s, color .2s, transform .12s;
     }
     .tab svg { width: 24px; height: 24px; }
@@ -459,6 +524,9 @@
   <!-- ===================== PANTALLA 3: PRESUPUESTO ================= -->
   <main id="view-budget" class="view" aria-label="Presupuesto mensual"></main>
 
+  <!-- ===================== PANTALLA 4: HÁBITOS ===================== -->
+  <main id="view-habits" class="view" aria-label="Hábitos semanales"></main>
+
   <!-- Barra inferior con las 3 pestañas -->
   <nav class="tabbar" aria-label="Navegación">
     <div class="tabbar-inner">
@@ -473,6 +541,10 @@
       <button class="tab" data-tab="budget" aria-label="Presupuesto">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>
         Presupuesto
+      </button>
+      <button class="tab" data-tab="habits" aria-label="Hábitos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg>
+        Hábitos
       </button>
     </div>
   </nav>
@@ -553,12 +625,13 @@ const DAYS_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
      version: 1,
      expenses: [{ id, cat, date:'AAAA-MM-DD', amount, detail, createdAt }],
      limits:   { basicos: 1200, ... }            // límite semanal opcional
-     payments: { 'AAAA-MM': [{ id, name, amount, due:'AAAA-MM-DD'|'', paid, paidAt }] }
+     payments: { 'AAAA-MM': [{ id, name, amount, due:'AAAA-MM-DD'|'', paid, paidAt }] },
+     habits:   [{ id, name, goal:1-7, tree:índice de TREES, createdAt, checks:['AAAA-MM-DD', ...] }]
    }
    ================================================================= */
 
 function emptyData() {
-  return { version: 1, expenses: [], limits: {}, payments: {} };
+  return { version: 1, expenses: [], limits: {}, payments: {}, habits: [] };
 }
 
 /** Valida y normaliza datos (se usa al cargar y al importar respaldo). */
@@ -597,6 +670,18 @@ function normalizeData(raw) {
           paidAt: +p.paidAt || 0,
         }));
     }
+  }
+  if (Array.isArray(raw.habits)) {
+    d.habits = raw.habits
+      .filter(h => h && h.name != null)
+      .map((h, i) => ({
+        id: String(h.id || uid()),
+        name: String(h.name).slice(0, 40),
+        goal: Math.min(7, Math.max(1, Math.round(+h.goal) || 7)),
+        tree: Number.isInteger(+h.tree) && +h.tree >= 0 ? +h.tree : i,
+        createdAt: +h.createdAt || Date.now(),
+        checks: [...new Set((Array.isArray(h.checks) ? h.checks : []).filter(isISODate))].sort(),
+      }));
   }
   return d;
 }
@@ -693,6 +778,7 @@ const ui = {
   tab: 'add',
   weekStart: startOfWeek(new Date()),          // lunes de la semana visible
   month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), // mes visible
+  habitWeek: startOfWeek(new Date()),          // lunes de la semana visible en Hábitos
 };
 
 const $ = sel => document.querySelector(sel);
@@ -1180,7 +1266,356 @@ function copyPreviousMonth() {
 }
 
 /* =================================================================
-   9. AJUSTES · RESPALDO (exportar / importar JSON)
+   9. HÁBITOS SEMANALES (con árboles que crecen y un bosque)
+   - Cada hábito tiene una meta semanal (1 a 7 días).
+   - Se marca un check por día; el árbol crece según el % de la meta.
+   - Cada semana completada planta un árbol en "Tu bosque".
+   ================================================================= */
+
+/**
+ * Tipos de árbol. Se asignan automáticamente al crear un hábito.
+ * shape: 'round' (copa redonda) o 'pine' (pino). bloom = flores/frutos al superar la meta.
+ * card = color pastel de la tarjeta del hábito.
+ */
+const TREES = [
+  { name: 'Roble',     shape: 'round', leaf: '#7ED6A0', leafD: '#4FB878', trunk: '#9B6B4A', bloom: '#FFD84D', card: 'extra' },
+  { name: 'Cerezo',    shape: 'round', leaf: '#F7B5D0', leafD: '#E486B0', trunk: '#8A5A44', bloom: '#FFFFFF', card: 'lujo' },
+  { name: 'Pino',      shape: 'pine',  leaf: '#5CC08A', leafD: '#3A9C68', trunk: '#8A5A44', bloom: '#FF6B6B', card: 'basicos' },
+  { name: 'Naranjo',   shape: 'round', leaf: '#9ADB6E', leafD: '#68BB40', trunk: '#9B6B4A', bloom: '#FF9F43', card: 'comida' },
+  { name: 'Jacaranda', shape: 'round', leaf: '#B9A3F5', leafD: '#8A6AEA', trunk: '#7A5040', bloom: '#FFE27A', card: 'basicos' },
+];
+const STAGE_NAMES = ['Semilla', 'Brote', 'Plantita', 'Arbolito', 'Árbol joven', '¡Árbol completo!'];
+const DAY_LETTERS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+/** Elige el primer tipo de árbol que aún no use otro hábito. */
+function nextTreeIndex() {
+  const used = new Set(data.habits.map(h => h.tree));
+  const free = TREES.findIndex((_, i) => !used.has(i));
+  return free >= 0 ? free : data.habits.length % TREES.length;
+}
+
+/** Días marcados de un hábito dentro de la semana que empieza en `monday`. */
+function habitWeekCount(h, monday) {
+  const from = toISO(monday), to = toISO(addDays(monday, 6));
+  return h.checks.filter(d => d >= from && d <= to).length;
+}
+
+/** Etapa del árbol (0 a 5) según el avance. 5 = meta cumplida. */
+function treeStage(count, goal) {
+  if (count >= goal) return 5;
+  if (count === 0) return 0;
+  return Math.min(4, 1 + Math.floor((count / goal) * 4));
+}
+
+/**
+ * Semanas completadas de un hábito: [{ week:'AAAA-MM-DD' (lunes), bonus }].
+ * Nota: usa la meta actual del hábito.
+ */
+function completedWeeks(h) {
+  const byWeek = {};
+  for (const d of h.checks) {
+    const w = toISO(startOfWeek(fromISO(d)));
+    byWeek[w] = (byWeek[w] || 0) + 1;
+  }
+  return Object.entries(byWeek)
+    .filter(([, n]) => n >= h.goal)
+    .map(([week, n]) => ({ week, bonus: n > h.goal }));
+}
+
+/**
+ * Racha: semanas seguidas cumplidas. La semana actual suma si ya se cumplió,
+ * pero si va en curso no rompe la racha.
+ */
+function habitStreak(h) {
+  const done = new Set(completedWeeks(h).map(w => w.week));
+  let monday = startOfWeek(new Date());
+  let streak = done.has(toISO(monday)) ? 1 : 0;
+  monday = addDays(monday, -7);
+  while (done.has(toISO(monday))) { streak++; monday = addDays(monday, -7); }
+  return streak;
+}
+
+/**
+ * Dibuja el árbol en SVG.
+ * @param {number} t      índice del tipo de árbol (TREES)
+ * @param {number} stage  0 semilla … 5 árbol grande
+ * @param {boolean} bonus muestra flores/frutos (se superó la meta)
+ */
+function treeSVG(t, stage, bonus = false) {
+  const T = TREES[t % TREES.length];
+  // Copa redonda: primero la sombra (más oscura, desplazada) y luego la hoja clara
+  const crown = circles =>
+    circles.map(([x, y, r]) => `<circle cx="${x}" cy="${y + 4}" r="${r}" fill="${T.leafD}"/>`).join('') +
+    circles.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${T.leaf}"/>`).join('') +
+    circles.slice(0, 2).map(([x, y, r]) => `<circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .28}" fill="#fff" opacity=".28"/>`).join('');
+  // Pino: triángulos apilados [y superior, medio ancho, alto]
+  const pine = tris =>
+    tris.map(([y, w, h]) => `<polygon points="${60 - w},${y + h + 4} 60,${y + 4} ${60 + w},${y + h + 4}" fill="${T.leafD}" stroke="${T.leafD}" stroke-width="5" stroke-linejoin="round"/>`).join('') +
+    tris.map(([y, w, h]) => `<polygon points="${60 - w},${y + h} 60,${y} ${60 + w},${y + h}" fill="${T.leaf}" stroke="${T.leaf}" stroke-width="5" stroke-linejoin="round"/>`).join('');
+  const trunk = (y, w) => `<rect x="${60 - w / 2}" y="${y}" width="${w}" height="${104 - y}" rx="${w / 2}" fill="${T.trunk}"/>`;
+  const leafPair = (y, s) => `
+    <ellipse cx="${60 - 7 * s}" cy="${y}" rx="${8 * s}" ry="${4.2 * s}" fill="${T.leafD}" transform="rotate(-28 ${60 - 7 * s} ${y})"/>
+    <ellipse cx="${60 + 7 * s}" cy="${y - 2}" rx="${8 * s}" ry="${4.2 * s}" fill="${T.leaf}" transform="rotate(28 ${60 + 7 * s} ${y - 2})"/>`;
+
+  let plant = '';
+  switch (stage) {
+    case 0: // Semilla en la tierra
+      plant = `<ellipse cx="60" cy="97" rx="6" ry="4.5" fill="${T.trunk}"/><path d="M58 94q2-3 4 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/>`;
+      break;
+    case 1: // Brote
+      plant = `<path d="M60 103V86" stroke="${T.leafD}" stroke-width="3.2" stroke-linecap="round"/>${leafPair(86, 1)}`;
+      break;
+    case 2: // Plantita
+      plant = `<path d="M60 103V72" stroke="${T.leafD}" stroke-width="3.6" stroke-linecap="round"/>${leafPair(90, 1)}${leafPair(74, 1.25)}`;
+      break;
+    case 3: // Arbolito
+      plant = trunk(70, 6) + (T.shape === 'pine' ? pine([[44, 16, 22], [56, 20, 22]]) : crown([[60, 60, 18]]));
+      break;
+    case 4: // Árbol joven
+      plant = trunk(62, 8) + (T.shape === 'pine' ? pine([[30, 16, 22], [44, 21, 24], [58, 26, 24]]) : crown([[60, 48, 20], [45, 60, 14], [75, 60, 14]]));
+      break;
+    default: // Árbol grande
+      plant = `<path d="M55 104 L56.5 64 Q60 58 63.5 64 L65 104z" fill="${T.trunk}"/>` +
+        (T.shape === 'pine' ? pine([[12, 15, 22], [26, 22, 24], [42, 28, 26], [58, 34, 28]])
+          : crown([[60, 36, 25], [39, 52, 18], [81, 52, 18], [51, 64, 16], [69, 64, 16]]));
+  }
+  // Flores / frutos cuando se supera la meta
+  const blooms = bonus && stage === 5
+    ? (T.shape === 'pine' ? [[52, 36], [68, 50], [46, 66], [74, 78], [60, 24], [56, 58]] : [[50, 30], [72, 38], [36, 50], [84, 54], [58, 56], [44, 64], [74, 64], [62, 22]])
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${T.bloom}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>`).join('')
+    : '';
+  return `<svg viewBox="14 6 92 104" aria-hidden="true">
+    <ellipse cx="60" cy="105" rx="${stage >= 3 ? 34 : 22}" ry="6" fill="rgba(70,40,20,.16)"/>
+    <ellipse cx="60" cy="103" rx="${stage >= 3 ? 18 : 15}" ry="5" fill="#B88A64"/>
+    ${plant}${blooms}
+  </svg>`;
+}
+
+function renderHabits() {
+  const monday = ui.habitWeek;
+  const isCurrent = toISO(monday) === toISO(startOfWeek(new Date()));
+  const today = todayISO();
+  const habits = data.habits;
+
+  // Resumen de la semana visible
+  const done = habits.filter(h => habitWeekCount(h, monday) >= h.goal).length;
+  const goalSum = habits.reduce((t, h) => t + h.goal, 0);
+  const progSum = habits.reduce((t, h) => t + Math.min(h.goal, habitWeekCount(h, monday)), 0);
+
+  // Bosque: todos los árboles ganados, del más reciente al más antiguo
+  const forest = habits
+    .flatMap(h => completedWeeks(h).map(w => ({ ...w, h })))
+    .sort((a, b) => b.week.localeCompare(a.week));
+  const bestStreak = Math.max(0, ...habits.map(habitStreak));
+  const FOREST_MAX = 40;
+
+  $('#view-habits').innerHTML = `
+    <div class="topbar">
+      <div class="eyebrow">Hábitos semanales</div>
+      <button class="icon-btn" data-act="settings" aria-label="Ajustes">${ICONS.gear}</button>
+    </div>
+    <h1 class="big-title">Hábitos</h1>
+
+    <div class="period">
+      <button class="icon-btn" data-act="habit-prev" aria-label="Semana anterior">${ICONS.left}</button>
+      <button class="period-label" data-act="habit-today">
+        ${weekRangeLabel(monday)}
+        <small>${isCurrent ? 'Esta semana' : 'Toca para volver a hoy'}</small>
+      </button>
+      <button class="icon-btn" data-act="habit-next" aria-label="Semana siguiente">${ICONS.right}</button>
+    </div>
+
+    ${habits.length ? `
+      <div class="card" style="margin:14px 0 20px">
+        <div class="label">Árboles completos esta semana</div>
+        <div class="amount-xl num">${done} <span style="font-size:24px;color:var(--muted)">de ${habits.length}</span></div>
+        <div class="bar"><i style="width:${goalSum ? (progSum / goalSum) * 100 : 0}%"></i></div>
+        <div class="label" style="margin-top:8px">${progSum} de ${goalSum} días cumplidos</div>
+      </div>
+
+      ${habits.map(h => {
+        const T = TREES[h.tree % TREES.length];
+        const count = habitWeekCount(h, monday);
+        const stage = treeStage(count, h.goal);
+        const streak = habitStreak(h);
+        return `
+        <div class="tint habit-card" data-color="${T.card}" id="habit-${h.id}" style="--tree:${T.leafD}">
+          <div class="habit-top">
+            <div class="tree-box">${treeSVG(h.tree, stage, count > h.goal)}</div>
+            <div class="info">
+              <div class="title">${esc(h.name)}</div>
+              <div class="count num"><b>${count}</b> / ${h.goal} · ${STAGE_NAMES[stage]}</div>
+              ${streak ? `<span class="streak">🔥 ${streak === 1 ? '1 semana cumplida' : `${streak} semanas seguidas`}</span>` : ''}
+            </div>
+            <button class="mini-btn ghost" data-edit-habit="${h.id}" aria-label="Editar ${esc(h.name)}">${ICONS.edit}</button>
+          </div>
+          <div class="days-head">${DAY_LETTERS.map(l => `<span>${l}</span>`).join('')}</div>
+          <div class="days">
+            ${DAY_LETTERS.map((l, i) => {
+              const iso = toISO(addDays(monday, i));
+              const checked = h.checks.includes(iso);
+              const future = iso > today;
+              return `<button class="day ${checked ? 'done' : ''} ${iso === today ? 'today' : ''}" data-habit-day="${h.id}|${iso}"
+                ${future ? 'disabled' : ''} aria-pressed="${checked}" aria-label="${capitalize(dayLabel(iso))}">${checked ? ICONS.check : ''}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+
+      <button class="btn primary" data-act="add-habit" style="margin:4px 0 26px">${ICONS.plus} Nuevo hábito</button>
+
+      <div class="forest">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <h2 class="h2" style="margin:0">Tu bosque</h2>
+          <span class="label">${forest.length} ${forest.length === 1 ? 'árbol' : 'árboles'}${bestStreak ? ` · 🔥 racha ${bestStreak}` : ''}</span>
+        </div>
+        ${forest.length ? `
+          <div class="forest-grid">
+            ${forest.slice(0, FOREST_MAX).map(f => `
+              <button class="mini-tree" data-forest="${esc(f.h.name)} · ${weekRangeLabel(fromISO(f.week))}${f.bonus ? ' · ¡superaste la meta!' : ''}"
+                aria-label="${esc(f.h.name)}, semana ${weekRangeLabel(fromISO(f.week))}">${treeSVG(f.h.tree, 5, f.bonus)}</button>`).join('')}
+            ${forest.length > FOREST_MAX ? `<span class="label" style="align-self:center;padding:0 8px">+${forest.length - FOREST_MAX}</span>` : ''}
+          </div>` : `
+          <p class="muted" style="font-size:14px;margin:10px 0 0">Cuando cumplas la meta semanal de un hábito, su árbol se plantará aquí para siempre 🌳</p>`}
+      </div>
+    ` : `
+      <div class="empty" style="margin-top:18px">
+        <div style="width:90px;margin:0 auto">${treeSVG(0, 0)}</div>
+        Aún no tienes hábitos.<br>Crea uno y planta tu primera semilla.
+        <div class="stack-gap" style="margin-top:16px">
+          <button class="btn soft" data-suggest="Tomar mi medicina|7">💊 Tomar mi medicina · 7 por semana</button>
+          <button class="btn soft" data-suggest="Ir al gimnasio|6">🏋️ Ir al gimnasio · 6 por semana</button>
+        </div>
+      </div>
+      <button class="btn primary" data-act="add-habit" style="margin-top:16px">${ICONS.plus} Nuevo hábito</button>
+    `}
+  `;
+}
+
+/** Marca o desmarca un día; anima el árbol y celebra si se completa la meta. */
+function toggleHabitDay(habitId, iso) {
+  const h = data.habits.find(x => x.id === habitId);
+  if (!h || iso > todayISO()) return;
+  const monday = startOfWeek(fromISO(iso));
+  const before = habitWeekCount(h, monday);
+  h.checks = h.checks.includes(iso) ? h.checks.filter(d => d !== iso) : [...h.checks, iso].sort();
+  const after = habitWeekCount(h, monday);
+  saveData();
+  renderHabits();
+
+  const card = document.getElementById('habit-' + habitId);
+  if (!card) return;
+  if (treeStage(after, h.goal) !== treeStage(before, h.goal) || after > before) {
+    card.querySelector('.tree-box').classList.add('grow');
+  }
+  if (navigator.vibrate && after > before) navigator.vibrate(after >= h.goal && before < h.goal ? [20, 60, 30] : 10);
+  if (before < h.goal && after >= h.goal) {
+    celebrate(card);
+    toast('¡Tu árbol creció completo! 🌳');
+  } else if (after > h.goal && before === h.goal) {
+    toast('¡Superaste tu meta! Tu árbol dio flores 🌸');
+  }
+}
+
+/** Pequeña lluvia de hojas sobre la tarjeta. */
+function celebrate(card) {
+  const items = ['🍃', '🌿', '✨', '🌸', '🍃', '✨'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.textContent = items[i % items.length];
+    s.style.setProperty('--x', `${10 + Math.random() * 30}%`);
+    s.style.setProperty('--dx', `${(Math.random() * 220 - 40).toFixed(0)}px`);
+    s.style.setProperty('--dy', `${(-60 - Math.random() * 90).toFixed(0)}px`);
+    s.style.setProperty('--r', `${(Math.random() * 360).toFixed(0)}deg`);
+    s.style.animationDelay = `${Math.random() * 0.15}s`;
+    card.appendChild(s);
+    setTimeout(() => s.remove(), 1400);
+  }
+}
+
+/** Crea un hábito directamente (desde las sugerencias). */
+function createHabit(name, goal) {
+  data.habits.push({ id: uid(), name, goal, tree: nextTreeIndex(), createdAt: Date.now(), checks: [] });
+  saveData();
+  renderHabits();
+  toast('Hábito creado · semilla plantada 🌱');
+}
+
+/** Formulario para crear / editar un hábito. La meta se ajusta con botones − y +. */
+function openHabitForm(habit = null) {
+  const editing = !!habit;
+  const treeIdx = editing ? habit.tree : nextTreeIndex();
+  const T = TREES[treeIdx % TREES.length];
+  let goal = editing ? habit.goal : 7;
+
+  openSheet(`
+    <div class="sheet-head"><h3>${editing ? 'Editar hábito' : 'Nuevo hábito'}</h3></div>
+    <div class="tint cat-banner" data-color="${T.card}">
+      <div class="tree-box" style="width:72px;height:72px">${treeSVG(treeIdx, 5)}</div>
+      <div><div class="muted" style="font-size:13px">Tu árbol</div><div class="name">${T.name}</div>
+        <div class="muted" style="font-size:12px">Crece cada día que cumples</div></div>
+    </div>
+    <form id="habit-form" novalidate>
+      <label class="field">
+        <span>Hábito</span>
+        <input class="input" name="name" maxlength="40" placeholder="Ej. Tomar mi medicina, Ir al gimnasio"
+          autocomplete="off" enterkeyhint="done" value="${editing ? esc(habit.name) : ''}">
+      </label>
+      <div class="error" id="f-error"></div>
+      <div class="field">
+        <span>Meta semanal</span>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Menos">−</button>
+          <div class="step-val"><b class="num" id="goal-val">${goal}</b><small id="goal-txt"></small></div>
+          <button type="button" class="step-btn" data-step="1" aria-label="Más">+</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">${editing ? 'Guardar cambios' : 'Plantar hábito 🌱'}</button>
+      ${editing ? `<button class="btn danger-soft" type="button" id="f-delete" style="margin-top:8px">${ICONS.trash} Eliminar hábito</button>` : ''}
+    </form>
+  `);
+
+  const form = $('#habit-form');
+  const paint = () => {
+    $('#goal-val').textContent = goal;
+    $('#goal-txt').textContent = goal === 7 ? 'días · todos los días' : goal === 1 ? 'día por semana' : 'días por semana';
+  };
+  paint();
+  if (!editing) form.elements.name.focus({ preventScroll: true });
+
+  form.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-step]');
+    if (!b) return;
+    goal = Math.min(7, Math.max(1, goal + Number(b.dataset.step)));
+    paint();
+  });
+
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = form.elements.name.value.trim();
+    if (!name) return formError('Escribe el nombre del hábito', form.elements.name);
+    if (editing) Object.assign(habit, { name, goal });
+    else data.habits.push({ id: uid(), name, goal, tree: treeIdx, createdAt: Date.now(), checks: [] });
+    saveData();
+    closeSheet();
+    renderHabits();
+    toast(editing ? 'Hábito actualizado' : 'Hábito creado · semilla plantada 🌱');
+  });
+
+  $('#f-delete')?.addEventListener('click', async () => {
+    const ok = await confirmDialog('¿Eliminar hábito?', `${esc(habit.name)}. También se quitarán sus árboles del bosque.`);
+    if (!ok) return;
+    data.habits = data.habits.filter(h => h.id !== habit.id);
+    saveData();
+    closeSheet();
+    renderHabits();
+    toast('Hábito eliminado');
+  });
+}
+
+/* =================================================================
+   10. AJUSTES · RESPALDO (exportar / importar JSON)
    ================================================================= */
 function openSettings() {
   const months = Object.keys(data.payments).length;
@@ -1188,7 +1623,7 @@ function openSettings() {
     <div class="sheet-head"><h3>Ajustes</h3></div>
     <div class="card" style="margin-bottom:16px">
       <div class="label">Tus datos se guardan sólo en este celular</div>
-      <div style="margin-top:6px;font-weight:600">${data.expenses.length} gastos · ${months} ${months === 1 ? 'mes' : 'meses'} con pagos</div>
+      <div style="margin-top:6px;font-weight:600">${data.expenses.length} gastos · ${months} ${months === 1 ? 'mes' : 'meses'} con pagos · ${data.habits.length} ${data.habits.length === 1 ? 'hábito' : 'hábitos'}</div>
       <p class="muted" style="font-size:14px;margin:8px 0 0">Exporta un respaldo de vez en cuando para no perder tu información si cambias de celular o borras el navegador.</p>
     </div>
     <div class="stack-gap">
@@ -1196,7 +1631,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.0</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.1</p>
   `);
 }
 
@@ -1246,7 +1681,7 @@ function importBackup(file) {
 }
 
 async function wipeAll() {
-  const ok = await confirmDialog('¿Borrar todo?', 'Se eliminarán todos tus gastos, límites y pagos. Te recomendamos exportar un respaldo antes.', 'Borrar todo');
+  const ok = await confirmDialog('¿Borrar todo?', 'Se eliminarán todos tus gastos, límites, pagos y hábitos. Te recomendamos exportar un respaldo antes.', 'Borrar todo');
   if (!ok) return;
   data = emptyData();
   saveData();
@@ -1256,7 +1691,7 @@ async function wipeAll() {
 }
 
 /* =================================================================
-   10. COMPONENTES: hoja inferior, confirmación y aviso
+   11. COMPONENTES: hoja inferior, confirmación y aviso
    ================================================================= */
 let sheetOpen = false;
 let sheetContext = null; // recuerda qué lista abrir de nuevo tras editar
@@ -1317,12 +1752,13 @@ function toast(msg, ok = true) {
 }
 
 /* =================================================================
-   11. NAVEGACIÓN Y EVENTOS
+   12. NAVEGACIÓN Y EVENTOS
    ================================================================= */
 function renderAll() {
   renderAdd();
   renderWeek();
   renderBudget();
+  renderHabits();
 }
 
 function switchTab(tab) {
@@ -1335,7 +1771,7 @@ function switchTab(tab) {
 
 /** Un solo "escuchador" de clics para toda la app (delegación de eventos). */
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay]');
+  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay],[data-habit-day],[data-edit-habit],[data-suggest],[data-forest]');
   if (!t) return;
   const d = t.dataset;
 
@@ -1361,6 +1797,10 @@ document.addEventListener('click', ev => {
   }
   if (d.weekCat) return openWeekCategory(d.weekCat);
   if (d.togglePay) return togglePayment(d.togglePay);
+  if (d.habitDay) { const [id, iso] = d.habitDay.split('|'); return toggleHabitDay(id, iso); }
+  if (d.editHabit) { const h = data.habits.find(x => x.id === d.editHabit); return h && openHabitForm(h); }
+  if (d.suggest) { const [name, goal] = d.suggest.split('|'); return createHabit(name, Number(goal)); }
+  if (d.forest) return toast(d.forest);
   if (d.editPay) {
     const p = (data.payments[currentMonthKey()] || []).find(x => x.id === d.editPay);
     return p && openPaymentForm(p);
@@ -1381,6 +1821,10 @@ document.addEventListener('click', ev => {
     case 'export':      return exportBackup();
     case 'import':      return $('#import-file').click();
     case 'wipe':        return wipeAll();
+    case 'add-habit':   return openHabitForm();
+    case 'habit-prev':  ui.habitWeek = addDays(ui.habitWeek, -7); return renderHabits();
+    case 'habit-next':  ui.habitWeek = addDays(ui.habitWeek, 7);  return renderHabits();
+    case 'habit-today': ui.habitWeek = startOfWeek(new Date());   return renderHabits();
   }
 });
 
@@ -1424,7 +1868,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* =================================================================
-   12. INICIO
+   13. INICIO
    ================================================================= */
 data = loadData();
 renderAll();
