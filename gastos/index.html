@@ -13,7 +13,7 @@
 
     Índice del código:
       1. <style>  → variables de color, componentes y modo oscuro
-      2. <body>   → estructura: 4 pantallas, barra inferior, hoja inferior,
+      2. <body>   → estructura: 5 pantallas, barra inferior, hoja inferior,
                     diálogo de confirmación y aviso (toast)
       3. <script> → configuración, almacenamiento, utilidades, pantallas,
                     formularios, respaldo e inicio
@@ -395,6 +395,59 @@
     .step-val small { color: var(--muted); font-size: 13px; font-weight: 500; }
 
     /* =========================================================
+       6c. PENDIENTES
+       ========================================================= */
+    .todo-add { display: flex; gap: 10px; margin: 18px 0 4px; }
+    .todo-add .input { flex: 1; min-height: 56px; }
+    .todo-add-btn {
+      width: 56px; height: 56px; border-radius: 16px; flex: none; display: grid; place-items: center;
+      background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark);
+    }
+    .todo-add-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+    .todo-add-btn svg { width: 24px; height: 24px; }
+    .todo-group { display: flex; flex-direction: column; gap: 10px; }
+    .todo-item {
+      display: flex; align-items: center; gap: 4px; padding: 6px 12px 6px 6px; min-height: 60px;
+      background: var(--surface); border-radius: 18px; box-shadow: 0 3px 0 var(--line);
+      transition: opacity .25s, transform .25s;
+    }
+    .todo-check {
+      width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    }
+    .todo-check::before {
+      content: ""; grid-area: 1 / 1; width: 28px; height: 28px; border-radius: 50%;
+      border: 2.5px solid var(--muted); transition: background .2s, border-color .2s, transform .2s;
+    }
+    .todo-check svg { grid-area: 1 / 1; width: 16px; height: 16px; color: #fff; opacity: 0; transform: scale(.4); transition: .2s; }
+    .todo-check:active::before { transform: scale(.85); }
+    .todo-item.done .todo-check::before, .todo-item.checking .todo-check::before { background: var(--ok); border-color: var(--ok); }
+    .todo-item.done .todo-check svg, .todo-item.checking .todo-check svg { opacity: 1; transform: none; }
+    .todo-item.checking { opacity: .45; transform: translateY(6px); }
+    .todo-item.checking .todo-text { text-decoration: line-through; }
+    .todo-text {
+      flex: 1; min-width: 0; min-height: 48px; text-align: left; font-size: 16px; font-weight: 500;
+      overflow-wrap: anywhere; padding: 4px 0;
+    }
+    .todo-item.done { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+    .todo-item.done .todo-text { text-decoration: line-through; color: var(--muted); }
+    .todo-left { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; background: var(--surface-2); padding: 3px 8px; border-radius: 99px; }
+    .todo-in { animation: rowIn .45s cubic-bezier(.2, .8, .2, 1); }
+    .todo-empty { position: relative; overflow: hidden; margin-top: 22px; }
+    .todo-pig { width: 96px; margin: 0 auto 8px; }
+    .todo-pig svg { width: 100%; display: block; overflow: visible; transform-origin: 50% 90%; }
+    .todo-empty b { color: var(--text); font-size: 18px; }
+
+    /* Numerito en la pestaña */
+    .tab { position: relative; }
+    .tab-badge {
+      position: absolute; top: 4px; left: calc(50% + 6px);
+      min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px;
+      background: #FF5C8A; color: #fff; font-size: 11px; font-weight: 800; line-height: 19px; text-align: center;
+      box-shadow: 0 0 0 2px var(--bg);
+    }
+    .tab-badge[hidden] { display: none; }
+
+    /* =========================================================
        7. BARRA DE NAVEGACIÓN INFERIOR
        ========================================================= */
     .tabbar {
@@ -404,11 +457,11 @@
       -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
       border-top: 1px solid var(--line);
     }
-    .tabbar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .tabbar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .tab {
       min-height: 56px; border-radius: 18px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap;
+      color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: -.01em;
       transition: background .2s, color .2s, transform .12s;
     }
     .tab svg { width: 24px; height: 24px; }
@@ -501,6 +554,10 @@
       white-space: nowrap; max-width: calc(100vw - 32px);
     }
     .toast.show { transform: translate(-50%, 0); }
+    .toast-action {
+      margin-left: 6px; min-height: 36px; padding: 0 14px; border-radius: 99px;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 14px;
+    }
     .toast .ok { width: 22px; height: 22px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
     .toast .ok svg { width: 14px; height: 14px; }
     @media (prefers-color-scheme: dark) { .toast { background: #F4F1FB; color: #17131F; } }
@@ -612,6 +669,9 @@
   <!-- ===================== PANTALLA 4: HÁBITOS ===================== -->
   <main id="view-habits" class="view" aria-label="Hábitos semanales"></main>
 
+  <!-- ===================== PANTALLA 5: PENDIENTES ================== -->
+  <main id="view-todo" class="view" aria-label="Pendientes"></main>
+
   <!-- Barra inferior con las 3 pestañas -->
   <nav class="tabbar" aria-label="Navegación">
     <div class="tabbar-inner">
@@ -623,13 +683,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         Semana
       </button>
-      <button class="tab" data-tab="budget" aria-label="Presupuesto">
+      <button class="tab" data-tab="budget" aria-label="Pagos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>
-        Presupuesto
+        Pagos
       </button>
       <button class="tab" data-tab="habits" aria-label="Hábitos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg>
         Hábitos
+      </button>
+      <button class="tab" data-tab="todo" aria-label="Pendientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></svg>
+        Pendientes
+        <span class="tab-badge" id="todo-badge" hidden></span>
       </button>
     </div>
   </nav>
@@ -711,12 +776,13 @@ const DAYS_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
      expenses: [{ id, cat, date:'AAAA-MM-DD', amount, detail, createdAt }],
      limits:   { basicos: 1200, ... }            // límite semanal opcional
      payments: { 'AAAA-MM': [{ id, name, amount, due:'AAAA-MM-DD'|'', paid, paidAt }] },
-     habits:   [{ id, name, goal:1-7, tree:índice de TREES, createdAt, checks:['AAAA-MM-DD', ...] }]
+     habits:   [{ id, name, goal:1-7, tree:índice de TREES, createdAt, checks:['AAAA-MM-DD', ...] }],
+     todos:    [{ id, text, done, createdAt, doneAt }]   // los hechos se borran 24 h después
    }
    ================================================================= */
 
 function emptyData() {
-  return { version: 1, expenses: [], limits: {}, payments: {}, habits: [] };
+  return { version: 1, expenses: [], limits: {}, payments: {}, habits: [], todos: [] };
 }
 
 /** Valida y normaliza datos (se usa al cargar y al importar respaldo). */
@@ -755,6 +821,17 @@ function normalizeData(raw) {
           paidAt: +p.paidAt || 0,
         }));
     }
+  }
+  if (Array.isArray(raw.todos)) {
+    d.todos = raw.todos
+      .filter(t => t && String(t.text || '').trim())
+      .map(t => ({
+        id: String(t.id || uid()),
+        text: String(t.text).trim().slice(0, 120),
+        done: !!t.done,
+        createdAt: +t.createdAt || Date.now(),
+        doneAt: t.done ? (+t.doneAt || Date.now()) : 0,
+      }));
   }
   if (Array.isArray(raw.habits)) {
     d.habits = raw.habits
@@ -1918,6 +1995,182 @@ function playSaveAnimation({ form, expense, weekBefore, crossedLimit, after }) {
 }
 
 /* =================================================================
+   9c. PENDIENTES (to-do list)
+   - Escribes arriba y se agrega al instante (sin formularios).
+   - Lo marcado como hecho se borra solo 24 horas después.
+   - Eliminar no pide confirmación: muestra "Deshacer".
+   ================================================================= */
+const TODO_TTL = 24 * 60 * 60 * 1000; // 24 horas en milisegundos
+
+/** Quita los pendientes hechos hace más de 24 h. Devuelve true si borró algo. */
+function purgeTodos() {
+  const now = Date.now();
+  const before = data.todos.length;
+  data.todos = data.todos.filter(t => !t.done || now - t.doneAt < TODO_TTL);
+  if (data.todos.length !== before) { saveData(); return true; }
+  return false;
+}
+
+/** "21 h" / "35 min": tiempo que falta para que se borre un pendiente hecho. */
+function timeLeft(doneAt) {
+  const ms = Math.max(0, doneAt + TODO_TTL - Date.now());
+  const h = Math.floor(ms / 3600000);
+  return h >= 1 ? `${h} h` : `${Math.max(1, Math.ceil(ms / 60000))} min`;
+}
+
+/** Numerito de la pestaña con los pendientes que faltan. */
+function updateTodoBadge() {
+  const n = data.todos.filter(t => !t.done).length;
+  const badge = $('#todo-badge');
+  badge.textContent = n > 99 ? '99+' : n;
+  badge.hidden = n === 0;
+}
+
+/**
+ * Dibuja la pantalla. La parte de arriba (título y campo para escribir) se crea una sola vez
+ * para que el teclado no se cierre al agregar varios pendientes seguidos.
+ */
+function renderTodos() {
+  const view = $('#view-todo');
+  if (!$('#todo-form')) {
+    view.innerHTML = `
+      <div class="topbar">
+        <div class="eyebrow">Lista de pendientes</div>
+        <button class="icon-btn" data-act="settings" aria-label="Ajustes">${ICONS.gear}</button>
+      </div>
+      <h1 class="big-title">Pendientes</h1>
+      <form id="todo-form" class="todo-add" autocomplete="off">
+        <input class="input" id="todo-input" maxlength="120" placeholder="Agregar pendiente…" enterkeyhint="done" aria-label="Nuevo pendiente">
+        <button class="todo-add-btn" type="submit" aria-label="Agregar">${ICONS.plus}</button>
+      </form>
+      <div id="todo-list"></div>`;
+    $('#todo-form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const input = $('#todo-input');
+      const text = input.value.trim();
+      if (!text) return input.focus();
+      const todo = { id: uid(), text, done: false, createdAt: Date.now(), doneAt: 0 };
+      data.todos.unshift(todo);
+      saveData();
+      input.value = '';
+      input.focus(); // listo para escribir el siguiente
+      renderTodos();
+      flash(document.querySelector(`[data-todo="${todo.id}"]`), 'row-new', 1900);
+    });
+  }
+
+  updateTodoBadge();
+  const pending = data.todos.filter(t => !t.done);
+  const done = data.todos.filter(t => t.done).sort((a, b) => b.doneAt - a.doneAt);
+
+  const item = t => `
+    <div class="todo-item ${t.done ? 'done' : ''}" data-todo="${t.id}">
+      <button class="todo-check" data-toggle-todo="${t.id}" aria-pressed="${t.done}"
+        aria-label="${t.done ? 'Marcar como pendiente' : 'Marcar como hecho'}">${ICONS.check}</button>
+      <button class="todo-text" data-edit-todo="${t.id}">${esc(t.text)}</button>
+      ${t.done ? `<span class="todo-left" data-done-at="${t.doneAt}" title="Se borra en">${timeLeft(t.doneAt)}</span>` : ''}
+    </div>`;
+
+  $('#todo-list').innerHTML = `
+    ${pending.length ? `
+      <h2 class="h2">Por hacer · ${pending.length}</h2>
+      <div class="todo-group">${pending.map(item).join('')}</div>`
+    : `
+      <div class="empty todo-empty" id="todo-empty">
+        <div class="todo-pig">${pigSVG()}</div>
+        ${done.length ? '<b>¡Todo listo! 🎉</b><br>Terminaste todos tus pendientes.' : 'Aún no tienes pendientes.<br>Escribe arriba lo que tengas que hacer.'}
+      </div>`}
+    ${done.length ? `
+      <h2 class="h2">Hechos <span class="label">· se borran en 24 h</span></h2>
+      <div class="todo-group">${done.map(item).join('')}</div>` : ''}
+  `;
+}
+
+/** Marca o desmarca un pendiente (con animación antes de moverlo de sección). */
+function toggleTodo(id) {
+  const t = data.todos.find(x => x.id === id);
+  if (!t) return;
+  const wasLastPending = !t.done && data.todos.filter(x => !x.done).length === 1;
+  t.done = !t.done;
+  t.doneAt = t.done ? Date.now() : 0;
+  saveData();
+  updateTodoBadge();
+
+  const el = document.querySelector(`[data-todo="${id}"]`);
+  if (t.done && el && !reduceMotion()) {
+    el.classList.add('checking');
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(() => {
+      renderTodos();
+      flash(document.querySelector(`[data-todo="${id}"]`), 'todo-in', 600);
+      if (wasLastPending) {
+        const box = $('#todo-empty');
+        flash(box?.querySelector('.todo-pig'), 'bump', 600);
+        if (box) celebrate(box);
+        if (navigator.vibrate) navigator.vibrate([20, 60, 30]);
+      }
+    }, 320);
+  } else {
+    renderTodos();
+    if (!t.done) flash(document.querySelector(`[data-todo="${id}"]`), 'todo-in', 600);
+  }
+}
+
+/** Hoja para editar o eliminar un pendiente. */
+function openTodoForm(todo) {
+  openSheet(`
+    <div class="sheet-head"><h3>Editar pendiente</h3></div>
+    <form id="todo-edit" novalidate>
+      <label class="field">
+        <span>Pendiente</span>
+        <input class="input" name="text" maxlength="120" autocomplete="off" enterkeyhint="done" value="${esc(todo.text)}">
+      </label>
+      <div class="error" id="f-error"></div>
+      <button class="btn primary" type="submit">Guardar cambios</button>
+      <button class="btn danger-soft" type="button" id="f-delete" style="margin-top:8px">${ICONS.trash} Eliminar pendiente</button>
+    </form>
+  `);
+  const form = $('#todo-edit');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const text = form.elements.text.value.trim();
+    if (!text) return formError('Escribe el pendiente', form.elements.text);
+    todo.text = text;
+    saveData();
+    closeSheet();
+    renderTodos();
+    toast('Pendiente actualizado');
+  });
+  // Eliminar sin confirmar, con opción de "Deshacer"
+  $('#f-delete').addEventListener('click', () => {
+    const index = data.todos.findIndex(x => x.id === todo.id);
+    data.todos.splice(index, 1);
+    saveData();
+    closeSheet();
+    renderTodos();
+    toast('Pendiente eliminado', true, {
+      label: 'Deshacer',
+      fn: () => {
+        data.todos.splice(Math.min(index, data.todos.length), 0, todo);
+        saveData();
+        renderTodos();
+        flash(document.querySelector(`[data-todo="${todo.id}"]`), 'row-new', 1900);
+      },
+    });
+  });
+}
+
+// Cada minuto: borra lo que ya cumplió 24 h y actualiza los "21 h" sin redibujar (no cierra el teclado)
+setInterval(() => {
+  if (purgeTodos()) {
+    if (document.activeElement?.id !== 'todo-input' && !sheetOpen) renderTodos();
+    else updateTodoBadge();
+    return;
+  }
+  document.querySelectorAll('[data-done-at]').forEach(el => { el.textContent = timeLeft(+el.dataset.doneAt); });
+}, 60000);
+
+/* =================================================================
    10. AJUSTES · RESPALDO (exportar / importar JSON)
    ================================================================= */
 function openSettings() {
@@ -1926,7 +2179,7 @@ function openSettings() {
     <div class="sheet-head"><h3>Ajustes</h3></div>
     <div class="card" style="margin-bottom:16px">
       <div class="label">Tus datos se guardan sólo en este celular</div>
-      <div style="margin-top:6px;font-weight:600">${data.expenses.length} gastos · ${months} ${months === 1 ? 'mes' : 'meses'} con pagos · ${data.habits.length} ${data.habits.length === 1 ? 'hábito' : 'hábitos'}</div>
+      <div style="margin-top:6px;font-weight:600">${data.expenses.length} gastos · ${months} ${months === 1 ? 'mes' : 'meses'} con pagos · ${data.habits.length} ${data.habits.length === 1 ? 'hábito' : 'hábitos'} · ${data.todos.length} ${data.todos.length === 1 ? 'pendiente' : 'pendientes'}</div>
       <p class="muted" style="font-size:14px;margin:8px 0 0">Exporta un respaldo de vez en cuando para no perder tu información si cambias de celular o borras el navegador.</p>
     </div>
     <div class="stack-gap">
@@ -1934,7 +2187,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.6</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.7</p>
   `);
 }
 
@@ -1984,7 +2237,7 @@ function importBackup(file) {
 }
 
 async function wipeAll() {
-  const ok = await confirmDialog('¿Borrar todo?', 'Se eliminarán todos tus gastos, límites, pagos y hábitos. Te recomendamos exportar un respaldo antes.', 'Borrar todo');
+  const ok = await confirmDialog('¿Borrar todo?', 'Se eliminarán todos tus gastos, límites, pagos, hábitos y pendientes. Te recomendamos exportar un respaldo antes.', 'Borrar todo');
   if (!ok) return;
   data = emptyData();
   saveData();
@@ -2046,12 +2299,22 @@ function confirmDialog(title, text, okLabel = 'Eliminar') {
 }
 
 let toastTimer;
-function toast(msg, ok = true) {
+/**
+ * Aviso breve arriba. Opcional: action = { label, fn } agrega un botón (ej. "Deshacer").
+ */
+function toast(msg, ok = true, action = null) {
   const el = $('#toast');
   el.innerHTML = (ok ? `<span class="ok">${ICONS.check}</span>` : '⚠️') + `<span>${esc(msg)}</span>`;
+  if (action) {
+    const btn = document.createElement('button');
+    btn.className = 'toast-action';
+    btn.textContent = action.label;
+    btn.onclick = () => { el.classList.remove('show'); action.fn(); };
+    el.appendChild(btn);
+  }
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), action ? 5000 : 2200);
 }
 
 /* =================================================================
@@ -2062,6 +2325,7 @@ function renderAll() {
   renderWeek();
   renderBudget();
   renderHabits();
+  renderTodos();
 }
 
 function switchTab(tab) {
@@ -2075,7 +2339,7 @@ function switchTab(tab) {
 
 /** Un solo "escuchador" de clics para toda la app (delegación de eventos). */
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay],[data-habit-day],[data-edit-habit],[data-suggest],[data-forest]');
+  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay],[data-habit-day],[data-edit-habit],[data-suggest],[data-forest],[data-toggle-todo],[data-edit-todo]');
   if (!t) return;
   const d = t.dataset;
 
@@ -2105,6 +2369,8 @@ document.addEventListener('click', ev => {
   if (d.editHabit) { const h = data.habits.find(x => x.id === d.editHabit); return h && openHabitForm(h); }
   if (d.suggest) { const [name, goal] = d.suggest.split('|'); return createHabit(name, Number(goal)); }
   if (d.forest) return toast(d.forest);
+  if (d.toggleTodo) return toggleTodo(d.toggleTodo);
+  if (d.editTodo) { const t = data.todos.find(x => x.id === d.editTodo); return t && openTodoForm(t); }
   if (d.editPay) {
     const p = (data.payments[currentMonthKey()] || []).find(x => x.id === d.editPay);
     return p && openPaymentForm(p);
@@ -2167,6 +2433,7 @@ $('#import-file').addEventListener('change', ev => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || sheetOpen) return;
   data = loadData();
+  purgeTodos();
   renderAll();
 });
 
@@ -2174,6 +2441,7 @@ document.addEventListener('visibilitychange', () => {
    13. INICIO
    ================================================================= */
 data = loadData();
+purgeTodos();
 renderAll();
 playSplash();
 
