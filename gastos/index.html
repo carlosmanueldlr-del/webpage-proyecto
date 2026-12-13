@@ -65,6 +65,7 @@
       --c-comida:  #F2F08A;  --c-comida-d:  #CFCB45;
       --c-lujo:    #E3C6F0;  --c-lujo-d:    #C497DA;
       --c-social:  #8E6CF0;  --c-social-d:  #6646D6;
+      --c-fijos:   #CDEFD9;  --c-fijos-d:   #8FCFA6;
       --c-extra:   #CDEFD9;  --c-extra-d:   #93D2AA;   /* usado en pagos */
 
       --radius: 22px;
@@ -176,6 +177,7 @@
     [data-color="comida"]  { --c: var(--c-comida);  --cd: var(--c-comida-d); }
     [data-color="lujo"]    { --c: var(--c-lujo);    --cd: var(--c-lujo-d); }
     [data-color="social"]  { --c: var(--c-social);  --cd: var(--c-social-d); }
+    [data-color="fijos"]   { --c: var(--c-fijos);   --cd: var(--c-fijos-d); }
     [data-color="extra"]   { --c: var(--c-extra);   --cd: var(--c-extra-d); }
 
     .bubble {
@@ -208,6 +210,11 @@
     }
     .cat-card:active { transform: scale(.96) translateY(2px); }
     .cat-card .name { font-weight: 700; font-size: 16px; line-height: 1.2; }
+    /* Si el número de categorías es impar, la última ocupa todo el ancho */
+    .cat-grid > .cat-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1; min-height: 92px; flex-direction: row; align-items: center; justify-content: flex-start;
+    }
+    .cat-grid > .cat-card:last-child:nth-child(odd) .plus { top: 50%; transform: translateY(-50%); }
     .cat-card .sub { font-size: 13px; margin-top: 4px; }
     .cat-card .plus {
       position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%;
@@ -742,6 +749,7 @@ const ICONS = {
   edit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
   trash:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
   check:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  home:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V19a1 1 0 0 0 1 1h3.5v-5h3v5H17a1 1 0 0 0 1-1V9.5"/></svg>',
   plus:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
   copy:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
@@ -758,6 +766,7 @@ const CATEGORIES = [
   { id: 'comida',  name: 'Comida y restaurantes fuera', short: 'Comida',  icon: 'food',   dark: false },
   { id: 'lujo',    name: 'Lujo',                        short: 'Lujo',    icon: 'gem',    dark: false },
   { id: 'social',  name: 'Vida social',                 short: 'Social',  icon: 'people', dark: true  },
+  { id: 'fijos',   name: 'Gastos fijos',                short: 'Fijos',   icon: 'home',   dark: false },
 ];
 const catById = id => CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
 
@@ -819,6 +828,7 @@ function normalizeData(raw) {
           due: isISODate(p.due) ? p.due : '',
           paid: !!p.paid,
           paidAt: +p.paidAt || 0,
+          expenseId: p.expenseId ? String(p.expenseId) : '',
         }));
     }
   }
@@ -1351,10 +1361,34 @@ function togglePayment(id) {
     card.style.opacity = '.4';
     card.style.transform = 'translateY(6px)';
     if (navigator.vibrate) navigator.vibrate(12);
-    setTimeout(renderBudget, 280);
+    setTimeout(() => { renderBudget(); offerFixedExpense(p); }, 280);
   } else {
     renderBudget();
+    if (p.paid) offerFixedExpense(p);
   }
+}
+
+/**
+ * Al marcar un pago como pagado, ofrece registrarlo también como "Gasto fijo"
+ * (con fecha de hoy). Si ya se registró antes, no vuelve a preguntar.
+ */
+async function offerFixedExpense(p) {
+  if (!(p.amount > 0)) return;
+  if (p.expenseId && data.expenses.some(e => e.id === p.expenseId)) return;
+  const ok = await confirmDialog('¿Registrarlo también como gasto fijo?',
+    `<b>${esc(p.name)} · ${money(p.amount)}</b><br>Se sumará a tus gastos de esta semana.`,
+    'Sí, registrar', { variant: 'primary', cancelLabel: 'No, gracias' });
+  if (!ok) return;
+  const date = todayISO();
+  const limit = data.limits.fijos;
+  const before = catWeekTotal('fijos', date);
+  const expense = { id: uid(), cat: 'fijos', date, amount: p.amount, detail: p.name, createdAt: Date.now() };
+  data.expenses.push(expense);
+  p.expenseId = expense.id;
+  saveData();
+  renderAll();
+  if (limit && before <= limit && before + p.amount > limit) toast('Te pasaste del límite de Fijos', false);
+  else toast(`Registrado en gastos fijos · ${money(p.amount)}`);
 }
 
 /** Formulario para agregar / editar un pago del mes visible. */
@@ -2187,7 +2221,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.7</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.8</p>
   `);
 }
 
@@ -2280,12 +2314,17 @@ function closeSheet(fromHistory = false) {
 window.addEventListener('popstate', () => closeSheet(true));
 
 /** Diálogo de confirmación que devuelve una promesa true/false. */
-function confirmDialog(title, text, okLabel = 'Eliminar') {
+/**
+ * Diálogo de confirmación. opts.variant: 'danger' (rojo, para eliminar) o 'primary' (morado).
+ */
+function confirmDialog(title, text, okLabel = 'Eliminar', { variant = 'danger', cancelLabel = 'Cancelar' } = {}) {
   return new Promise(resolve => {
     const wrap = $('#dialog');
     $('#dialog-title').textContent = title;
     $('#dialog-text').innerHTML = text;
     $('#dialog-ok').textContent = okLabel;
+    $('#dialog-ok').className = 'btn ' + variant;
+    $('#dialog-cancel').textContent = cancelLabel;
     wrap.classList.add('show');
     const done = val => {
       wrap.classList.remove('show');
