@@ -3,7 +3,7 @@
      si no hay conexión, se usa la copia guardada.
    - Íconos y fuentes se sirven desde la copia guardada y se actualizan en segundo plano.
    Si cambias index.html, sube el número de CACHE. */
-const CACHE = 'mis-gastos-v8';
+const CACHE = 'mis-gastos-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
