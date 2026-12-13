@@ -20,7 +20,8 @@
   -->
 
   <!-- Viewport: viewport-fit=cover permite usar toda la pantalla del iPhone (notch) -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- maximum-scale=1 evita que iPhone haga zoom al tocar un campo de texto -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <title>Mis Gastos</title>
   <meta name="description" content="Controla tus gastos semanales y tu presupuesto mensual.">
 
@@ -98,7 +99,8 @@
     /* =========================================================
        2. BASE
        ========================================================= */
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* touch-action: manipulation evita el zoom con doble toque en iPhone */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
@@ -2251,7 +2253,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.9</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.10</p>
   `);
 }
 
