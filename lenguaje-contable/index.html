@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de lenguaje contable</title>
+<meta name="claude:search" content="App de estudio de lenguaje contable organizada en seis unidades: balance general, estado de resultados, partida doble, registro con IVA, pólizas, y mayor con balanza de comprobación. Cada unidad tiene repaso, tarjetas de memoria, práctica con asientos que se califican solos y un quiz, además de un examen mixto. Diseño en blanco y negro con un campo verde menta; funciona en computadora y celular.">
+<meta name="theme-color" content="#b8f5d0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f4f4f4,#151515);--field:light-dark(#b8f5d0,#0a0a0a);--fink:light-dark(#0a0a0a,#b8f5d0);--btn:light-dark(#0a0a0a,#b8f5d0);--btnink:light-dark(#fff,#0a0a0a);--ok:light-dark(#0b6e3c,#86e8ae);--okbg:light-dark(#dff9e9,#0f2e1d);--bad:light-dark(#a8231b,#ff8f86);--badbg:light-dark(#fde8e6,#3a1514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:36px 0 12px}
+h3{font-size:19px;margin:22px 0 8px;line-height:1.2}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.bar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-size:19px;text-decoration:none;white-space:nowrap;flex:none}
+@media(max-width:620px){.brand .lg{display:none}}
+.scroll{overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
+.scroll a{flex:none}
+.bar nav{margin-left:auto}
+.cols.w{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0;list-style:none;counter-reset:f}
+.flow li{counter-increment:f;padding:10px 14px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600}
+.flow li:nth-child(odd){background:var(--field);color:var(--fink)}
+.flow li::before{content:counter(f) '. '}
+.bar nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.bar nav a.on{background:var(--field);color:var(--fink)}
+.hero{background:var(--field);color:var(--fink);padding-block:clamp(28px,5vw,56px);border-bottom:1px solid var(--line)}
+.hero p{font-size:17px;margin-top:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:24px 40px;margin-top:22px;align-items:flex-end}
+.big{font-size:clamp(40px,7vw,64px)}
+.lbl{font-size:14px;color:inherit;opacity:.8}
+.tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:11px 16px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600}
+.tabs a.on{background:var(--fink);color:var(--field)}
+main{padding-bottom:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.unit{display:flex;flex-direction:column;gap:10px;padding:22px;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none;background:var(--bg)}
+.unit:hover{background:var(--soft)}
+.unit .num{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:500}
+.unit h3{margin:0;font-size:24px}
+.unit ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.unit.dark{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.unit.dark ul{color:inherit;opacity:.85}
+.meter{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ink)}
+.unit.dark .meter{background:transparent;border-color:currentColor}.unit.dark .meter i{background:currentColor}
+.stats{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.unit.dark .stats{color:inherit}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.soft{background:var(--soft);border:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
+td.in{padding-left:28px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--field);color:var(--fink);font-size:13px;font-weight:600;white-space:nowrap}
+.warn{border-left:4px solid var(--bad);background:var(--badbg);padding:12px 16px;border-radius:0 10px 10px 0;margin:10px 0}
+.warn p{margin:0 0 6px}.warn p:last-child{margin:0}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rule b.k{font-family:"Space Grotesk",sans-serif;font-size:22px;grid-row:span 2}
+.steps{display:grid;gap:8px;margin:12px 0}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.step .b{height:30px;border-radius:6px;background:var(--ink);min-width:4px}
+.step .b.g{background:var(--field);border:1px solid var(--ink)}
+.step span{font-variant-numeric:tabular-nums;font-weight:600}
+.tacct{display:inline-grid;grid-template-columns:1fr 1fr;min-width:220px;margin:8px 16px 8px 0;font-variant-numeric:tabular-nums;vertical-align:top}
+.tacct .h{grid-column:1/3;text-align:center;font-weight:600;border-bottom:2px solid var(--ink);padding:4px 8px}
+.tacct .d{border-right:2px solid var(--ink);padding:4px 10px;text-align:right}
+.tacct .c{padding:4px 10px;text-align:right}
+.tacct .s{border-top:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.chip.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.q{font-size:18px;line-height:1.45;margin:0 0 16px;max-width:70ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.opt{min-height:52px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok,.row.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad,.row.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.fb{margin-top:16px}
+.fb .res{font-weight:600;margin-bottom:6px}
+.fb .res.ok{color:var(--ok)}.fb .res.bad{color:var(--bad)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--mute)}
+.prog .meter{flex:1}
+.op{font-size:18px;line-height:1.45;padding:16px 18px;border-radius:12px;background:var(--field);color:var(--fink);margin:0 0 16px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;padding:8px;border-radius:12px;border:1.5px solid transparent}
+.row select,.row input,.nf select,.nf input{min-height:44px;width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.row input,.nf input{text-align:right;font-variant-numeric:tabular-nums}
+.x{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.rowh{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;padding:0 9.5px;font-size:13px;color:var(--mute);font-weight:600}
+.rowh span:nth-child(2),.rowh span:nth-child(3){text-align:right}
+.sums{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-variant-numeric:tabular-nums;font-size:15px}
+.sums .eq{font-weight:600}
+.nf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.nf label{display:grid;gap:4px;font-size:14px;font-weight:600;padding:8px;border-radius:12px;border:1.5px solid transparent}
+.nf label.ok{border-color:var(--ok);background:var(--okbg)}
+.nf label.bad{border-color:var(--bad);background:var(--badbg)}
+.nf small{font-weight:400}
+.tp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.poliza{border:2px solid var(--ink);border-radius:10px;padding:14px;margin-top:12px}
+.poliza .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-weight:600;margin-bottom:6px}
+.poliza .pf{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:14px;color:var(--mute)}
+.fc{min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:28px 22px;border-radius:16px;border:1.5px solid var(--ink);cursor:pointer;background:var(--bg);width:100%}
+.fc.back{background:var(--field);color:var(--fink)}
+.fc .front{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.15}
+.fc .ans{font-size:17px;max-width:52ch}
+.fc .hint{font-size:13px;opacity:.75}
+.tight p{margin-bottom:8px}
+.note{font-size:14px;color:var(--mute)}
+.sec{scroll-margin-top:72px}
+.toc{margin:20px 0 0}
+.toc a{padding:8px 12px;border-radius:8px;background:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:620px){
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ .row select{grid-column:1/-1}
+ .rowh{display:none}
+ .row input::placeholder{color:var(--mute)}
+ table{font-size:14px}
+ th,td{padding:7px 6px}
+}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="#" aria-label="Inicio">LC<span class="lg"> · Lenguaje contable</span></a><nav class="scroll" id="nav" aria-label="Unidades"></nav></div></header>
+<main id="app"><div class="hero"><div class="wrap"><h1>Lenguaje contable</h1><p>Cargando tu guía de estudio…</p></div></div></main>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const R=x=>Math.round(x*100)/100;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const m2=x=>'$'+Number(x).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const m0=x=>'$'+Number(x).toLocaleString('es-MX',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/[$,\s]/g,''));return isNaN(n)?null:n};
+const app=document.getElementById('app');
+
+/* ---------- progreso guardado ---------- */
+const KEY='lc-estudio-v1';
+let S={q:{},p:{},k:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const addP=(u,ok)=>{const p=S.p[u]||[0,0];p[1]++;if(ok)p[0]++;S.p[u]=p;save()};
+
+/* ---------- catálogo de cuentas ---------- */
+const G={AC:'Activo circulante',ANC:'Activo no circulante',PCP:'Pasivo a corto plazo',PLP:'Pasivo a largo plazo',CC:'Capital contribuido',CG:'Capital ganado',ING:'Ingresos',EGR:'Egresos'};
+const ACC=[
+['Caja','AC','Dinero en efectivo propiedad de la empresa.'],
+['Bancos','AC','Dinero disponible que la empresa tiene en el banco.'],
+['Inversiones temporales','AC','Dinero en el banco restringido hasta una fecha determinada.'],
+['Almacén','AC','También Inventarios o Mercancías: mercancía lista para vender. Entra y sale al precio de costo.'],
+['Clientes','AC','Nos deben por mercancía que vendimos a crédito.'],
+['Deudores diversos','AC','Nos deben por algo diferente a mercancía (p. ej. préstamo a un empleado).'],
+['Documentos por cobrar','AC','Pagarés firmados a nuestro favor por clientes o deudores; pueden generar intereses.'],
+['Pagos anticipados','AC','Servicios pagados por adelantado por más de 1 mes (rentas, primas de seguro). Es un derecho.'],
+['Anticipo a proveedores','AC','Mercancía que pagamos antes de recibirla.'],
+['IVA acreditable','AC','IVA de compras o gastos pagados al contado.'],
+['IVA por acreditar','AC','IVA de compras o gastos a crédito (aún no pagados).'],
+['Terrenos','ANC','Predios propiedad de la empresa. No se deprecian.'],
+['Edificios','ANC','Construcciones propiedad de la empresa.'],
+['Mobiliario y equipo de oficina','ANC','Muebles de uso cotidiano de la empresa (escritorios, sillas, estantería).'],
+['Equipo de reparto','ANC','Vehículos para distribuir mercancía.'],
+['Equipo de transporte','ANC','Vehículos para transportar al personal.'],
+['Equipo de cómputo','ANC','Computadoras, equipo electrónico y periféricos.'],
+['Maquinaria y equipo','ANC','Máquinas para transformar o fabricar producto.'],
+['Depreciación acumulada','ANC','Pérdida de valor de propiedad, planta y equipo (excepto terrenos). Su naturaleza es acreedora.'],
+['Gastos de instalación','ANC','Gastos importantes hechos al instalar el edificio.'],
+['Amortización acumulada','ANC','Pérdida de valor de gastos de instalación, marcas, papelería o propaganda. Naturaleza acreedora.'],
+['Patentes y marcas','ANC','Derechos sobre el uso y disfrute de un bien o servicio.'],
+['Papelería y útiles','ANC','Grandes cantidades de papelería para usar en más de 1 año.'],
+['Propaganda y publicidad','ANC','Gran campaña publicitaria que se usará más de 1 año.'],
+['Software','ANC','Derecho a usar un paquete informático.'],
+['Proveedores','PCP','Le debemos por mercancía.'],
+['Acreedores diversos','PCP','Le debemos por algo diferente a mercancía (luz, teléfono, una computadora).'],
+['Documentos por pagar','PCP','Pagarés que firmamos a proveedores o acreedores (a un año o menos).'],
+['Acreedores bancarios','PCP','Préstamos de instituciones financieras a un año o menos.'],
+['Cobros anticipados','PCP','Nos pagaron por adelantado un servicio que aún debemos prestar (p. ej. renta de un local nuestro).'],
+['Anticipo de clientes','PCP','Un cliente pagó mercancía que aún debemos entregar.'],
+['Otros impuestos por pagar','PCP','Impuestos que debemos, diferentes al IVA.'],
+['IVA trasladado','PCP','También IVA causado: IVA de ventas o ingresos cobrados al contado.'],
+['IVA por trasladar','PCP','IVA de ventas o ingresos a crédito (aún no cobrados).'],
+['Acreedores hipotecarios','PLP','Deuda en la que dejamos un inmueble como garantía de pago.'],
+['Acreedores bancarios LP','PLP','Préstamos bancarios a más de un año.'],
+['Documentos por pagar LP','PLP','Pagarés que firmamos a más de un año.'],
+['Capital social','CC','Aportaciones de los socios.'],
+['Prima en venta de acciones','CC','Excedente cuando se venden acciones por arriba de su valor nominal.'],
+['Aportaciones para futuros aumentos de capital','CC','Aportaciones pendientes de formalizarse como capital social.'],
+['Superávit donado','CC','Donaciones que reciben las asociaciones sin fines de lucro (A.C.).'],
+['Utilidades acumuladas','CG','Ganancias de ejercicios anteriores que los socios decidieron no repartir.'],
+['Utilidad del ejercicio','CG','Ganancia del periodo según el estado de resultados.'],
+['Reserva legal','CG','Se separa al menos el 5% de las utilidades de cada año, hasta llegar al 20% del capital social.'],
+['Ventas netas','ING','Ingresos del giro principal. Ventas − devoluciones − descuentos sobre venta.'],
+['Ingresos por servicios','ING','Ingresos por servicios que son parte del giro de la empresa.'],
+['Productos financieros','ING','Intereses ganados.'],
+['Otros ingresos','ING','Ingresos ajenos al giro (venta de desperdicio, chatarra, un activo).'],
+['Costo de ventas','EGR','Lo que le costó a la empresa la mercancía que vendió.'],
+['Gastos de venta','EGR','Lo que se gasta para vender: comisiones y sueldos de vendedores, publicidad, luz del local de ventas.'],
+['Gastos de administración','EGR','Lo que se gasta en administrar: renta de oficinas, sueldo del contador o del gerente, papelería.'],
+['Gastos financieros','EGR','Intereses y comisiones bancarias pagadas; pérdida cambiaria.'],
+['Otros gastos','EGR','Gastos ajenos a la operación: donativos, pérdida en venta de activos.']
+];
+const AG={};ACC.forEach(a=>AG[a[0]]=a);
+const nat=n=>/acumulada/i.test(n)?'Acreedora':['AC','ANC','EGR'].includes(AG[n][1])?'Deudora':'Acreedora';
+const BAL=ACC.filter(a=>!['ING','EGR'].includes(a[1]));
+const RES=ACC.filter(a=>['ING','EGR'].includes(a[1])).map(a=>a[0]);
+const OPTS='<option value="">Elige la cuenta…</option>'+Object.keys(G).map(g=>`<optgroup label="${G[g]}">${ACC.filter(a=>a[1]===g).map(a=>`<option>${a[0]}</option>`).join('')}</optgroup>`).join('');
+
+/* ---------- tablas de apoyo ---------- */
+const A=(L,title)=>{let d=0,h=0;const rows=[...L.filter(x=>x[1]==='D'),...L.filter(x=>x[1]==='H')].map(x=>{x[1]==='D'?d+=x[2]:h+=x[2];return `<tr><td class="${x[1]==='H'?'in':''}">${esc(x[0])}</td><td class="n">${x[1]==='D'?m2(x[2]):''}</td><td class="n">${x[1]==='H'?m2(x[2]):''}</td></tr>`}).join('');
+ return `<div class="tw">${title?`<b>${title}</b>`:''}<table><thead><tr><th>Cuenta</th><th class="n">Debe (cargo)</th><th class="n">Haber (abono)</th></tr></thead><tbody>${rows}<tr class="tot"><td>Sumas iguales</td><td class="n">${m2(R(d))}</td><td class="n">${m2(R(h))}</td></tr></tbody></table></div>`};
+const T=(n,d,c,saldo)=>{const sd=d.reduce((a,b)=>a+b,0),sc=c.reduce((a,b)=>a+b,0),k=Math.max(d.length,c.length);let r='';for(let i=0;i<k;i++)r+=`<div class="d">${d[i]!=null?m0(d[i]):''}</div><div class="c">${c[i]!=null?m0(c[i]):''}</div>`;
+ if(saldo)r+=`<div class="d s">${m0(sd)}</div><div class="c s">${m0(sc)}</div><div class="d">${sd>=sc?'SD '+m0(sd-sc):''}</div><div class="c">${sc>sd?'SA '+m0(sc-sd):''}</div>`;
+ return `<div class="tacct"><div class="h">${esc(n)}</div>${r}</div>`};
+const tipo=L=>L.some(x=>/^(Bancos|Caja)$/.test(x[0])&&x[1]==='D')?'Ingresos':L.some(x=>/^(Bancos|Caja)$/.test(x[0])&&x[1]==='H')?'Egresos':'Diario';
+const ivaAmt=(m,a)=>{if(m==='mas'){const i=R(a*.16);return{b:a,i,t:R(a+i),s:`${m0(a)} más IVA`}}const b=R(a/1.16);return{b,i:R(a-b),t:a,s:`${m0(a)} IVA incluido`}};
+
+/* ---------- operaciones (Unidad 3, sin IVA) ---------- */
+const k=(a,b)=>ri(a,b)*1000;
+const OPS3=[
+()=>{const a=k(5,60);return{t:`Compramos mercancía por ${m0(a)} y la pagamos con cheque.`,L:[['Almacén','D',a],['Bancos','H',a]]}},
+()=>{const a=k(3,40);return{t:`Compramos mercancía a crédito por ${m0(a)}.`,L:[['Almacén','D',a],['Proveedores','H',a]]}},
+()=>{const a=k(3,30);return{t:`Pagamos a nuestros proveedores ${m0(a)} de nuestra deuda con transferencia.`,L:[['Proveedores','D',a],['Bancos','H',a]]}},
+()=>{const p=k(6,40),c=R(p*pick([.5,.6,.7]));return{t:`Vendemos mercancía por ${m0(p)} y nos pagan con depósito bancario. El costo de la mercancía vendida es de ${m0(c)}.`,L:[['Bancos','D',p],['Ventas netas','H',p],['Costo de ventas','D',c],['Almacén','H',c]]}},
+()=>{const p=k(6,40),c=R(p*pick([.5,.6,.7]));return{t:`Vendemos mercancía a crédito por ${m0(p)}. El costo es de ${m0(c)}.`,L:[['Clientes','D',p],['Ventas netas','H',p],['Costo de ventas','D',c],['Almacén','H',c]]}},
+()=>{const a=k(2,30);return{t:`Un cliente nos paga con transferencia ${m0(a)} que nos debía.`,L:[['Bancos','D',a],['Clientes','H',a]]}},
+()=>{const a=k(20,200);return{t:`Los socios aportan ${m0(a)} que depositan en la cuenta de la empresa.`,L:[['Bancos','D',a],['Capital social','H',a]]}},
+()=>{const a=k(100,600);return{t:`Los socios aportan un terreno con valor de ${m0(a)}.`,L:[['Terrenos','D',a],['Capital social','H',a]]}},
+()=>{const n=ri(2,6),r=ri(5,15)*100;return{t:`Pagamos por anticipado ${n} meses de renta de ${m0(r)} cada uno, con cheque.`,L:[['Pagos anticipados','D',n*r],['Bancos','H',n*r]]}},
+()=>{const a=ri(5,15)*100;return{t:`Pagamos con cheque 1 mes de renta del local de ventas por ${m0(a)}.`,L:[['Gastos de venta','D',a],['Bancos','H',a]]}},
+()=>{const v=k(3,9),d=k(4,12);return{t:`Pagamos sueldos al personal de ventas por ${m0(v)} y al personal administrativo por ${m0(d)}, todo con cheque.`,L:[['Gastos de venta','D',v],['Gastos de administración','D',d],['Bancos','H',v+d]]}},
+()=>{const a=k(50,300);return{t:`Obtenemos un préstamo bancario a 36 meses por ${m0(a)} que depositan en nuestra cuenta.`,L:[['Bancos','D',a],['Acreedores bancarios LP','H',a]]}},
+()=>{const a=ri(5,40)*100;return{t:`El banco nos reporta intereses ganados por ${m0(a)} en nuestra cuenta.`,L:[['Bancos','D',a],['Productos financieros','H',a]]}},
+()=>{const a=ri(2,15)*100;return{t:`El banco nos cobra comisiones por manejo de cuenta por ${m0(a)}.`,L:[['Gastos financieros','D',a],['Bancos','H',a]]}},
+()=>{const a=k(1,8);return{t:`Prestamos ${m0(a)} en efectivo a un empleado.`,L:[['Deudores diversos','D',a],['Caja','H',a]]}},
+()=>{const a=k(10,40);return{t:`Compramos una computadora a crédito por ${m0(a)}.`,L:[['Equipo de cómputo','D',a],['Acreedores diversos','H',a]]}},
+()=>{const a=k(20,90);return{t:`Compramos una máquina para fabricar por ${m0(a)} a crédito.`,L:[['Maquinaria y equipo','D',a],['Acreedores diversos','H',a]]}},
+()=>{const n=ri(2,6),r=k(3,9);return{t:`Rentamos un local nuestro a otra empresa y nos depositan ${n} meses por adelantado de ${m0(r)} cada uno.`,L:[['Bancos','D',n*r],['Cobros anticipados','H',n*r]]}},
+()=>{const a=ri(5,40)*100;return{t:`Vendemos el desperdicio de la empresa y nos pagan ${m0(a)} en efectivo.`,L:[['Caja','D',a],['Otros ingresos','H',a]]}},
+()=>{const a=k(4,15);return{t:`Quedamos a deber los salarios de los vendedores por ${m0(a)}.`,L:[['Gastos de venta','D',a],['Acreedores diversos','H',a]]}},
+()=>{const a=k(10,80);return{t:`De las utilidades acumuladas se pagan dividendos a los accionistas por ${m0(a)} con transferencia.`,L:[['Utilidades acumuladas','D',a],['Bancos','H',a]]}},
+()=>{const a=k(10,60);return{t:`Le pedimos prestado al banco ${m0(a)} (a pagar en 6 meses) para pagarle directamente a nuestros proveedores.`,L:[['Proveedores','D',a],['Acreedores bancarios','H',a]]}},
+()=>{const a=k(5,30);return{t:`Damos con cheque un anticipo de ${m0(a)} a un proveedor por mercancía que llegará del extranjero.`,L:[['Anticipo a proveedores','D',a],['Bancos','H',a]]}},
+()=>{const a=k(150,400);return{t:`Compramos una camioneta para repartir mercancía por ${m0(a)} y firmamos documentos a 10 meses.`,L:[['Equipo de reparto','D',a],['Documentos por pagar','H',a]]}},
+()=>{const a=k(80,250);return{t:`Un socio retira sus acciones por ${m0(a)} y a cambio le damos una camioneta de reparto con ese valor.`,L:[['Capital social','D',a],['Equipo de reparto','H',a]]}},
+()=>{const a=ri(5,40)*100;return{t:`Vendemos desperdicio por ${m0(a)} y con ese dinero le pagamos directamente a nuestros acreedores.`,L:[['Acreedores diversos','D',a],['Otros ingresos','H',a]]}},
+()=>{const a=k(50,300);return{t:`Los socios aportan ${m0(a)} para pagar directamente la deuda que tenemos con el banco (corto plazo).`,L:[['Acreedores bancarios','D',a],['Capital social','H',a]]}}
+];
+
+/* ---------- operaciones con IVA (Unidades 4 y 5) ---------- */
+const mo=()=>pick(['mas','inc']);
+const amt=m=>m==='mas'?ri(10,900)*100:ri(10,900)*100+pick([0,0,50,80]);
+const cost=b=>R(Math.round(b*pick([.5,.55,.6,.7])/10)*10);
+const OPS4=[
+()=>{const m=mo(),v=ivaAmt(m,amt(m));return{t:`Compramos mercancía por ${v.s} y la pagamos con cheque.`,L:[['Almacén','D',v.b],['IVA acreditable','D',v.i],['Bancos','H',v.t]]}},
+()=>{const m=mo(),v=ivaAmt(m,amt(m));return{t:`Compramos mercancía a crédito por ${v.s}.`,L:[['Almacén','D',v.b],['IVA por acreditar','D',v.i],['Proveedores','H',v.t]]}},
+()=>{const m=mo(),v=ivaAmt(m,k(15,60));return{t:`Compramos computadoras e impresoras a crédito por ${v.s}.`,L:[['Equipo de cómputo','D',v.b],['IVA por acreditar','D',v.i],['Acreedores diversos','H',v.t]]}},
+()=>{const v=ivaAmt('mas',k(120,300));return{t:`Compramos una camioneta para distribuir mercancía por ${v.s} y firmamos documentos a 12 meses.`,L:[['Equipo de reparto','D',v.b],['IVA por acreditar','D',v.i],['Documentos por pagar','H',v.t]]}},
+()=>{const m=mo(),v=ivaAmt(m,amt(m)*10);return{t:`Compramos de contado muebles de oficina por ${v.s}; pagamos con transferencia.`,L:[['Mobiliario y equipo de oficina','D',v.b],['IVA acreditable','D',v.i],['Bancos','H',v.t]]}},
+()=>{const v=ivaAmt('mas',ri(3,20)*100);return{t:`Pagamos en efectivo la luz del área de ventas por ${v.s}.`,L:[['Gastos de venta','D',v.b],['IVA acreditable','D',v.i],['Caja','H',v.t]]}},
+()=>{const v=ivaAmt('mas',ri(10,40)*100);return{t:`Se devenga el teléfono del mes por ${v.s}; se pagará hasta el siguiente periodo.`,L:[['Gastos de administración','D',v.b],['IVA por acreditar','D',v.i],['Acreedores diversos','H',v.t]]}},
+()=>{const m=mo(),v=ivaAmt(m,amt(m)*2),c=cost(v.b);return{t:`Vendemos mercancía por ${v.s} y nos pagan con depósito. El costo de esta venta es de ${m0(c)}.`,L:[['Bancos','D',v.t],['Ventas netas','H',v.b],['IVA trasladado','H',v.i],['Costo de ventas','D',c],['Almacén','H',c]]}},
+()=>{const m=mo(),v=ivaAmt(m,amt(m)*2),c=cost(v.b);return{t:`Vendemos mercancía a crédito por ${v.s}. El costo es de ${m0(c)}.`,L:[['Clientes','D',v.t],['Ventas netas','H',v.b],['IVA por trasladar','H',v.i],['Costo de ventas','D',c],['Almacén','H',c]]}},
+()=>{const m=mo(),v=ivaAmt(m,ri(10,60)*100);return{t:`Vendemos el desperdicio de la empresa de contado en ${v.s}; nos depositan.`,L:[['Bancos','D',v.t],['Otros ingresos','H',v.b],['IVA trasladado','H',v.i]]}},
+()=>{const v=ivaAmt('mas',ri(10,60)*100);return{t:`Vendemos desperdicio al personal por ${v.s}; se les descontará por nómina.`,L:[['Deudores diversos','D',v.t],['Otros ingresos','H',v.b],['IVA por trasladar','H',v.i]]}},
+()=>{const v=ivaAmt('mas',ri(10,120)*100);return{t:`Devolvemos mercancía que habíamos comprado de contado por ${v.s}; el proveedor nos deposita.`,L:[['Bancos','D',v.t],['Almacén','H',v.b],['IVA acreditable','H',v.i]]}},
+()=>{const v=ivaAmt('mas',ri(10,120)*100);return{t:`Devolvemos mercancía que compramos a crédito por ${v.s}; disminuye nuestra deuda con el proveedor.`,L:[['Proveedores','D',v.t],['Almacén','H',v.b],['IVA por acreditar','H',v.i]]}},
+()=>{const v=ivaAmt('mas',ri(20,200)*100),c=cost(v.b);return{t:`Un cliente nos devuelve mercancía que nos pagó de contado por ${v.s}; le regresamos el dinero por transferencia. El costo de esa mercancía es de ${m0(c)}.`,L:[['Ventas netas','D',v.b],['IVA trasladado','D',v.i],['Bancos','H',v.t],['Almacén','D',c],['Costo de ventas','H',c]]}},
+()=>{const m=mo(),v=ivaAmt(m,amt(m)),c=cost(v.b);return{t:`Un cliente nos devuelve mercancía que compró a crédito por ${v.s}. El costo de esa mercancía es de ${m0(c)}.`,L:[['Ventas netas','D',v.b],['IVA por trasladar','D',v.i],['Clientes','H',v.t],['Almacén','D',c],['Costo de ventas','H',c]]}},
+()=>{const v=ivaAmt('mas',ri(10,150)*100);return{t:`Pagamos con cheque a un proveedor la deuda de ${m2(v.t)} (IVA incluido) por mercancía que compramos a crédito. Ojo con el IVA.`,L:[['Proveedores','D',v.t],['IVA acreditable','D',v.i],['Bancos','H',v.t],['IVA por acreditar','H',v.i]]}},
+()=>{const v=ivaAmt('mas',ri(10,150)*100);return{t:`Un cliente nos paga por transferencia ${m2(v.t)} (IVA incluido) de una venta a crédito. Ojo con el IVA.`,L:[['Bancos','D',v.t],['IVA por trasladar','D',v.i],['Clientes','H',v.t],['IVA trasladado','H',v.i]]}},
+()=>{const m=mo(),v=ivaAmt(m,ri(20,200)*100),i1=R(v.i/2),t1=R(v.t/2);return{t:`Compramos mercancía por ${v.s}; pagamos 50% con cheque y el otro 50% se queda a deber.`,L:[['Almacén','D',v.b],['IVA acreditable','D',i1],['IVA por acreditar','D',R(v.i-i1)],['Bancos','H',t1],['Proveedores','H',R(v.t-t1)]]}},
+()=>{const v=ivaAmt('mas',k(5,40));return{t:`Damos un servicio de asesoría (parte de nuestro giro) por ${v.s} a crédito.`,L:[['Clientes','D',v.t],['Ingresos por servicios','H',v.b],['IVA por trasladar','H',v.i]]}},
+()=>{const v=ivaAmt('mas',k(10,80));return{t:`Pagamos por transferencia el seguro anual del edificio por ${v.s}.`,L:[['Pagos anticipados','D',v.b],['IVA acreditable','D',v.i],['Bancos','H',v.t]]}}
+];
+const genOp=a=>pick(a)();
+
+/* ---------- escenarios ---------- */
+const SC1=[['Una renta que se paga 5 meses por adelantado','Pagos anticipados'],['Ingresa mercancía al almacén','Almacén'],['Se firma un pagaré que debe cubrirse a 30 días','Documentos por pagar'],['Un nuevo socio aporta capital','Capital social'],['Un cliente queda a deber $10,000 de mercancía','Clientes'],['La empresa queda a deber una compra de mercancía','Proveedores'],['Se crea la reserva legal','Reserva legal'],['Se deja un terreno en garantía por un préstamo','Acreedores hipotecarios'],['Compra de una computadora','Equipo de cómputo'],['Se recibe una transferencia','Bancos'],['Adquisición de maquinaria para fabricar','Maquinaria y equipo'],['Se queda a deber la compra de algo diferente a mercancía','Acreedores diversos'],['Se quedan a deber impuestos distintos al IVA','Otros impuestos por pagar'],['Préstamo de dinero a un empleado','Deudores diversos'],['IVA de papelería comprada al contado','IVA acreditable'],['Anticipo a un proveedor por mercancía que llegará del extranjero','Anticipo a proveedores'],['Compra de un software de contabilidad','Software'],['IVA de una venta de mercancía al contado','IVA trasladado'],['Dinero en efectivo dentro de la empresa','Caja'],['Nos firman pagarés para garantizar el cobro','Documentos por cobrar'],['Nos pagan 3 meses de renta de un local que rentamos a otros','Cobros anticipados'],['Un cliente aparta mercancía y la paga por adelantado','Anticipo de clientes'],['Debemos al banco un préstamo a 3 años','Acreedores bancarios LP'],['Ganancias de años anteriores que los socios deciden no repartir','Utilidades acumuladas'],['Moto que usa el repartidor para entregar mercancía','Equipo de reparto'],['Camioneta que transporta al personal','Equipo de transporte'],['IVA de una compra de mercancía a crédito','IVA por acreditar'],['IVA de una venta a crédito','IVA por trasladar'],['Escritorios y sillas de la oficina','Mobiliario y equipo de oficina'],['Préstamo bancario a 6 meses','Acreedores bancarios']];
+const SC2=[['Se vende mercancía','Ventas netas'],['Se paga la renta de oficinas administrativas','Gastos de administración'],['Se paga la gasolina del vehículo del director','Gastos de administración'],['Ingresos por asesorías que da la empresa como parte de su giro','Ingresos por servicios'],['Se pagan comisiones a la fuerza de ventas','Gastos de venta'],['Una tienda de videojuegos vende chatarra como fierro viejo','Otros ingresos'],['El banco cobra comisiones por manejo de la cuenta de inversión','Gastos financieros'],['Se paga el sueldo del gerente de finanzas','Gastos de administración'],['Se hace un donativo a una comunidad','Otros gastos'],['Costo de la mercancía en el momento de su venta','Costo de ventas'],['Venta de desperdicio','Otros ingresos'],['Sueldo del contador','Gastos de administración'],['Pérdida por tipo de cambio','Gastos financieros'],['Pérdida por venta de activo fijo','Otros gastos'],['Intereses ganados en una inversión','Productos financieros'],['Viáticos de un vendedor','Gastos de venta'],['Publicidad de ventas del mes','Gastos de venta'],['Luz y agua del local donde vendemos','Gastos de venta'],['Intereses que pagamos por un préstamo','Gastos financieros'],['Un taller de impresoras cobra por reparar una impresora','Ingresos por servicios']];
+
+/* ---------- preguntas generadas ---------- */
+const BG=['AC','ANC','PCP','PLP','CC','CG'];
+const others=(pool,a,n)=>shuf(pool.filter(x=>x!==a)).slice(0,n);
+const GEN={
+c1:()=>{const a=pick(BAL);return{q:`¿A qué rubro pertenece <b>${a[0]}</b>?`,a:G[a[1]],o:BG.map(x=>G[x]),fixed:1,e:`${a[0]}: ${a[2]}`}},
+s1:()=>{const s=pick(SC1);return{q:`${s[0]}. ¿Qué cuenta se usa?`,a:s[1],o:others([...new Set(SC1.map(x=>x[1]))],s[1],3),e:`<b>${s[1]}</b> (${G[AG[s[1]][1]]}): ${AG[s[1]][2]}`}},
+s2:()=>{const s=pick(SC2);return{q:`${s[0]}. ¿En qué cuenta se registra?`,a:s[1],o:RES,fixed:1,e:`<b>${s[1]}</b> es ${AG[s[1]][1]==='ING'?'un ingreso':'un egreso'}: ${AG[s[1]][2]}`}},
+ie:()=>{const a=pick(RES.concat(['Utilidad del ejercicio']));if(a==='Utilidad del ejercicio')return{q:'¿Qué significa tener <b>utilidad del ejercicio</b>?',a:'Los ingresos fueron mayores que los egresos',o:['Los egresos fueron mayores que los ingresos','Los socios aportaron capital','Hay más activo que pasivo'],e:'Si los egresos superan a los ingresos hay pérdida del ejercicio.'};return{q:`<b>${a}</b> es…`,a:AG[a][1]==='ING'?'Ingreso':'Egreso',o:['Ingreso','Egreso'],fixed:1,e:AG[a][2]}},
+isr:()=>{const u=k(20,900);return{q:`La utilidad antes de impuestos es ${m0(u)}. Con ISR 30% y PTU 10% (como en clase), ¿cuál es la utilidad neta?`,a:m0(u*.6),o:[m0(u*.7),m0(u*.9),m0(u*.4)],e:`ISR ${m0(u*.3)} y PTU ${m0(u*.1)}: ${m0(u)} − ${m0(u*.3)} − ${m0(u*.1)} = ${m0(u*.6)}.`}},
+cb:()=>{const op=genOp(OPS3),l=pick(op.L),n=nat(l[0]),up=(l[1]==='D')===(n==='Deudora');return{q:`${op.t}<br>¿La cuenta <b>${l[0]}</b> se carga o se abona?`,a:l[1]==='D'?'Cargo (Debe)':'Abono (Haber)',o:['Cargo (Debe)','Abono (Haber)'],fixed:1,e:`${l[0]} es ${G[AG[l[0]][1]].toLowerCase()} y aquí <b>${up?'aumenta':'disminuye'}</b>; su naturaleza es ${n.toLowerCase()}, así que ${up?(n==='Deudora'?'aumenta con cargo':'aumenta con abono'):(n==='Deudora'?'disminuye con abono':'disminuye con cargo')}.`+A(op.L)}},
+iv:()=>{const s=pick([['Compramos mercancía con cheque','IVA acreditable'],['Pagamos la luz en efectivo','IVA acreditable'],['Compramos una computadora a crédito','IVA por acreditar'],['Se devenga el teléfono y se pagará el próximo mes','IVA por acreditar'],['Vendemos mercancía de contado','IVA trasladado'],['Vendemos desperdicio y nos pagan en efectivo','IVA trasladado'],['Vendemos mercancía a crédito','IVA por trasladar'],['Vendemos desperdicio a empleados y se descuenta por nómina','IVA por trasladar'],['Compramos muebles con transferencia','IVA acreditable'],['Compramos mercancía firmando un pagaré','IVA por acreditar']]);return{q:`${s[0]}. ¿Qué cuenta de IVA se usa?`,a:s[1],o:['IVA acreditable','IVA por acreditar','IVA trasladado','IVA por trasladar'],fixed:1,e:`Compras/gastos pagados → IVA acreditable (activo). Compras/gastos a crédito → IVA por acreditar (activo). Ventas cobradas → IVA trasladado (pasivo). Ventas a crédito → IVA por trasladar (pasivo).`}},
+ds:()=>{const t=ri(10,900)*100+pick([0,50,80]),b=R(t/1.16);return{q:`Pagamos ${m0(t)} IVA incluido. ¿Cuánto es el IVA?`,a:m2(R(t-b)),o:[m2(R(t*.16)),m2(b),m2(R(t*.116))],e:`Base = ${m0(t)} ÷ 1.16 = ${m2(b)}; IVA = ${m0(t)} − ${m2(b)} = ${m2(R(t-b))}.`}},
+tp:()=>{const op=genOp(Math.random()<.6?OPS4:OPS3),t=tipo(op.L);return{q:`${op.t}<br>¿Qué tipo de póliza se elabora?`,a:t,o:['Diario','Ingresos','Egresos'],fixed:1,e:(t==='Ingresos'?'Entra dinero: Bancos o Caja se cargan.':t==='Egresos'?'Sale dinero: Bancos o Caja se abonan.':'No se mueve dinero (ni Bancos ni Caja).')+A(op.L)}},
+ts:()=>{let d=Array.from({length:ri(2,3)},()=>ri(2,60)*100),c=Array.from({length:ri(1,3)},()=>ri(2,60)*100);const sa=x=>x.reduce((p,q)=>p+q,0);if(Math.random()<.2)c=[sa(d)];const D=sa(d),C=sa(c),a=D===C?'Cuenta saldada':D>C?`Saldo deudor de ${m0(D-C)}`:`Saldo acreedor de ${m0(C-D)}`;return{q:`Una cuenta tiene cargos de ${d.map(m0).join(', ')} y abonos de ${c.map(m0).join(', ')}. ¿Cuál es su saldo?`,a,o:shuf([`Saldo deudor de ${m0(Math.abs(D-C)||100)}`,`Saldo acreedor de ${m0(Math.abs(D-C)||100)}`,'Cuenta saldada',`Saldo deudor de ${m0(D+C)}`].filter(x=>x!==a)).slice(0,3),e:T('Cuenta',d,c,1)+'<p>Movimientos deudores − movimientos acreedores. Si son iguales, la cuenta queda saldada.</p>'}},
+nt:()=>{const a=pick(ACC);return{q:`¿Cuál es la naturaleza de <b>${a[0]}</b>?`,a:nat(a[0]),o:['Deudora','Acreedora'],fixed:1,e:`${a[0]} es ${G[a[1]].toLowerCase()}. Activo y egresos: deudora (excepto depreciación y amortización acumuladas). Pasivo, capital e ingresos: acreedora.`}}
+};
+
+/* ---------- banco de preguntas por unidad ---------- */
+const QB={
+1:[['¿Qué es el activo?','Bienes y derechos de la empresa',['Deudas y obligaciones','Aportaciones de los socios','Ingresos del periodo'],'Activo = bienes y derechos. Se divide en circulante y no circulante.'],
+['¿Cómo se divide el pasivo?','Corto plazo y largo plazo',['Circulante y fijo','Contribuido y ganado','Deudor y acreedor'],'Corto plazo: se paga en un año o menos. Largo plazo: a más de un año.'],
+['¿Cómo se divide el capital contable?','Contribuido y ganado',['Corto y largo plazo','Circulante y no circulante','Social y legal'],'Contribuido: lo que aportan los socios. Ganado: lo que genera la operación (utilidades, reserva legal).'],
+['Activo $300,000 y pasivo $100,000. ¿Capital contable?','$200,000',['$400,000','$100,000','$300,000'],'Capital contable = Activo − Pasivo.'],
+['Pagamos 3 meses de renta por adelantado. ¿Qué cuenta usamos?','Pagos anticipados',['Gastos de venta','Cobros anticipados','Acreedores diversos'],'Más de 1 mes pagado por adelantado = derecho (activo). Si solo es 1 mes, es gasto.'],
+['Le debemos a alguien por algo que NO es mercancía:','Acreedores diversos',['Proveedores','Deudores diversos','Clientes'],'Yo debo + mercancía = Proveedores. Yo debo + otra cosa = Acreedores diversos.'],
+['Nos deben por algo que NO es mercancía:','Deudores diversos',['Clientes','Acreedores diversos','Documentos por pagar'],'Me deben + mercancía = Clientes. Me deben + otra cosa = Deudores diversos.'],
+['IVA trasladado $9,000 e IVA acreditable $4,000. Resultado:','IVA por pagar $5,000',['IVA a favor $5,000','IVA por pagar $13,000','IVA a favor $4,000'],'Si gana el trasladado → IVA por pagar. Si gana el acreditable → IVA a favor (por cobrar).'],
+['IVA trasladado $2,000 e IVA acreditable $8,000. Resultado:','IVA a favor (por cobrar) $6,000',['IVA por pagar $6,000','IVA por pagar $10,000','IVA a favor $2,000'],'El acreditable es mayor: el SAT nos debe la diferencia.'],
+['La reserva legal pertenece a:','Capital ganado',['Capital contribuido','Pasivo a largo plazo','Activo no circulante'],'Se separa de las utilidades: al menos 5% cada año hasta llegar al 20% del capital social.'],
+['Debemos un préstamo y dejamos las escrituras del edificio en garantía:','Acreedores hipotecarios',['Acreedores bancarios','Documentos por pagar','Proveedores'],'La garantía con un inmueble es una hipoteca; es pasivo a largo plazo.'],
+['¿Qué activo NO se deprecia?','Terrenos',['Edificios','Equipo de reparto','Equipo de cómputo'],'La depreciación acumulada aplica a propiedad, planta y equipo, excepto terrenos.'],
+['Un cliente aparta mercancía y la paga por adelantado. Para la empresa es:','Anticipo de clientes (pasivo)',['Anticipo a proveedores (activo)','Clientes (activo)','Ventas netas (ingreso)'],'Quedamos obligados a entregar la mercancía: es una deuda.'],
+['La prima en venta de acciones es:','Capital contribuido',['Capital ganado','Ingreso','Pasivo a corto plazo'],'Viene de los socios (pagaron más que el valor nominal), no de la operación.'],
+['Fundadores, S.A.: activo $944,000 y pasivo $550,000. ¿Capital contable?','$394,000',['$1,494,000','$310,000','$84,000'],'944,000 − 550,000 = 394,000 (310,000 contribuido + 84,000 ganado).']],
+2:[['La utilidad del ejercicio aparece en:','Estado de resultados y balance general',['Solo en el estado de resultados','Solo en el balance general','En ninguno'],'Es el resultado del estado de resultados y pasa al capital ganado del balance.'],
+['Ventas netas =','Ventas − devoluciones − descuentos sobre venta',['Ventas + IVA','Ventas − costo de ventas','Ventas − gastos de venta'],'Fórmula vista en clase.'],
+['Comisiones a vendedores:','Gastos de venta',['Gastos de administración','Costo de ventas','Gastos financieros'],'Todo lo que se gasta para vender.'],
+['Productos financieros − gastos financieros se conoce como:','Resultado integral de financiamiento',['Utilidad bruta','Costo de ventas','Capital ganado'],'Agrupa lo financiero del estado de resultados.'],
+['Utilidad antes de impuestos $81,000. Con ISR 30% y PTU 10%, ¿utilidad neta?','$48,600',['$56,700','$72,900','$24,300'],'81,000 − 24,300 − 8,100 = 48,600.'],
+['Si los egresos son mayores que los ingresos hay:','Pérdida del ejercicio',['Utilidad del ejercicio','Capital ganado','IVA a favor'],'Pérdida: egresos > ingresos.'],
+['Costo de ventas es:','Lo que le costó a la empresa la mercancía que vendió',['Lo que cobra al cliente','Lo que gasta para vender','El IVA de la venta'],'Se registra al momento de vender, al precio de costo.'],
+['Un gasto que no dice si es de venta o de administración se registra en:','Gastos de administración',['Gastos de venta','Otros gastos','Costo de ventas'],'Regla usada en clase (Caso 4).'],
+['Cortés Labra: ingresos $1,540,000 y egresos $709,000. ¿Utilidad antes de impuestos?','$831,000',['$2,249,000','$791,000','$498,600'],'1,540,000 − 709,000 = 831,000. La utilidad neta sería 498,600.'],
+['Cortés Labra con ventas de $500,000: ingresos $540,000 y egresos $709,000. ¿Resultado?','Pérdida de $169,000',['Utilidad de $169,000','Utilidad de $831,000','Pérdida de $709,000'],'Con pérdida no hay ISR ni PTU que calcular.'],
+['Videojuegos, S.A.: ingresos $20,480,000 y egresos $15,150,000. ¿Utilidad antes de impuestos?','$5,330,000',['$35,630,000','$4,500,000','$3,198,000'],'20,480,000 − 15,150,000 = 5,330,000.'],
+['Un donativo a una comunidad es:','Otros gastos',['Gastos de administración','Gastos de venta','Gastos financieros'],'Es ajeno a la operación normal.']],
+3:[['Partida doble significa que:','En cada operación intervienen 2 o más cuentas por el mismo importe',['Cada cuenta se registra dos veces','Se registra en dos libros distintos','Siempre hay exactamente 2 cuentas'],'Lo que se carga debe ser igual a lo que se abona.'],
+['Si comparo dos activos:','Uno aumenta y el otro disminuye',['Los dos aumentan','Los dos disminuyen','No hay registro'],'Regla 1. Ej.: compro mercancía con cheque.'],
+['Si comparo un activo con un pasivo:','Los dos aumentan o los dos disminuyen',['Uno aumenta y el otro disminuye','Siempre aumentan','Siempre disminuyen'],'Regla 2. Ej.: compro mercancía a crédito (los dos suben).'],
+['Cada vez que aumenta un gasto:','Disminuye un activo o aumenta un pasivo',['Aumenta un activo','Disminuye un pasivo','Aumenta el capital'],'Regla 4. Ej.: pago la luz con cheque (Bancos baja).'],
+['Cada vez que aumenta un ingreso:','Aumenta un activo o disminuye un pasivo',['Disminuye un activo','Aumenta un pasivo','Aumenta un gasto'],'Regla 5. Ej.: el banco nos paga intereses (Bancos sube).'],
+['Si comparo dos pasivos:','Uno aumenta y el otro disminuye',['Los dos aumentan','Los dos disminuyen','No se puede'],'Ej.: pedimos prestado al banco para pagar a proveedores.'],
+['El cargo se anota del lado:','Izquierdo (Debe)',['Derecho (Haber)','Arriba de la cuenta T','Donde sea, si la suma cuadra'],'Cargo = Debe = izquierda. Abono = Haber = derecha.'],
+['El activo aumenta con:','Cargos',['Abonos','Saldos acreedores','Ingresos'],'Activo y egresos aumentan con cargos.'],
+['El pasivo y el capital aumentan con:','Abonos',['Cargos','Saldos deudores','Egresos'],'Pasivo, capital e ingresos aumentan con abonos.'],
+['Bancos: cargos $1,500 y abonos $900. ¿Saldo?','Saldo deudor de $600',['Saldo acreedor de $600','Saldo deudor de $2,400','Saldo acreedor de $2,400'],'Cargos > abonos → saldo deudor.'],
+['Proveedores: cargos $1,200 y abonos $2,900. ¿Saldo?','Saldo acreedor de $1,700',['Saldo deudor de $1,700','Saldo acreedor de $4,100','Saldo deudor de $4,100'],'Abonos > cargos → saldo acreedor.'],
+['Al vender mercancía se hacen dos registros:','Uno por el precio de venta y otro por el costo',['Uno por el IVA y otro por la venta','Uno en caja y otro en bancos','Solo uno, por el precio'],'Ventas netas / Bancos o Clientes, y Costo de ventas / Almacén.'],
+['Recibimos $45,000 de cobros anticipados con depósito. ¿Qué cuenta se abona?','Cobros anticipados',['Acreedores diversos','Ventas netas','Bancos'],'Cobros anticipados es un pasivo propio; no se usa Acreedores diversos.']],
+4:[['Para desglosar el IVA de un precio con IVA incluido:','Se divide entre 1.16',['Se multiplica por 0.16','Se multiplica por 1.16','Se divide entre 0.16'],'Base = total ÷ 1.16; IVA = total − base.'],
+['Escritorio de $3,000 IVA incluido. ¿Base?','$2,586.21',['$2,520.00','$2,600.00','$3,480.00'],'3,000 ÷ 1.16 = 2,586.21; IVA = 413.79.'],
+['Mercancía $5,000 más IVA con cheque. ¿Abono a Bancos?','$5,800',['$5,000','$800','$4,310.34'],'5,000 + 800 de IVA acreditable.'],
+['Al pagar una compra que estaba a crédito, el IVA:','Se reclasifica: cargo a IVA acreditable y abono a IVA por acreditar',['No se toca','Se carga a IVA trasladado','Se abona a IVA acreditable'],'Ya se pagó, así que el IVA por acreditar se vuelve acreditable.'],
+['Devolvemos mercancía comprada de contado y nos depositan:','Cargo a Bancos; abono a Almacén e IVA acreditable',['Cargo a Almacén; abono a Bancos','Cargo a Ventas netas; abono a Bancos','Cargo a Proveedores; abono a Bancos'],'Es el asiento de la compra al revés.'],
+['En una devolución sobre venta, además del precio se registra:','El costo: cargo a Almacén y abono a Costo de ventas',['Solo el IVA','Un cargo a Costo de ventas','Nada más'],'Ventas y devoluciones sobre venta siempre llevan doble registro.'],
+['A todo aumento del activo corresponde:','Una disminución del activo, un aumento del pasivo o un aumento del capital',['Un aumento de otro activo','Una disminución del pasivo','Una disminución del capital'],'Reglas 1, 2 y 3 de las nueve reglas.'],
+['A toda disminución del pasivo corresponde:','Una disminución del activo, un aumento del pasivo o un aumento del capital',['Un aumento del activo','Una disminución del capital','Un aumento del gasto'],'Reglas 4, 5 y 6.'],
+['Las cuentas de ingresos tienen saldo:','Acreedor',['Deudor','Cero','Depende del IVA'],'Aumentan con abonos.'],
+['Desperdicio vendido al personal que se descontará por nómina. ¿Qué cuenta se carga?','Deudores diversos',['Acreedores diversos','Clientes','Caja'],'Los empleados nos deben algo que no es mercancía.'],
+['Venta de $12,000 más IVA cobrada con depósito. ¿IVA trasladado?','$1,920',['$1,655.17','$1,200','$13,920'],'12,000 × 0.16 = 1,920; Bancos recibe 13,920.'],
+['Compra de una moto de reparto a crédito por $25,000 más IVA. ¿Qué se abona?','Acreedores diversos por $29,000',['Proveedores por $29,000','Deudores diversos por $29,000','Acreedores diversos por $25,000'],'No es mercancía → Acreedores diversos; incluye el IVA por acreditar.']],
+5:[['La póliza de egresos se usa cuando:','Sale dinero (Bancos o Caja se abonan)',['Entra dinero','No se mueve dinero','Se compra a crédito'],'Egresos = salida de dinero.'],
+['La póliza de ingresos se usa cuando:','Entra dinero (Bancos o Caja se cargan)',['Sale dinero','Vendemos a crédito','Hay una devolución a crédito'],'Ingresos = entrada de dinero.'],
+['Compramos una camioneta firmando documentos. ¿Póliza?','Diario',['Egresos','Ingresos','Cheque'],'No sale dinero en ese momento.'],
+['Orden para registrar las cuentas en la póliza:','Primero los cargos, después los abonos',['Primero los abonos','Por orden alfabético','Primero el IVA'],'Regla de llenado vista en clase.'],
+['La referencia PI-001 corresponde a:','Póliza de ingresos',['Póliza de diario','Póliza de egresos','Póliza de inventario'],'PD = diario, PI = ingresos, PE = egresos.'],
+['Una póliza bien hecha tiene:','Sumas iguales en Debe y Haber',['Más cargos que abonos','Solo una cuenta','Siempre IVA'],'Es la partida doble aplicada.'],
+['Orden del proceso contable:','Pólizas → cuentas T (mayor) → balanza de comprobación → estados financieros',['Estados financieros → pólizas → balanza','Balanza → pólizas → mayor','Cuentas T → pólizas → balanza'],'Visto en la teoría de pólizas.'],
+['¿Qué cuenta de activo tiene naturaleza acreedora?','Depreciación acumulada',['Bancos','Almacén','Terrenos'],'Es la excepción: disminuye el valor del activo.'],
+['En el catálogo, 101 es Caja y 101.2 Moneda extranjera. ¿101.2.1 Dólares es…?','Una subcuenta de Moneda extranjera',['Una cuenta de pasivo','Otra cuenta de mayor','Un banco'],'Cada nivel del código detalla al anterior.'],
+['Al iniciar el periodo siempre se registra primero:','El asiento (póliza) de apertura',['La balanza','El estado de resultados','La póliza de egresos'],'Regla 6 de las pólizas.'],
+['Pagamos el seguro anual del edificio por transferencia. ¿Póliza y cuenta?','Egresos; Pagos anticipados',['Diario; Gastos de administración','Egresos; Gastos financieros','Ingresos; Pagos anticipados'],'Sale dinero y cubre más de un mes.'],
+['La póliza original se acompaña de:','Los comprobantes (facturas, notas, recibos)',['El estado de resultados','La balanza','Nada'],'Así se respalda cada operación.']],
+6:[['Orden de registro del proceso contable:','Pólizas → esquemas de mayor → balanza de comprobación',['Balanza → pólizas → mayor','Mayor → pólizas → balanza','Estados financieros → balanza → pólizas'],'Así lo pide el Caso 6.'],
+['Una cuenta saldada es aquella en la que:','La suma de cargos es igual a la suma de abonos',['Solo tiene cargos','Tiene saldo deudor','Ya no se usa'],'Su saldo es cero; se marca con doble raya al final de las sumas.'],
+['Koala: Bancos tiene cargos $9,023,200 y abonos $124,000. ¿Saldo?','Deudor de $8,899,200',['Acreedor de $8,899,200','Deudor de $9,147,200','Cuenta saldada'],'9,023,200 − 124,000 = 8,899,200; cargos > abonos.'],
+['Koala: Almacén con cargo de $60,000 y abonos de $22,000 y $12,000. ¿Saldo?','Deudor de $26,000',['Acreedor de $26,000','Deudor de $94,000','Deudor de $34,000'],'60,000 − 34,000 = 26,000.'],
+['Gastos de administración con un cargo de $31,400 y sin abonos. Su saldo es:','Deudor de $31,400',['Acreedor de $31,400','−$31,400','Cuenta saldada'],'Los egresos son de naturaleza deudora; el saldo no se escribe negativo.'],
+['En la balanza de comprobación:','La suma de saldos deudores es igual a la de saldos acreedores',['Los deudores siempre son mayores','Solo van las cuentas de activo','Solo van las cuentas con IVA'],'Si no cuadra hay un error en alguna póliza o en el mayor.'],
+['Koala, póliza G: mercancía $60,000 más IVA con Banco Mexicano. ¿Abono a Bancos?','$69,600',['$69,000','$60,000','$9,600'],'60,000 + 9,600 de IVA acreditable.'],
+['Koala, póliza H: venta a crédito de $40,000 IVA incluido con costo de $22,000. ¿Tipo de póliza?','Diario',['Ingresos','Egresos','Apertura'],'Es a crédito: no entra dinero.'],
+['Koala, póliza H: ¿cuánto se abona a Ventas netas?','$34,482.76',['$40,000.00','$34,000.00','$46,400.00'],'40,000 ÷ 1.16 = 34,482.76; IVA por trasladar 5,517.24.'],
+['Koala, póliza J: nómina de $23,000 de ventas y $31,400 de administración. ¿Abono a Bancos?','$54,400',['$31,400','$23,000','$8,400'],'Se cargan los dos gastos y se abona Bancos por el total.'],
+['¿En qué columna de la balanza va el saldo de Ventas netas?','Saldo acreedor',['Saldo deudor','No va en la balanza','En las dos'],'Los ingresos son de naturaleza acreedora.'],
+['¿Qué saldo tiene Capital social en la balanza?','Acreedor',['Deudor','Saldada','Depende de Bancos'],'El capital es de naturaleza acreedora.']]
+};
+const QGEN={1:['c1','s1'],2:['s2','ie','isr'],3:['cb'],4:['iv','ds'],5:['tp','nt'],6:['ts','nt']};
+const fromQB=(u,x)=>({q:x[0],a:x[1],o:x[2],e:x[3],u});
+const quizFor=(u,n)=>{const h=shuf(QB[u]).slice(0,Math.ceil(n*.6)).map(x=>fromQB(u,x));while(h.length<n){const g=GEN[pick(QGEN[u])]();g.u=u;h.push(g)}return shuf(h)};
+
+/* ---------- unidades ---------- */
+const UNITS=[
+{t:'Balance general',s:'Activo, pasivo y capital contable: qué cuenta va en cada rubro.',k:['Ecuación contable','Rubros y sub rubros','Uso de cada cuenta','Las 4 cuentas de IVA']},
+{t:'Estado de resultados',s:'Ingresos, egresos y la utilidad o pérdida del ejercicio.',k:['Cuentas de resultados','Venta vs. administración','ISR y PTU','Utilidad neta']},
+{t:'Partida doble y cuentas T',s:'Reglas de la partida doble, cargos, abonos y saldos.',k:['Reglas de la partida doble','Cargo y abono','Cuentas T y saldos','Ventas con costo']},
+{t:'Registro con IVA',s:'Nueve reglas, compras, ventas, devoluciones y desglose del IVA.',k:['Nueve reglas','Más IVA vs. IVA incluido','Devoluciones','Reclasificar IVA']},
+{t:'Pólizas contables',s:'Pólizas de diario, ingresos y egresos; naturaleza y catálogo.',k:['Tipos de póliza','Reglas de llenado','Naturaleza de las cuentas','Catálogo de cuentas']},
+{t:'Mayor y balanza',s:'Proceso contable completo: de las pólizas a los esquemas de mayor y la balanza de comprobación.',k:['Esquemas de mayor (T)','Saldo deudor, acreedor o saldada','Balanza de comprobación','Caso Koala']}
+];
+
+/* ---------- repaso (teoría) ---------- */
+const tbl=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const accTable=gs=>gs.map(g=>`<h3>${G[g]}</h3>`+tbl(['Cuenta','Para qué sirve'],ACC.filter(a=>a[1]===g).map(a=>[`<b>${a[0]}</b>`,a[2]]))).join('');
+const warn=items=>`<h2>Ojo: detalles que vi en tus actividades</h2>${items.map(x=>`<div class="warn"><p><b>${x[0]}</b></p><p>${x[1]}</p></div>`).join('')}`;
+const flow=a=>`<ol class="flow">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const steps=(rows,max)=>`<div class="steps">${rows.map(r=>`<div><div class="stats"><span>${r[0]}</span><span>${m0(r[1])}</span></div><div class="step"><div class="b ${r[2]||''}" style="width:${Math.max(1,Math.abs(r[1])/max*100)}%"></div></div></div>`).join('')}</div>`;
+
+const ORD=n=>ACC.findIndex(a=>a[0]===n);
+const ledger=E=>{const M={};E.flat().forEach(x=>{(M[x[0]]=M[x[0]]||{d:[],h:[]})[x[1]==='D'?'d':'h'].push(x[2])});return Object.keys(M).sort((a,b)=>ORD(a)-ORD(b)).map(n=>{const d=R(M[n].d.reduce((a,b)=>a+b,0)),h=R(M[n].h.reduce((a,b)=>a+b,0));return{n,dl:M[n].d,hl:M[n].h,d,h,sd:d>h?R(d-h):0,sa:h>d?R(h-d):0}})};
+const stype=x=>x.sd?'Saldo deudor':x.sa?'Saldo acreedor':'Cuenta saldada';
+const balanza=Lg=>{const td=R(Lg.reduce((a,x)=>a+x.sd,0)),ta=R(Lg.reduce((a,x)=>a+x.sa,0));return `<div class="tw"><table><thead><tr><th>Cuenta</th><th class="n">Mov. deudor</th><th class="n">Mov. acreedor</th><th class="n">Saldo deudor</th><th class="n">Saldo acreedor</th></tr></thead><tbody>${Lg.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${m2(x.d)}</td><td class="n">${m2(x.h)}</td><td class="n">${x.sd?m2(x.sd):''}</td><td class="n">${x.sa?m2(x.sa):''}</td></tr>`).join('')}<tr class="tot"><td>Sumas iguales</td><td class="n">${m2(R(Lg.reduce((a,x)=>a+x.d,0)))}</td><td class="n">${m2(R(Lg.reduce((a,x)=>a+x.h,0)))}</td><td class="n">${m2(td)}</td><td class="n">${m2(ta)}</td></tr></tbody></table></div>`};
+const KO={ap:[['Bancos','D',9000000],['Terrenos','D',3000000],['Edificios','D',9000000],['Equipo de transporte','D',2000000],['Capital social','H',23000000]],
+G:[['Almacén','D',60000],['IVA acreditable','D',9600],['Bancos','H',69600]],
+H:[['Clientes','D',40000],['Costo de ventas','D',22000],['Ventas netas','H',34482.76],['IVA por trasladar','H',5517.24],['Almacén','H',22000]],
+I:[['Bancos','D',23200],['Costo de ventas','D',12000],['Ventas netas','H',20000],['IVA trasladado','H',3200],['Almacén','H',12000]],
+J:[['Gastos de venta','D',23000],['Gastos de administración','D',31400],['Bancos','H',54400]]};
+const REP={
+1:()=>`<div class="cols"><div><h2>La ecuación contable</h2><p class="big" style="font-size:clamp(30px,5vw,44px)">A = P + C</p><p><b>Activo</b>: bienes y derechos (circulante y no circulante).<br><b>Pasivo</b>: deudas y obligaciones (corto plazo: un año o menos; largo plazo: más de un año).<br><b>Capital contable</b>: Activo − Pasivo (contribuido y ganado).</p>
+${steps([['Activo',300000],['Pasivo',100000,'g'],['Capital contable',200000,'g']],300000)}<p class="note">Ejemplo de clase: 300,000 = 100,000 + 200,000.</p></div>
+<div><h2>Pistas rápidas</h2>${tbl(['','Mercancía','No es mercancía','Con pagaré'],[['<b>Yo debo</b> (pasivo)','Proveedores','Acreedores diversos','Documentos por pagar'],['<b>Me deben</b> (activo)','Clientes','Deudores diversos','Documentos por cobrar']])}
+<p><b>Renta pagada por adelantado:</b> 1 mes = gasto; más de 1 mes = Pagos anticipados (activo).<br><b>Nos pagan por adelantado:</b> servicio → Cobros anticipados; mercancía apartada → Anticipo de clientes (los dos son pasivo).</p></div></div>
+<h2>IVA: cuatro cuentas</h2>${tbl(['Cuenta','Cuándo','Rubro'],[['IVA trasladado (causado)','Ventas al contado','Pasivo'],['IVA por trasladar','Ventas a crédito','Pasivo'],['IVA acreditable','Compras o gastos al contado','Activo'],['IVA por acreditar','Compras o gastos a crédito','Activo']])}
+<p>Al final del mes se comparan: si gana el <b>trasladado</b> → IVA por pagar (9,000 − 4,000 = 5,000 por pagar). Si gana el <b>acreditable</b> → IVA a favor o por cobrar (8,000 − 2,000 = 6,000 a favor).</p>
+<h2>Caso 1 resuelto: Fundadores, S.A.</h2>${tbl(['Rubro','Total'],[['Activo circulante (Bancos, Inventarios, Caja, Clientes, Deudores diversos, Documentos por cobrar)',m0(334000)],['Activo no circulante (Equipo de cómputo, Terrenos, Equipo de transporte)',m0(610000)],['<b>Total activo</b>','<b>'+m0(944000)+'</b>'],['Pasivo a corto plazo (Proveedores, Acreedores diversos)',m0(150000)],['Pasivo a largo plazo (Hipotecas por pagar)',m0(400000)],['Capital contribuido (Capital social)',m0(310000)],['Capital ganado (Utilidad del ejercicio, Reserva legal)',m0(84000)],['<b>Pasivo + capital</b>','<b>'+m0(944000)+'</b>']])}
+<h2>Catálogo de cuentas del balance</h2>${accTable(['AC','ANC','PCP','PLP','CC','CG'])}
+${warn([['Reserva legal','En tu teoría dice “apartado del 5% de las utilidades”. Completo: se separa al menos el 5% de la utilidad de cada año hasta que la reserva llegue a la quinta parte (20%) del capital social.'],['Inversiones temporales vs. Bancos','Si el dinero está en el banco pero restringido a un plazo (p. ej. inversión a 28 días), no es Bancos: es Inversiones temporales.']])}`,
+2:()=>`<div class="cols"><div><h2>Estado de resultados integral</h2><p>Muestra si el periodo dejó <b>utilidad</b> (ingresos &gt; egresos) o <b>pérdida</b> (egresos &gt; ingresos). La utilidad del ejercicio aparece en los dos estados: aquí y en el capital ganado del balance.</p>
+<p><b>Ventas netas</b> = ventas − devoluciones sobre venta − descuentos sobre venta.<br><b>Resultado integral de financiamiento</b> = productos financieros − gastos financieros.</p></div>
+<div><h2>Cómo se calcula (como en clase)</h2>${steps([['Ingresos',266000],['Egresos',185000,'g'],['Utilidad antes de impuestos',81000],['ISR 30%',24300,'g'],['PTU 10%',8100,'g'],['Utilidad neta',48600]],266000)}<p class="note">Ejemplo de la teoría de la Unidad 2. ISR y PTU se calculan sobre la utilidad antes de impuestos; si hay pérdida, no hay ISR ni PTU.</p></div></div>
+<h2>¿Venta o administración?</h2>${tbl(['Gastos de venta','Gastos de administración'],[['Comisiones y sueldos de vendedores','Renta de oficinas administrativas'],['Publicidad de ventas','Sueldo del contador o del gerente de finanzas'],['Luz y agua del local donde vendemos','Gasolina del vehículo del director'],['Viáticos de un vendedor','Si no dice de qué área es → administración']])}
+<h2>Cuentas de resultados</h2>${accTable(['ING','EGR'])}
+<h2>Casos resueltos</h2><div class="cols"><div class="card soft"><h3 style="margin-top:0">Videojuegos, S.A.</h3><p>Ingresos ${m0(20480000)} − egresos ${m0(15150000)} = <b>${m0(5330000)}</b> de utilidad antes de impuestos.</p></div><div class="card soft"><h3 style="margin-top:0">Cortés Labra</h3><p>Ingresos ${m0(1540000)} − egresos ${m0(709000)} = ${m0(831000)}. ISR ${m0(249300)}, PTU ${m0(83100)}, <b>utilidad neta ${m0(498600)}</b>. Con ventas de $500,000: ingresos ${m0(540000)} − egresos ${m0(709000)} = <b>pérdida de ${m0(169000)}</b>.</p></div></div>
+${warn([['Cortés Labra: un número cambiado','En tu hoja el cálculo da $498,600, pero en el texto escribiste “la utilidad neta es de $489,600”. En el examen revisa que el texto coincida con el cálculo.'],['Venta de servicios','Ingresos por servicios es solo cuando el servicio es parte del giro. Si una empresa textil cobra por algo que no es su giro, va a Otros ingresos.']])}`,
+3:()=>`<h2>Partida doble</h2><p>Cada operación afecta 2 o más cuentas y lo que se carga es igual a lo que se abona.</p>
+${[['1','Activo vs. activo','Uno aumenta y el otro disminuye.','Compramos mercancía con cheque: Almacén ↑ / Bancos ↓'],['2','Activo vs. pasivo','Los dos aumentan o los dos disminuyen.','Compramos mercancía a crédito: Almacén ↑ / Proveedores ↑'],['3','Activo vs. capital','Los dos aumentan o los dos disminuyen.','Los socios aportan una máquina: Maquinaria ↑ / Capital social ↑'],['4','Aumenta un gasto','Disminuye un activo o aumenta un pasivo.','Pagamos la luz con cheque: Gastos ↑ / Bancos ↓'],['5','Aumenta un ingreso','Aumenta un activo o disminuye un pasivo.','El banco nos paga intereses: Productos financieros ↑ / Bancos ↑'],['6','Venta de mercancía','Doble registro: precio de venta y costo.','Ventas netas ↑ / Bancos ↑ y Costo de ventas ↑ / Almacén ↓'],['7','Pasivo vs. pasivo','Uno aumenta y el otro disminuye.','Préstamo del banco para pagar a proveedores'],['8','Capital vs. pasivo','Uno aumenta y el otro disminuye.','Los socios aportan para pagar al banco']].map(r=>`<div class="rule"><b class="k">${r[0]}</b><b>${r[1]}: ${r[2]}</b><span class="note">${r[3]}</span></div>`).join('')}
+<h2>Cargo y abono</h2><div class="cols"><div>${tbl(['Tipo de cuenta','Aumenta con','Disminuye con','Saldo'],[['Activo','Cargo','Abono','Deudor'],['Egresos (costos y gastos)','Cargo','Abono','Deudor'],['Pasivo','Abono','Cargo','Acreedor'],['Capital','Abono','Cargo','Acreedor'],['Ingresos','Abono','Cargo','Acreedor']])}<p>Cargo = Debe = lado izquierdo. Abono = Haber = lado derecho. A cada cargo le corresponden uno o más abonos por la misma cantidad.</p></div>
+<div><h3>Cuentas T del ejemplo de clase</h3>${T('Bancos',[1000,300,200],[800,100],1)}${T('Proveedores',[500,700],[2000,900],1)}<p class="note">SD = saldo deudor (cargos &gt; abonos). SA = saldo acreedor (abonos &gt; cargos).</p></div></div>
+<h2>Ejemplos resueltos</h2><div class="cols"><div>${A([['Ventas netas','H',6000],['Bancos','D',6000],['Costo de ventas','D',4000],['Almacén','H',4000]],'Venta de $6,000 al contado; costo $4,000')}</div><div>${A([['Gastos de venta','D',4000],['Gastos de administración','D',7000],['Bancos','H',11000]],'Sueldos: ventas $4,000 y administración $7,000 con cheque')}</div><div>${A([['Capital social','H',30000],['Bancos','D',20000],['Mobiliario y equipo de oficina','D',10000]],'Socios aportan $20,000 en efectivo y un mueble de $10,000')}</div><div>${A([['Almacén','D',20000],['Bancos','H',10000],['Proveedores','H',10000]],'Mercancía de $20,000: 50% contado y 50% a crédito')}</div></div>
+${warn([['Regla 4, ejemplo de la luz','En tu teoría escribiste “Gasto de administración: egreso disminuye”. Al pagar la luz el gasto AUMENTA (cargo) y Bancos disminuye (abono).'],['Cobros anticipados','En la hoja CT, el ejercicio 7 registró los cobros anticipados como Acreedores diversos. La cuenta correcta es Cobros anticipados (pasivo a corto plazo).'],['Pagos en sueldos','En el ejemplo 6 de la hoja CT la cuenta T de Bancos dice “Cargo 11,000”; Bancos disminuye, así que es abono de 11,000.']])}`,
+4:()=>`<h2>Las nueve reglas de la partida doble</h2>${tbl(['Si…','corresponde…'],[['<b>a. Aumenta el activo</b>','1. Disminuye el activo · 2. Aumenta el pasivo · 3. Aumenta el capital'],['<b>b. Disminuye el pasivo</b>','4. Disminuye el activo · 5. Aumenta el pasivo · 6. Aumenta el capital'],['<b>c. Disminuye el capital</b>','7. Disminuye el activo · 8. Aumenta el pasivo · 9. Aumenta el capital']])}
+<div class="cols"><div><h2>Calcular el IVA (16%)</h2><p><b>Más IVA:</b> IVA = importe × 0.16; total = importe × 1.16.<br><b>IVA incluido:</b> base = total ÷ 1.16; IVA = total − base.</p><p>Ejemplo: escritorio de $3,000 IVA incluido → base ${m2(2586.21)} e IVA ${m2(413.79)}.</p>
+<h2>Preguntas guía</h2><p><b>¿Cómo pago?</b> → esa cuenta se abona (Bancos, Caja, Proveedores, Acreedores diversos, Documentos por pagar).<br><b>¿Cómo me pagan?</b> → esa cuenta se carga (Bancos, Caja, Clientes, Deudores diversos).</p></div>
+<div><h2>Naturaleza</h2>${tbl(['','Aumenta con','Saldo'],[['Activo','Cargo','Deudor'],['Egresos','Cargo','Deudor'],['Pasivo o capital','Abono','Acreedor'],['Ingresos','Abono','Acreedor']])}<p class="note">Excepción: depreciaciones y amortizaciones acumuladas son de naturaleza acreedora.</p></div></div>
+<h2>Ejemplos de clase</h2><div class="cols w"><div>${A([['Almacén','D',5000],['IVA acreditable','D',800],['Bancos','H',5800]],'1. Mercancía $5,000 más IVA con cheque')}</div><div>${A([['Bancos','D',13920],['Ventas netas','H',12000],['IVA trasladado','H',1920],['Costo de ventas','D',7000],['Almacén','H',7000]],'2. Venta $12,000 más IVA por depósito; costo $7,000')}</div><div>${A([['Gastos de venta','D',500],['IVA acreditable','D',80],['Caja','H',580]],'3. Luz del área de ventas $500 más IVA en efectivo')}</div><div>${A([['Equipo de reparto','D',25000],['IVA por acreditar','D',4000],['Acreedores diversos','H',29000]],'4. Moto de reparto $25,000 más IVA a crédito')}</div><div>${A([['Deudores diversos','D',5800],['Otros ingresos','H',5000],['IVA por trasladar','H',800]],'5. Desperdicio $5,000 más IVA al personal, por nómina')}</div><div>${A([['Acreedores diversos','D',29000],['IVA acreditable','D',4000],['Bancos','H',29000],['IVA por acreditar','H',4000]],'Pago de la moto con cheque (reclasifica el IVA)')}</div></div>
+<h2>Devoluciones</h2>${tbl(['Operación','Cargo','Abono'],[['Devolvemos una compra de contado','Bancos','Almacén e IVA acreditable'],['Devolvemos una compra a crédito','Proveedores','Almacén e IVA por acreditar'],['Nos devuelven una venta de contado','Ventas netas e IVA trasladado','Bancos'],['… y su costo','Almacén','Costo de ventas'],['Nos devuelven una venta a crédito','Ventas netas e IVA por trasladar','Clientes']])}
+<p>En ventas y devoluciones sobre venta <b>siempre</b> hay doble registro: el precio de venta y el costo (Costo de ventas / Almacén). Un gasto que no dice si es de venta o administración se toma como administración.</p>
+${warn([['Desperdicio descontado por nómina','En la teoría del Caso 4 usaste Acreedores diversos como “¿cómo me pagan?”. Los empleados nos deben, así que se carga a Deudores diversos (en el Caso 5 ya lo hiciste bien).'],['Operación i del Caso 4','La devolución de $8,760 más IVA da $10,161.60 (8,760 + 1,401.60). En una celda aparece 1,016.6; cuida los decimales.'],['Devolución sobre venta a crédito','Si la venta fue a crédito, el IVA que se cancela es IVA por trasladar, no IVA trasladado.']])}`,
+5:()=>`<div class="cols"><div><h2>¿Qué es una póliza?</h2><p>Documento interno donde se registra cada operación con fecha, tipo, cuentas cargadas y abonadas, importes y concepto. Se le anexan los comprobantes (facturas, notas, recibos).</p>
+<h2>Tipos</h2>${tbl(['Póliza','Cuándo','Clave'],[['<b>Ingresos</b>','Entra dinero: Bancos o Caja se cargan','PI-001'],['<b>Egresos</b>','Sale dinero: Bancos o Caja se abonan','PE-001'],['<b>Diario</b>','No se mueve dinero (crédito, documentos, costo, reclasificaciones)','PD-001']])}</div>
+<div><h2>Reglas de llenado</h2><p>1. Fecha.<br>2. Tipo de póliza.<br>3. Cuentas cargadas con sus importes (primero los cargos).<br>4. Cuentas abonadas con sus importes.<br>5. Un concepto breve.<br>6. Al inicio del periodo, la póliza de apertura.<br>Sumas iguales · Realizó · Autorizó.</p>
+<h2>Proceso</h2>${flow(['Pólizas','Cuentas T / libro mayor','Balanza de comprobación','Estados financieros'])}</div></div>
+<h2>Ejemplo de póliza</h2>${pol({t:'Se compra mercancía por $5,000 más IVA con cheque.',L:[['Almacén','D',5000],['IVA acreditable','D',800],['Bancos','H',5800]]},'PE-001')}
+<h2>Naturaleza de las cuentas</h2>${tbl(['Rubro','Naturaleza','Aumenta con'],[['Activo','Deudora','Cargos'],['Egresos','Deudora','Cargos'],['Pasivo','Acreedora','Abonos'],['Capital contable','Acreedora','Abonos'],['Ingresos','Acreedora','Abonos'],['Depreciación y amortización acumuladas','Acreedora (excepción)','Abonos']])}
+<div class="cols"><div><h3>Ejemplo: Caja</h3>${T('Caja',[30000,4000,700],[5000,1500],1)}<p class="note">Cargos 34,700 − abonos 6,500 = saldo deudor 28,200.</p></div><div><h3>Ejemplo: Proveedores</h3>${T('Proveedores',[2000],[9000,1000],1)}<p class="note">Abonos 10,000 − cargos 2,000 = saldo acreedor 8,000.</p></div></div>
+<h2>Catálogo de cuentas (codificación)</h2>${tbl(['Código','Cuenta'],[['1000','Activo'],['1100','Activo circulante'],['101','Caja'],['101.1','Moneda nacional'],['101.2','Moneda extranjera'],['101.2.1','Dólares'],['102','Bancos'],['102.1','Bancos nacionales'],['102.1.001','Banamex'],['102.1.001.001','Cuenta 271413'],['200','Pasivo'],['210','Pasivo a corto plazo'],['211','Proveedores'],['211.1','Un proveedor en particular']])}
+<h2>Compra con IVA en dos partes (Caso 5)</h2><div class="cols w"><div>${pol({L:[['Almacén','D',5172.41],['IVA acreditable','D',413.79],['IVA por acreditar','D',413.79],['Bancos','H',3000],['Proveedores','H',3000]]},'PE-001','Mercancía $6,000 IVA incluido: 50% cheque, 50% a crédito')}</div><div>${pol({L:[['Proveedores','D',3000],['IVA acreditable','D',413.79],['Bancos','H',3000],['IVA por acreditar','H',413.79]]},'PE-002','Pago de la deuda (reclasifica el IVA)')}</div></div>
+${warn([['Primer ejemplo de póliza del Caso 5','Almacén aparece en el Debe con $5,800; debe ser $5,000 (la base). Así la suma del Debe da $6,600 y no cuadra con el Haber de $5,800. Con $5,000 queda 5,800 = 5,800.'],['Definición de póliza de entrada de caja','En el Caso 4 quedó “operaciones que NO originen entradas de dinero”. Es al revés: la de entrada de caja es para operaciones que SÍ originan entradas de dinero.'],['Teoría del Caso 5','En el primer ejemplo el IVA trasladado de una venta de $10,000 es $1,600 (no 16,000).']])}`,
+6:()=>{const Lg=ledger([KO.ap,KO.G,KO.H,KO.I,KO.J]);return `<h2>El proceso contable completo</h2>${flow(['Póliza de apertura (saldos iniciales)','Pólizas del periodo','Esquemas de mayor: cargos, abonos y saldo','Balanza de comprobación','Estados financieros'])}
+<div class="cols"><div><h3>Al cerrar cada cuenta T</h3><p><b>Movimientos deudores</b> = suma de cargos. <b>Movimientos acreedores</b> = suma de abonos.<br>Cargos &gt; abonos → <b>saldo deudor</b>.<br>Abonos &gt; cargos → <b>saldo acreedor</b>.<br>Iguales → <b>cuenta saldada</b> (doble raya al final de las sumas).</p></div><div><h3>Balanza de comprobación</h3><p>Lista todas las cuentas del mayor con sus movimientos y saldos. La suma de saldos deudores debe ser igual a la de saldos acreedores (y la de movimientos deudores igual a la de acreedores). Si no cuadra, hay un error en una póliza o en el mayor.</p></div></div>
+<h2>Caso 6 resuelto: Koala, S.A. de C.V.</h2><p>Saldos iniciales usados en tu hoja: Bancos ${m0(9000000)}, Terrenos ${m0(3000000)}, Edificios ${m0(9000000)}, Equipo de transporte ${m0(2000000)} y Capital social ${m0(23000000)}.</p>
+<div class="cols w"><div>${pol({L:KO.G},'PE','G. 10 de enero: mercancía a Deportes Rendal, $60,000 más IVA, Banco Mexicano')}</div><div>${pol({L:KO.H},'PD','H. 12 de enero: venta a crédito de $40,000 IVA incluido; costo $22,000')}</div><div>${pol({L:KO.I},'PI','I. 15 de enero: venta de $20,000 más IVA por transferencia; costo $12,000')}</div><div>${pol({L:KO.J},'PE','J. 15 de enero: nómina 1a quincena (ventas $23,000, administración $31,400)')}</div></div>
+<h3>Esquemas de mayor</h3><div>${Lg.map(x=>T(x.n,x.dl,x.hl,1)).join('')}</div>
+<h3>Balanza de comprobación</h3>${balanza(Lg)}
+<p class="note">Tu hoja suma los movimientos: ${m0(23221200)} = ${m0(23221200)}. Por saldos también cuadra: ${m0(23063200)} = ${m0(23063200)}.</p>
+${warn([['Póliza G','En el registro de la póliza Bancos quedó en $69,000 y las sumas no son iguales (69,600 vs. 69,000). El abono a Bancos es $69,600. En el mayor sí lo pasaste bien.'],['Saldo de Gastos de administración','En tu esquema aparece −31,400. Los saldos no se escriben negativos: es saldo deudor de $31,400, porque los egresos son de naturaleza deudora.'],['Fecha en las pólizas','En el simulador cada póliza lleva su fecha (10, 12 y 15 de enero). No las omitas en el examen.']])}`}
+};
+
+/* ---------- póliza ---------- */
+const hoy=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+function pol(op,ref,concept){const t=tipo(op.L),L=[...op.L.filter(x=>x[1]==='D'),...op.L.filter(x=>x[1]==='H')];let d=0,h=0;
+ const rows=L.map(x=>{x[1]==='D'?d+=x[2]:h+=x[2];return `<tr><td class="${x[1]==='H'?'in':''}">${esc(x[0])}</td><td class="n">${x[1]==='D'?m2(x[2]):''}</td><td class="n">${x[1]==='H'?m2(x[2]):''}</td></tr>`}).join('');
+ return `<div class="poliza"><div class="ph"><span>Póliza de ${t.toLowerCase()}</span><span>${esc(ref||({Diario:'PD',Ingresos:'PI',Egresos:'PE'}[t]+'-001'))}</span><span>${hoy()}</span></div><div class="tw"><table><thead><tr><th>Cuenta</th><th class="n">Debe</th><th class="n">Haber</th></tr></thead><tbody>${rows}<tr class="tot"><td>Sumas iguales</td><td class="n">${m2(R(d))}</td><td class="n">${m2(R(h))}</td></tr></tbody></table></div><p class="note" style="margin:0">Concepto: ${esc(concept||op.t||'')}</p><div class="pf"><span>Realizó: ________</span><span>Autorizó: ________</span></div></div>`}
+
+/* ---------- tarjetas ---------- */
+const CARDS={
+1:BAL.map(a=>[a[0],`<span class="tag">${G[a[1]]}</span><br><br>${a[2]}`]).concat([['Ecuación contable','Activo = Pasivo + Capital contable'],['Activo','Bienes y derechos. Circulante y no circulante.'],['Pasivo','Deudas y obligaciones. Corto plazo (≤ 1 año) y largo plazo (&gt; 1 año).'],['Capital contable','Activo − Pasivo. Contribuido y ganado.'],['IVA por pagar','Cuando el IVA trasladado es mayor que el acreditable.'],['IVA a favor (por cobrar)','Cuando el IVA acreditable es mayor que el trasladado.']]),
+2:ACC.filter(a=>['ING','EGR'].includes(a[1])).map(a=>[a[0],`<span class="tag">${a[1]==='ING'?'Ingreso':'Egreso'}</span><br><br>${a[2]}`]).concat(SC2.map(s=>[s[0],`<b>${s[1]}</b> (${AG[s[1]][1]==='ING'?'ingreso':'egreso'})`]),[['Utilidad antes de impuestos','Ingresos − egresos'],['ISR (como en clase)','30% de la utilidad antes de impuestos'],['PTU (como en clase)','10% de la utilidad antes de impuestos'],['Utilidad neta','Utilidad antes de impuestos − ISR − PTU'],['Pérdida del ejercicio','Cuando los egresos son mayores que los ingresos']]),
+3:[['Partida doble','Cada operación afecta 2 o más cuentas por el mismo importe; cargos = abonos.'],['Activo vs. activo','Uno aumenta y el otro disminuye.'],['Activo vs. pasivo','Los dos aumentan o los dos disminuyen.'],['Activo vs. capital','Los dos aumentan o los dos disminuyen.'],['Aumenta un gasto','Disminuye un activo o aumenta un pasivo.'],['Aumenta un ingreso','Aumenta un activo o disminuye un pasivo.'],['Venta de mercancía','Doble registro: Ventas netas / Bancos o Clientes, y Costo de ventas / Almacén.'],['Pasivo vs. pasivo','Uno aumenta y el otro disminuye.'],['Capital vs. pasivo','Uno aumenta y el otro disminuye.'],['Cargo','Lado izquierdo (Debe). Aumenta activo y egresos; disminuye pasivo, capital e ingresos.'],['Abono','Lado derecho (Haber). Aumenta pasivo, capital e ingresos; disminuye activo y egresos.'],['Saldo deudor','Cargos mayores que abonos.'],['Saldo acreedor','Abonos mayores que cargos.'],['Movimientos deudores','La suma de los cargos de una cuenta.'],['Movimientos acreedores','La suma de los abonos de una cuenta.']],
+4:[['IVA acreditable','Compras o gastos pagados al contado. Activo.'],['IVA por acreditar','Compras o gastos a crédito. Activo.'],['IVA trasladado','Ventas o ingresos cobrados al contado. Pasivo.'],['IVA por trasladar','Ventas o ingresos a crédito. Pasivo.'],['Más IVA','IVA = importe × 0.16; total = importe × 1.16'],['IVA incluido','Base = total ÷ 1.16; IVA = total − base'],['¿Cómo pago?','Esa cuenta se abona.'],['¿Cómo me pagan?','Esa cuenta se carga.'],['Reclasificar IVA al pagar','Cargo a IVA acreditable y abono a IVA por acreditar.'],['Reclasificar IVA al cobrar','Cargo a IVA por trasladar y abono a IVA trasladado.'],['Devolución sobre venta','Cargo a Ventas netas e IVA; abono a Bancos o Clientes. Y el costo: Almacén / Costo de ventas.'],['Devolución sobre compra','El asiento de la compra al revés.'],['a. Aumento del activo','Corresponde: disminución del activo, aumento del pasivo o aumento del capital.'],['b. Disminución del pasivo','Corresponde: disminución del activo, aumento del pasivo o aumento del capital.'],['c. Disminución del capital','Corresponde: disminución del activo, aumento del pasivo o aumento del capital.'],['Gasto sin área','Si no dice si es de venta o administración, va a Gastos de administración.']],
+5:[['Póliza contable','Documento interno donde se registra y respalda cada operación.'],['Póliza de ingresos (PI)','Entra dinero: Bancos o Caja se cargan.'],['Póliza de egresos (PE)','Sale dinero: Bancos o Caja se abonan.'],['Póliza de diario (PD)','No se mueve dinero.'],['Orden en la póliza','Primero cargos, luego abonos.'],['Datos de la póliza','Fecha, tipo, cuentas, importes, concepto, referencia, realizó y autorizó.'],['Proceso contable','Pólizas → cuentas T (mayor) → balanza de comprobación → estados financieros.'],['Naturaleza deudora','Activo y egresos.'],['Naturaleza acreedora','Pasivo, capital e ingresos (y depreciaciones acumuladas).'],['Póliza de apertura','Se registra al inicio del periodo con los saldos iniciales.'],['Catálogo de cuentas','Lista codificada: 1000 Activo, 1100 Circulante, 101 Caja, 101.1 Moneda nacional…'],['Guía contabilizadora','Indica qué cuentas se cargan y abonan en cada operación típica.']],
+6:[['Orden de registro','Pólizas → esquemas de mayor (cuentas T) → balanza de comprobación.'],['Esquema de mayor','Cuenta T donde se pasan todos los cargos y abonos de una cuenta tomados de las pólizas.'],['Movimientos deudores','Suma de los cargos de la cuenta.'],['Movimientos acreedores','Suma de los abonos de la cuenta.'],['Saldo deudor','Cargos mayores que abonos.'],['Saldo acreedor','Abonos mayores que cargos.'],['Cuenta saldada','Cargos iguales a abonos; se marca con doble raya.'],['Balanza de comprobación','Lista de cuentas con sus saldos; saldos deudores = saldos acreedores.'],['Póliza de apertura','Registra los saldos iniciales antes de las operaciones del periodo.'],['Koala G','Almacén 60,000 + IVA acreditable 9,600 / Bancos 69,600 (egresos).'],['Koala H','Clientes 40,000 / Ventas netas 34,482.76 + IVA por trasladar 5,517.24; Costo de ventas 22,000 / Almacén (diario).'],['Koala I','Bancos 23,200 / Ventas netas 20,000 + IVA trasladado 3,200; Costo de ventas 12,000 / Almacén (ingresos).'],['Koala J','Gastos de venta 23,000 + Gastos de administración 31,400 / Bancos 54,400 (egresos).'],['Saldo final de Bancos (Koala)','9,023,200 − 124,000 = saldo deudor de 8,899,200.']]
+};
+
+/* ---------- componentes ---------- */
+function askOne(el,q,onAns,nextLabel,onNext){
+ const opts=q.fixed?q.o:shuf([q.a,...q.o]);
+ el.innerHTML=`<p class="q">${q.q}</p><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ch=opts[+b.dataset.i],ok=ch===q.a;
+  el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===q.a)x.classList.add('ok')});if(!ok)b.classList.add('bad');
+  el.querySelector('.fb').innerHTML=`<div class="res ${ok?'ok':'bad'}">${ok?'¡Correcto!':'Respuesta correcta: '+esc(q.a)}</div><div class="tight">${q.e||''}</div><div class="acts"><button class="btn" id="nx">${nextLabel||'Siguiente'}</button></div>`;
+  el.querySelector('#nx').onclick=onNext;el.querySelector('#nx').focus({preventScroll:true});onAns(ok)})}
+
+function runQuiz(el,qs,done){let i=0,sc=0;const wrong=[];
+ const draw=()=>{if(i>=qs.length)return finish();el.innerHTML=`<div class="prog"><span>Pregunta ${i+1} de ${qs.length}</span><div class="meter"><i style="width:${i/qs.length*100}%"></i></div><span>${sc} bien</span></div><div id="qa"></div>`;
+  askOne(el.querySelector('#qa'),qs[i],ok=>{if(ok)sc++;else wrong.push(qs[i])},i===qs.length-1?'Ver resultado':'Siguiente',()=>{i++;draw();el.scrollIntoView({block:'start'})})};
+ const finish=()=>{const p=Math.round(sc/qs.length*100);el.innerHTML=`<div class="card"><p class="lbl">Resultado</p><p class="big">${p}%</p><p>${sc} de ${qs.length} correctas. ${p>=90?'Excelente, dominas esta parte.':p>=70?'Bien. Repasa las que fallaste.':'Vuelve al repaso y a la práctica de esta parte.'}</p>${done?done(sc,qs,wrong):''}<div class="acts"><button class="btn" id="again">Otro intento</button></div></div>${wrong.length?`<h2>Para repasar</h2>${wrong.map(w=>`<div class="card" style="margin-bottom:10px"><p>${w.q}</p><p><b>Respuesta: ${esc(w.a)}</b></p><div class="tight note">${w.e||''}</div></div>`).join('')}`:''}`;
+  el.querySelector('#again').onclick=()=>route(true)};
+ draw()}
+
+function builder(el,u,src,isPol){
+ const op=genOp(src);let rows=[{},{}],checked=false,tp='';
+ el.innerHTML=`<div class="op">${esc(op.t)}${u===3?'<br><span class="note" style="color:inherit;opacity:.8">Sin IVA (como en la Unidad 3).</span>':''}</div>${isPol?`<div class="tp"><b>Tipo de póliza:</b>${['Diario','Ingresos','Egresos'].map(x=>`<button class="chip" data-t="${x}">${x}</button>`).join('')}</div>`:''}<div class="rowh"><span>Cuenta</span><span>Debe (cargo)</span><span>Haber (abono)</span><span></span></div><div class="rows"></div><div class="acts" style="margin-top:10px"><button class="btn ghost" id="add">+ Agregar cuenta</button></div><div class="sums"></div><div class="acts"><button class="btn" id="chk">Revisar</button><button class="btn ghost" id="sol">Ver solución</button><button class="btn ghost" id="nx">Otra operación</button></div><div class="fb"></div>`;
+ const R$=el.querySelector('.rows');
+ const drawRows=()=>{R$.innerHTML=rows.map((r,i)=>`<div class="row" data-i="${i}"><select aria-label="Cuenta ${i+1}">${OPTS}</select><input inputmode="decimal" placeholder="Debe" aria-label="Debe ${i+1}" value="${r.d??''}"><input inputmode="decimal" placeholder="Haber" aria-label="Haber ${i+1}" value="${r.h??''}"><button class="x" aria-label="Quitar renglón ${i+1}">×</button></div>`).join('');
+  R$.querySelectorAll('.row').forEach(rw=>{const i=+rw.dataset.i,[s,d,h]=rw.querySelectorAll('select,input');s.value=rows[i].a||'';
+   s.onchange=()=>{rows[i].a=s.value;clr()};d.oninput=()=>{rows[i].d=d.value;sums();clr()};h.oninput=()=>{rows[i].h=h.value;sums();clr()};
+   rw.querySelector('.x').onclick=()=>{rows.splice(i,1);if(!rows.length)rows.push({});drawRows()}});sums()};
+ const clr=()=>R$.querySelectorAll('.row').forEach(r=>r.classList.remove('ok','bad'));
+ const sums=()=>{let d=0,h=0;rows.forEach(r=>{d+=num(r.d)||0;h+=num(r.h)||0});d=R(d);h=R(h);el.querySelector('.sums').innerHTML=`<span>Debe: <b>${m2(d)}</b></span><span>Haber: <b>${m2(h)}</b></span><span class="eq" style="color:var(${d===h&&d>0?'--ok':'--mute'})">${d===h&&d>0?'Sumas iguales':'Las sumas aún no son iguales'}</span>`};
+ el.querySelector('#add').onclick=()=>{rows.push({});drawRows();R$.lastElementChild.querySelector('select').focus()};
+ if(isPol)el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tp=b.dataset.t;el.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
+ const solM={};op.L.forEach(x=>{const k=x[0]+'|'+x[1];solM[k]=R((solM[k]||0)+x[2])});
+ const solHTML=()=>isPol?pol(op):A(op.L);
+ el.querySelector('#chk').onclick=()=>{const um={},msgs=[];
+  rows.forEach((r,i)=>{const rw=R$.children[i],d=num(r.d),h=num(r.h);if(!r.a&&!d&&!h)return;
+   if(!r.a){rw.classList.add('bad');msgs.push(`Renglón ${i+1}: elige la cuenta.`);return}
+   if(d&&h){rw.classList.add('bad');msgs.push(`${r.a}: en un renglón va cargo o abono, no los dos.`);return}
+   const side=d?'D':h?'H':null,v=d||h;if(!side){rw.classList.add('bad');msgs.push(`${r.a}: falta el importe.`);return}
+   const key=r.a+'|'+side;um[key]=R((um[key]||0)+v);
+   if(solM[key]==null){rw.classList.add('bad');msgs.push(solM[r.a+'|'+(side==='D'?'H':'D')]!=null?`${r.a} va del lado del ${side==='D'?'Haber (abono)':'Debe (cargo)'}.`:`${r.a} no interviene en esta operación.`)}else rw.classList.add('ok')});
+  Object.keys(um).forEach(kk=>{if(solM[kk]!=null&&Math.abs(um[kk]-solM[kk])>.05){msgs.push(`${kk.split('|')[0]}: revisa el importe.`);R$.querySelectorAll('.row').forEach((rw,i)=>{if(rows[i].a+'|'+(num(rows[i].d)?'D':'H')===kk){rw.classList.remove('ok');rw.classList.add('bad')}})}});
+  const miss=Object.keys(solM).filter(kk=>um[kk]==null).length;if(miss)msgs.push(`Te falta${miss>1?'n':''} ${miss} cuenta${miss>1?'s':''}.`);
+  const tpOk=!isPol||tp===tipo(op.L);if(isPol&&!tp)msgs.push('Elige el tipo de póliza.');else if(!tpOk)msgs.push('El tipo de póliza no es correcto: fíjate si entra, sale o no se mueve dinero.');
+  const ok=!msgs.length;if(!checked){checked=true;addP('u'+u,ok)}
+  el.querySelector('.fb').innerHTML=ok?`<div class="res ok">¡Asiento correcto!</div>${isPol?solHTML():''}`:`<div class="res bad">Casi. Revisa:</div><ul>${msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`};
+ el.querySelector('#sol').onclick=()=>{if(!checked){checked=true;addP('u'+u,false)}el.querySelector('.fb').innerHTML=`<div class="res">Solución</div>${solHTML()}<p class="note">${isPol?`Tipo: <b>${tipo(op.L)}</b>. `:''}${op.L.length>3&&op.L.some(x=>x[0]==='Costo de ventas')?'Recuerda el doble registro: precio de venta y costo.':''}</p>`};
+ el.querySelector('#nx').onclick=()=>builder(el,u,src,isPol);
+ drawRows()}
+
+function numForm(el,u,gen){const ex=gen();let checked=false;
+ el.innerHTML=`<div>${ex.h}</div><div class="nf">${ex.f.map((f,i)=>`<label data-i="${i}">${f.l}${f.o?`<select id="nf${i}"><option value="">Elige…</option>${f.o.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="nf${i}" inputmode="decimal" placeholder="$0.00">`}</label>`).join('')}</div><div class="acts"><button class="btn" id="chk">Revisar</button><button class="btn ghost" id="sol">Ver solución</button><button class="btn ghost" id="nx">Otro ejercicio</button></div><div class="fb"></div>`;
+ el.querySelector('#chk').onclick=()=>{let ok=true;ex.f.forEach((f,i)=>{const lb=el.querySelector(`label[data-i="${i}"]`),v=el.querySelector('#nf'+i).value,good=f.o?v===f.v:(num(v)!=null&&Math.abs(num(v)-f.v)<=.06);lb.classList.toggle('ok',good);lb.classList.toggle('bad',!good);if(!good)ok=false});
+  if(!checked){checked=true;addP('u'+u,ok)}el.querySelector('.fb').innerHTML=ok?`<div class="res ok">¡Todo correcto!</div>`:`<div class="res bad">Hay casillas en rojo. Corrígelas o mira la solución.</div>`};
+ el.querySelector('#sol').onclick=()=>{if(!checked){checked=true;addP('u'+u,false)}el.querySelector('.fb').innerHTML=`<div class="res">Solución</div>${tbl(['Concepto','Respuesta'],ex.f.map(f=>[f.l,f.o?f.v:m2(f.v)]))}${ex.e||''}`};
+ el.querySelector('#nx').onclick=()=>numForm(el,u,gen)}
+
+function drill(el,u,g){const q=GEN[g]();askOne(el,q,ok=>addP('u'+u,ok),'Siguiente',()=>drill(el,u,g))}
+
+/* ---------- ejercicios numéricos ---------- */
+const EX={
+balance:()=>{for(;;){const L=[],add=(g,pool,n,a,b)=>shuf(pool).slice(0,n).forEach(x=>L.push([x,g,k(a,b)]));
+ add('AC',['Caja','Bancos','Clientes','Almacén','Deudores diversos','Documentos por cobrar','IVA acreditable','Pagos anticipados'],4,5,150);
+ add('ANC',['Terrenos','Edificios','Equipo de cómputo','Equipo de reparto','Mobiliario y equipo de oficina','Maquinaria y equipo'],2,40,600);
+ add('PCP',['Proveedores','Acreedores diversos','Documentos por pagar','IVA trasladado','Otros impuestos por pagar'],2,5,120);
+ add('PLP',['Acreedores hipotecarios','Acreedores bancarios LP'],1,50,300);
+ L.push(['Utilidad del ejercicio','CG',k(10,80)],['Reserva legal','CG',k(2,30)]);
+ const s=g=>L.filter(x=>g.includes(x[1])).reduce((a,x)=>a+x[2],0),cs=s(['AC','ANC'])-s(['PCP','PLP'])-s(['CG']);if(cs<50000)continue;L.push(['Capital social','CC',cs]);
+ return{h:`<p>Con estos saldos, calcula los totales del balance general.</p>${tbl(['Cuenta','Saldo'],shuf(L).map(x=>[x[0],m0(x[2])]))}`,f:[{l:'Activo circulante',v:s(['AC'])},{l:'Activo no circulante',v:s(['ANC'])},{l:'Total activo',v:s(['AC','ANC'])},{l:'Total pasivo',v:s(['PCP','PLP'])},{l:'Capital contribuido',v:s(['CC'])},{l:'Capital ganado',v:s(['CG'])},{l:'Total capital contable',v:s(['CC','CG'])}],e:`<p>Clasificación: ${L.map(x=>`${x[0]} → ${G[x[1]]}`).join(' · ')}.</p><p>Comprobación: activo ${m0(s(['AC','ANC']))} = pasivo ${m0(s(['PCP','PLP']))} + capital ${m0(s(['CC','CG']))}.</p>`}}},
+er:()=>{const v=k(150,1500),L=[['Ventas netas',v],['Ingresos por servicios',k(0,300)],['Productos financieros',k(1,50)],['Otros ingresos',k(1,40)],['Costo de ventas',R(v*pick([.4,.5,.6,.7]))],['Gastos de venta',k(10,200)],['Gastos de administración',k(10,200)],['Gastos financieros',k(1,40)],['Otros gastos',k(1,30)]];
+ const I=L.slice(0,4).reduce((a,x)=>a+x[1],0),E=L.slice(4).reduce((a,x)=>a+x[1],0),U=I-E,isr=U>0?R(U*.3):0,ptu=U>0?R(U*.1):0;
+ return{h:`<p>Calcula el resultado del ejercicio. Usa ISR 30% y PTU 10% sobre la utilidad antes de impuestos, como en clase. Si hay pérdida, escríbela con signo menos y pon 0 en ISR y PTU.</p>${tbl(['Cuenta','Saldo'],shuf(L).map(x=>[x[0],m0(x[1])]))}`,f:[{l:'Total ingresos',v:I},{l:'Total egresos',v:E},{l:'Utilidad antes de impuestos',v:U},{l:'ISR 30%',v:isr},{l:'PTU 10%',v:ptu},{l:'Utilidad (o pérdida) neta',v:R(U-isr-ptu)}],e:`<p>Ingresos: ventas netas, ingresos por servicios, productos financieros y otros ingresos. Egresos: costo de ventas, gastos de venta, de administración, financieros y otros gastos.</p>`}},
+t:()=>{const n=pick(['Bancos','Caja','Clientes','Almacén','Proveedores','Acreedores diversos','Ventas netas','Gastos de venta']),dd=nat(n)==='Deudora';let a=Array.from({length:ri(2,4)},()=>ri(2,60)*100),b=Array.from({length:ri(2,4)},()=>ri(2,60)*100);const sa=x=>x.reduce((p,c)=>p+c,0);
+ const z=Math.random()<.15;if(z)b=[sa(a)];else{if(sa(a)===sa(b))a[0]+=100;if((sa(a)>sa(b))!==dd)[a,b]=[b,a]}const sd=sa(a),sc=sa(b);
+ return{h:`<p>Esta es la cuenta T de <b>${n}</b>. Calcula sus movimientos y su saldo.</p>${T(n,a,b,0)}`,f:[{l:'Movimientos deudores (suma de cargos)',v:sd},{l:'Movimientos acreedores (suma de abonos)',v:sc},{l:'Saldo',v:Math.abs(sd-sc)},{l:'Tipo de saldo',v:sd>sc?'Saldo deudor':sc>sd?'Saldo acreedor':'Cuenta saldada',o:['Saldo deudor','Saldo acreedor','Cuenta saldada']}],e:T(n,a,b,1)+`<p>${sd===sc?'Cargos y abonos son iguales: cuenta saldada (doble raya).':`${n} tiene naturaleza ${nat(n).toLowerCase()}, por eso su saldo normal es ${dd?'deudor':'acreedor'}.`}</p>`}},
+mayor:()=>{const SAFE=[0,1,2,4,5,6,7,8,9,10,18,19].map(i=>OPS4[i]),b=k(200,800),c=k(10,30),al=k(100,300),ap=[['Bancos','D',b],['Caja','D',c],['Almacén','D',al],['Capital social','H',b+c+al]],ops=shuf(SAFE).slice(0,3).map(f=>f()),Lg=ledger([ap,...ops.map(o=>o.L)]),td=R(Lg.reduce((a,x)=>a+x.sd,0));
+ return{h:`<p>Pasa la apertura y las tres pólizas a esquemas de mayor y calcula el saldo final de cada cuenta. Al final, la balanza.</p>${A(ap,'Póliza de apertura')}${ops.map((o,i)=>A(o.L,`${i+1}. ${esc(o.t)}`)).join('')}`,f:[...Lg.flatMap(x=>[{l:`${x.n}: saldo final`,v:x.sd||x.sa},{l:`${x.n}: tipo`,v:stype(x),o:['Saldo deudor','Saldo acreedor','Cuenta saldada']}]),{l:'Balanza: suma de saldos deudores',v:td},{l:'Balanza: suma de saldos acreedores',v:td}],e:`<div>${Lg.map(x=>T(x.n,x.dl,x.hl,1)).join('')}</div>${balanza(Lg)}`}},
+des:()=>{const m=mo(),a=amt(m),v=ivaAmt(m,a);return m==='mas'?{h:`<p>Compramos un artículo por <b>${m0(a)} más IVA</b>. Calcula el IVA y el total.</p>`,f:[{l:'IVA (16%)',v:v.i},{l:'Total a pagar',v:v.t}],e:`<p>${m0(a)} × 0.16 = ${m2(v.i)}; total ${m2(v.t)}.</p>`}:{h:`<p>Pagamos <b>${m0(a)} IVA incluido</b>. Desglosa la base y el IVA.</p>`,f:[{l:'Base (sin IVA)',v:v.b},{l:'IVA',v:v.i}],e:`<p>${m0(a)} ÷ 1.16 = ${m2(v.b)}; IVA = ${m0(a)} − ${m2(v.b)} = ${m2(v.i)}.</p>`}}
+};
+
+const PR={
+1:[['clas','Clasifica la cuenta',el=>drill(el,1,'c1')],['cual','¿Qué cuenta uso?',el=>drill(el,1,'s1')],['bal','Balance rápido',el=>numForm(el,1,EX.balance)]],
+2:[['cual','¿Qué cuenta de resultados?',el=>drill(el,2,'s2')],['er','Estado de resultados',el=>numForm(el,2,EX.er)],['ie','¿Ingreso o egreso?',el=>drill(el,2,'ie')]],
+3:[['asi','Arma el asiento',el=>builder(el,3,OPS3,0)],['t','Cuenta T',el=>numForm(el,3,EX.t)],['cb','¿Cargo o abono?',el=>drill(el,3,'cb')]],
+4:[['asi','Asiento con IVA',el=>builder(el,4,OPS4,0)],['des','Calcula el IVA',el=>numForm(el,4,EX.des)],['iv','¿Qué cuenta de IVA?',el=>drill(el,4,'iv')]],
+5:[['pol','Póliza completa',el=>builder(el,5,OPS4.concat(OPS3),1)],['tp','¿Qué tipo de póliza?',el=>drill(el,5,'tp')],['nt','Naturaleza',el=>drill(el,5,'nt')]],
+6:[['may','Mayor y balanza',el=>numForm(el,6,EX.mayor)],['t','Cuenta T',el=>numForm(el,6,EX.t)],['ts','¿Qué saldo tiene?',el=>drill(el,6,'ts')]]
+};
+let pmode={};
+
+/* ---------- progreso ---------- */
+const prog=u=>{const q=S.q['u'+u]||0,c=CARDS[u],kn=c.filter((x,i)=>S.k[`u${u}-${i}`]).length,p=S.p['u'+u]||[0,0];return{q,kn,kt:c.length,p,pct:Math.round((q+kn/c.length*100+Math.min(100,p[0]*10))/3)}};
+
+/* ---------- vistas ---------- */
+function nav(cur){document.getElementById('nav').innerHTML=[1,2,3,4,5,6].map(u=>`<a href="#u${u}" class="${cur===u?'on':''}">U${u}</a>`).join('')+`<a href="#examen" class="${cur==='x'?'on':''}">Examen</a>`}
+
+function home(){nav(0);const all=[1,2,3,4,5,6].map(prog),avg=Math.round(all.reduce((a,x)=>a+x.pct,0)/6),weak=all.map((x,i)=>[x.pct,i+1]).sort((a,b)=>a[0]-b[0])[0];
+ app.innerHTML=`<section class="hero"><div class="wrap"><h1>Lenguaje contable</h1><p>Tu guía para el examen, armada con tus seis casos. Estudia unidad por unidad: repaso, tarjetas, práctica que se califica sola y quiz.</p><div class="meta"><div><div class="big">${avg}%</div><div class="lbl">avance general</div></div><div><div class="big">${all.reduce((a,x)=>a+x.p[0],0)}</div><div class="lbl">ejercicios correctos</div></div><a class="btn" href="#u${weak[1]}">Seguir con la Unidad ${weak[1]}</a></div></div></section>
+ <div class="wrap"><div class="grid">${UNITS.map((u,i)=>{const p=all[i];return `<a class="unit" href="#u${i+1}"><span class="num">Unidad ${i+1}</span><h3>${u.t}</h3><ul>${u.k.map(x=>`<li>${x}</li>`).join('')}</ul><div class="meter" aria-label="Avance ${p.pct}%"><i style="width:${p.pct}%"></i></div><div class="stats"><span>Quiz ${p.q}%</span><span>Tarjetas ${p.kn}/${p.kt}</span><span>Práctica ${p.p[0]}/${p.p[1]}</span></div></a>`}).join('')}
+ <a class="unit dark" href="#examen"><span class="num">Todas las unidades</span><h3>Examen mixto</h3><ul><li>24 preguntas de las 6 unidades</li><li>Resultado por unidad</li><li>Te dice qué repasar</li></ul><div class="meter"><i style="width:${S.q.x||0}%"></i></div><div class="stats"><span>Mejor resultado ${S.q.x||0}%</span></div></a></div>
+ <h2>Cómo estudiar con esta app</h2><div class="cols"><div><h3>1. Repaso</h3><p>Lee la teoría de la unidad y los errores que encontré en tus actividades.</p></div><div><h3>2. Tarjetas</h3><p>Toca la tarjeta para ver la respuesta y marca si ya te la sabes.</p></div><div><h3>3. Práctica</h3><p>Ejercicios nuevos cada vez: clasificar, armar asientos y pólizas, calcular IVA y resultados.</p></div><div><h3>4. Quiz</h3><p>10 preguntas. Busca sacar 90% o más en cada unidad antes del examen mixto.</p></div></div>
+ <div class="acts" style="margin-top:28px"><button class="btn ghost" id="reset">Borrar mi avance</button><span id="rmsg" class="note" style="align-self:center"></span></div></div>`;
+ let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Toca otra vez para confirmar';return}S={q:{},p:{},k:{}};save();home()}}
+
+function unit(u,tab){nav(u);const U=UNITS[u-1],p=prog(u),tabs=[['repaso','Repaso'],['tarjetas','Tarjetas'],['practica','Práctica'],['quiz','Quiz']];
+ app.innerHTML=`<section class="hero"><div class="wrap"><p class="lbl" style="margin:0 0 8px">Unidad ${u} · avance ${p.pct}%</p><h1>${U.t}</h1><p>${U.s}</p><nav class="tabs" aria-label="Secciones">${tabs.map(t=>`<a href="#u${u}-${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</a>`).join('')}</nav></div></section><div class="wrap" id="body"></div>`;
+ const B=document.getElementById('body');
+ if(tab==='repaso'){B.innerHTML=REP[u]()+`<div class="acts" style="margin-top:32px"><a class="btn" href="#u${u}-tarjetas">Siguiente: tarjetas</a><a class="btn ghost" href="#u${u}-practica">Ir a práctica</a></div>`}
+ else if(tab==='tarjetas')cards(B,u);
+ else if(tab==='practica'){const modes=PR[u];const cur=pmode[u]||modes[0][0];B.innerHTML=`<div class="chips">${modes.map(m=>`<button class="chip ${m[0]===cur?'on':''}" data-m="${m[0]}">${m[1]}</button>`).join('')}</div><div id="pa"></div><p class="note" style="margin-top:24px">Llevas ${p.p[0]} correctos de ${p.p[1]} en esta unidad. Cada ejercicio se genera con datos nuevos.</p>`;
+  const run=m=>{pmode[u]=m;B.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));modes.find(x=>x[0]===m)[2](B.querySelector('#pa'))};
+  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>run(b.dataset.m));run(cur)}
+ else{B.innerHTML='<div id="qz" style="margin-top:28px"></div>';runQuiz(B.querySelector('#qz'),quizFor(u,10),(sc,qs)=>{const pc=Math.round(sc/qs.length*100),best=Math.max(S.q['u'+u]||0,pc);S.q['u'+u]=best;save();return `<p class="note">Tu mejor resultado en esta unidad: ${best}%.</p>`})}}
+
+function cards(B,u){const all=CARDS[u].map((c,i)=>({c,id:`u${u}-${i}`}));let only=false,deck,i=0,back=false;
+ const build=()=>{deck=shuf(only?all.filter(x=>!S.k[x.id]):all);i=0;back=false;draw()};
+ const draw=()=>{const kn=all.filter(x=>S.k[x.id]).length;
+  if(!deck.length){B.innerHTML=`<div class="card" style="margin-top:28px"><p class="big">¡Listo!</p><p>Ya marcaste todas las tarjetas de esta unidad como sabidas.</p><div class="acts"><button class="btn" id="allc">Repasar todas</button><a class="btn ghost" href="#u${u}-quiz">Hacer el quiz</a></div></div>`;B.querySelector('#allc').onclick=()=>{only=false;build()};return}
+  const x=deck[i%deck.length];
+  B.innerHTML=`<div class="chips"><button class="chip ${!only?'on':''}" id="fa">Todas (${all.length})</button><button class="chip ${only?'on':''}" id="fn">Solo las que no sé (${all.length-kn})</button></div><div class="prog"><span>Tarjeta ${i%deck.length+1} de ${deck.length}</span><div class="meter"><i style="width:${kn/all.length*100}%"></i></div><span>${kn} sabidas</span></div>
+  <button class="fc ${back?'back':''}" id="fc">${back?`<span class="front" style="font-size:20px">${x.c[0]}</span><span class="ans">${x.c[1]}</span>`:`<span class="front">${x.c[0]}</span><span class="hint">Toca para ver la respuesta</span>`}</button>
+  <div class="acts"><button class="btn ghost" id="prev">Anterior</button><button class="btn ghost" id="no">Repasar otra vez</button><button class="btn" id="yes">Ya me la sé</button></div>`;
+  B.querySelector('#fa').onclick=()=>{only=false;build()};B.querySelector('#fn').onclick=()=>{only=true;build()};
+  B.querySelector('#fc').onclick=()=>{back=!back;draw()};
+  B.querySelector('#prev').onclick=()=>{i=(i-1+deck.length)%deck.length;back=false;draw()};
+  B.querySelector('#no').onclick=()=>{delete S.k[x.id];save();i++;back=false;draw()};
+  B.querySelector('#yes').onclick=()=>{S.k[x.id]=1;save();if(only){deck.splice(i%deck.length,1);if(deck.length)i=i%deck.length}else i++;back=false;draw()}};
+ B._key=e=>{if(e.target.closest('input,select'))return;if(e.key===' '||e.key==='Enter'){const f=B.querySelector('#fc');if(f&&document.activeElement!==f){e.preventDefault();f.click()}}else if(e.key==='ArrowRight')B.querySelector('#no')?.click();else if(e.key==='ArrowLeft')B.querySelector('#prev')?.click()};
+ build()}
+
+function exam(){nav('x');app.innerHTML=`<section class="hero"><div class="wrap"><p class="lbl" style="margin:0 0 8px">Todas las unidades</p><h1>Examen mixto</h1><p>24 preguntas: 4 de cada unidad, en desorden. Al final verás tu resultado por unidad y qué repasar.</p><div class="meta"><div><div class="big" id="clock">0:00</div><div class="lbl">tiempo</div></div><div><div class="big">${S.q.x||0}%</div><div class="lbl">mejor resultado</div></div></div></div></section><div class="wrap"><div id="qz" style="margin-top:28px"></div></div>`;
+ const t0=Date.now(),clk=document.getElementById('clock');clearInterval(window._ti);window._ti=setInterval(()=>{if(!document.body.contains(clk))return clearInterval(window._ti);const s=Math.floor((Date.now()-t0)/1000);clk.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000);
+ const qs=shuf([1,2,3,4,5,6].flatMap(u=>quizFor(u,4)));
+ runQuiz(document.getElementById('qz'),qs,(sc,qs,wrong)=>{clearInterval(window._ti);const pc=Math.round(sc/qs.length*100);S.q.x=Math.max(S.q.x||0,pc);save();
+  const by=[1,2,3,4,5,6].map(u=>{const n=qs.filter(q=>q.u===u).length,w=wrong.filter(q=>q.u===u).length;return[u,n-w,n]});const low=by.filter(x=>x[1]/x[2]<.75);
+  return `<p class="note">Tiempo: ${clk.textContent}</p>${by.map(x=>`<div style="margin:8px 0"><div class="stats"><span>Unidad ${x[0]} · ${UNITS[x[0]-1].t}</span><span>${x[1]}/${x[2]}</span></div><div class="meter"><i style="width:${x[1]/x[2]*100}%"></i></div></div>`).join('')}${low.length?`<p style="margin-top:14px">Repasa: ${low.map(x=>`<a href="#u${x[0]}-practica">Unidad ${x[0]}</a>`).join(', ')}.</p>`:'<p style="margin-top:14px">¡Vas muy bien en todas las unidades!</p>'}`})}
+
+let lastKey=null;
+function route(){const h=location.hash.slice(1),m=h.match(/^u([1-6])(?:-(repaso|tarjetas|practica|quiz))?$/);
+ if(lastKey)document.removeEventListener('keydown',lastKey);lastKey=null;clearInterval(window._ti);
+ if(m)unit(+m[1],m[2]||'repaso');else if(h==='examen')exam();else home();
+ const b=document.getElementById('body');if(b&&b._key){lastKey=b._key;document.addEventListener('keydown',lastKey)}
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>route());
+route();
+}
+</script>
+</body>
+</html>
