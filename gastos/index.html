@@ -463,6 +463,30 @@
     .todo-pig svg { width: 100%; display: block; overflow: visible; transform-origin: 50% 90%; }
     .todo-empty b { color: var(--text); font-size: 18px; }
 
+    /* Selector Personal / Trabajo */
+    .segmented {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 16px; padding: 4px;
+      background: var(--surface-2); border-radius: 18px;
+    }
+    .seg-btn {
+      min-height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; font-size: 15px; color: var(--muted); transition: background .25s, color .25s, transform .12s;
+    }
+    .seg-btn:active { transform: scale(.96); }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 3px 0 var(--line), var(--shadow); }
+    .seg-count {
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; font-size: 12px; line-height: 22px;
+      background: var(--line); color: var(--muted);
+    }
+    .seg-count[hidden] { display: none; }
+    .seg-btn.active .seg-count { background: var(--accent); color: #fff; }
+    /* Color de acento por lista: morado en Personal, azul en Trabajo */
+    #view-todo { --accent: var(--primary); --accent-d: var(--primary-dark); }
+    #view-todo[data-list="trabajo"] { --accent: #4F7BE8; --accent-d: #3459C2; }
+    #view-todo .todo-add-btn { background: var(--accent); box-shadow: 0 4px 0 var(--accent-d); transition: background .25s, box-shadow .25s; }
+    #view-todo .input:focus { border-color: var(--accent); }
+    #view-todo[data-list="trabajo"] .todo-item:not(.done) { box-shadow: inset 4px 0 0 #C9D4F5, 0 3px 0 var(--line); }
+
     /* Numerito en la pestaña */
     .tab { position: relative; }
     .tab-badge {
@@ -804,13 +828,14 @@ const DAYS_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
      limits:   { basicos: 1200, ... }            // límite semanal opcional
      payments: { 'AAAA-MM': [{ id, name, amount, due:'AAAA-MM-DD'|'', paid, paidAt }] },
      habits:   [{ id, name, goal:1-7, tree:índice de TREES, createdAt, checks:['AAAA-MM-DD', ...] }],
-     todos:    [{ id, text, done, createdAt, doneAt }],  // los hechos se borran 24 h después
-     prefs:    { includeFixed: true }                    // ¿sumar gastos fijos al total semanal?
+     todos:    [{ id, text, done, createdAt, doneAt, list:'personal'|'trabajo' }],  // los hechos se borran 24 h después
+     prefs:    { includeFixed: true,                     // ¿sumar gastos fijos al total semanal?
+                 todoList: 'personal' }                  // última lista de pendientes abierta
    }
    ================================================================= */
 
 function emptyData() {
-  return { version: 1, expenses: [], limits: {}, payments: {}, habits: [], todos: [], prefs: { includeFixed: true } };
+  return { version: 1, expenses: [], limits: {}, payments: {}, habits: [], todos: [], prefs: { includeFixed: true, todoList: 'personal' } };
 }
 
 /** Valida y normaliza datos (se usa al cargar y al importar respaldo). */
@@ -853,6 +878,7 @@ function normalizeData(raw) {
   }
   if (raw.prefs && typeof raw.prefs === 'object') {
     d.prefs.includeFixed = raw.prefs.includeFixed !== false;
+    d.prefs.todoList = raw.prefs.todoList === 'trabajo' ? 'trabajo' : 'personal';
   }
   if (Array.isArray(raw.todos)) {
     d.todos = raw.todos
@@ -863,6 +889,7 @@ function normalizeData(raw) {
         done: !!t.done,
         createdAt: +t.createdAt || Date.now(),
         doneAt: t.done ? (+t.doneAt || Date.now()) : 0,
+        list: t.list === 'trabajo' ? 'trabajo' : 'personal', // los pendientes viejos pasan a Personal
       }));
   }
   if (Array.isArray(raw.habits)) {
@@ -2092,6 +2119,22 @@ function updateTodoBadge() {
   badge.hidden = n === 0;
 }
 
+/** Las dos listas de pendientes. Para agregar otra, suma un elemento aquí (y su color en CSS). */
+const TODO_LISTS = {
+  personal: { name: 'Personal', icon: '🏠', placeholder: 'Agregar a Personal…', done: '¡Todo listo! 🎉', doneSub: 'Terminaste todos tus pendientes personales.', other: 'trabajo' },
+  trabajo:  { name: 'Trabajo',  icon: '💼', placeholder: 'Agregar a Trabajo…', done: '¡Jornada lista! 💼', doneSub: 'Terminaste todos tus pendientes de trabajo.', other: 'personal' },
+};
+const currentTodoList = () => data.prefs.todoList;
+
+/** Cambia entre Personal y Trabajo (y recuerda la elección). */
+function switchTodoList(list) {
+  if (!TODO_LISTS[list] || list === currentTodoList()) return;
+  data.prefs.todoList = list;
+  saveData();
+  renderTodos();
+  flash($('#todo-list'), 'todo-in', 600);
+}
+
 /**
  * Dibuja la pantalla. La parte de arriba (título y campo para escribir) se crea una sola vez
  * para que el teclado no se cierre al agregar varios pendientes seguidos.
@@ -2105,6 +2148,12 @@ function renderTodos() {
         <button class="icon-btn" data-act="settings" aria-label="Ajustes">${ICONS.gear}</button>
       </div>
       <h1 class="big-title">Pendientes</h1>
+      <div class="segmented" id="todo-seg" role="tablist" aria-label="Lista">
+        ${Object.entries(TODO_LISTS).map(([id, l]) => `
+          <button class="seg-btn" role="tab" data-todo-list="${id}">
+            <span>${l.icon} ${l.name}</span><b class="seg-count num" id="seg-count-${id}"></b>
+          </button>`).join('')}
+      </div>
       <form id="todo-form" class="todo-add" autocomplete="off">
         <input class="input" id="todo-input" maxlength="120" placeholder="Agregar pendiente…" enterkeyhint="done" aria-label="Nuevo pendiente">
         <button class="todo-add-btn" type="submit" aria-label="Agregar">${ICONS.plus}</button>
@@ -2115,7 +2164,7 @@ function renderTodos() {
       const input = $('#todo-input');
       const text = input.value.trim();
       if (!text) return input.focus();
-      const todo = { id: uid(), text, done: false, createdAt: Date.now(), doneAt: 0 };
+      const todo = { id: uid(), text, done: false, createdAt: Date.now(), doneAt: 0, list: currentTodoList() };
       data.todos.unshift(todo);
       saveData();
       input.value = '';
@@ -2126,8 +2175,25 @@ function renderTodos() {
   }
 
   updateTodoBadge();
-  const pending = data.todos.filter(t => !t.done);
-  const done = data.todos.filter(t => t.done).sort((a, b) => b.doneAt - a.doneAt);
+  const listId = currentTodoList();
+  const L = TODO_LISTS[listId];
+  view.dataset.list = listId; // cambia el color de acento (morado / azul)
+
+  // Selector: botón activo y cuántos faltan en cada lista
+  for (const id of Object.keys(TODO_LISTS)) {
+    const btn = view.querySelector(`[data-todo-list="${id}"]`);
+    btn.classList.toggle('active', id === listId);
+    btn.setAttribute('aria-selected', id === listId);
+    const n = data.todos.filter(t => t.list === id && !t.done).length;
+    const count = $('#seg-count-' + id);
+    count.textContent = n;
+    count.hidden = n === 0;
+  }
+  $('#todo-input').placeholder = L.placeholder;
+
+  const mine = data.todos.filter(t => t.list === listId);
+  const pending = mine.filter(t => !t.done);
+  const done = mine.filter(t => t.done).sort((a, b) => b.doneAt - a.doneAt);
 
   const item = t => `
     <div class="todo-item ${t.done ? 'done' : ''}" data-todo="${t.id}">
@@ -2144,7 +2210,7 @@ function renderTodos() {
     : `
       <div class="empty todo-empty" id="todo-empty">
         <div class="todo-pig">${pigSVG()}</div>
-        ${done.length ? '<b>¡Todo listo! 🎉</b><br>Terminaste todos tus pendientes.' : 'Aún no tienes pendientes.<br>Escribe arriba lo que tengas que hacer.'}
+        ${done.length ? `<b>${L.done}</b><br>${L.doneSub}` : `Aún no tienes pendientes de ${L.name.toLowerCase()}.<br>Escribe arriba lo que tengas que hacer.`}
       </div>`}
     ${done.length ? `
       <h2 class="h2">Hechos <span class="label">· se borran en 24 h</span></h2>
@@ -2156,7 +2222,7 @@ function renderTodos() {
 function toggleTodo(id) {
   const t = data.todos.find(x => x.id === id);
   if (!t) return;
-  const wasLastPending = !t.done && data.todos.filter(x => !x.done).length === 1;
+  const wasLastPending = !t.done && data.todos.filter(x => x.list === t.list && !x.done).length === 1;
   t.done = !t.done;
   t.doneAt = t.done ? Date.now() : 0;
   saveData();
@@ -2193,10 +2259,23 @@ function openTodoForm(todo) {
       </label>
       <div class="error" id="f-error"></div>
       <button class="btn primary" type="submit">Guardar cambios</button>
+      <button class="btn soft" type="button" id="f-move" style="margin-top:10px">
+        Mover a ${TODO_LISTS[TODO_LISTS[todo.list].other].icon} ${TODO_LISTS[TODO_LISTS[todo.list].other].name}
+      </button>
       <button class="btn danger-soft" type="button" id="f-delete" style="margin-top:8px">${ICONS.trash} Eliminar pendiente</button>
     </form>
   `);
   const form = $('#todo-edit');
+  // Mover a la otra lista (guarda también el texto si lo cambiaste)
+  $('#f-move').addEventListener('click', () => {
+    const text = form.elements.text.value.trim();
+    if (text) todo.text = text;
+    todo.list = TODO_LISTS[todo.list].other;
+    saveData();
+    closeSheet();
+    renderTodos();
+    toast(`Movido a ${TODO_LISTS[todo.list].name}`);
+  });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     const text = form.elements.text.value.trim();
@@ -2253,7 +2332,7 @@ function openSettings() {
       <button class="btn soft" data-act="import">${ICONS.up} Importar respaldo</button>
       <button class="btn danger-soft" data-act="wipe">${ICONS.trash} Borrar todos los datos</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.10</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Mis Gastos · v1.11</p>
   `);
 }
 
@@ -2410,7 +2489,7 @@ function switchTab(tab) {
 
 /** Un solo "escuchador" de clics para toda la app (delegación de eventos). */
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay],[data-habit-day],[data-edit-habit],[data-suggest],[data-forest],[data-toggle-todo],[data-edit-todo]');
+  const t = ev.target.closest('[data-tab],[data-act],[data-add-cat],[data-edit-expense],[data-del-expense],[data-week-cat],[data-toggle-pay],[data-edit-pay],[data-habit-day],[data-edit-habit],[data-suggest],[data-forest],[data-toggle-todo],[data-edit-todo],[data-todo-list]');
   if (!t) return;
   const d = t.dataset;
 
@@ -2441,6 +2520,7 @@ document.addEventListener('click', ev => {
   if (d.suggest) { const [name, goal] = d.suggest.split('|'); return createHabit(name, Number(goal)); }
   if (d.forest) return toast(d.forest);
   if (d.toggleTodo) return toggleTodo(d.toggleTodo);
+  if (d.todoList) return switchTodoList(d.todoList);
   if (d.editTodo) { const t = data.todos.find(x => x.id === d.editTodo); return t && openTodoForm(t); }
   if (d.editPay) {
     const p = (data.payments[currentMonthKey()] || []).find(x => x.id === d.editPay);
