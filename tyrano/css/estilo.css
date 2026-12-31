@@ -155,3 +155,7 @@ dialog h2{font-size:28px}dialog p{color:var(--tenue);margin-top:6px}dialog .camp
 @media(max-width:480px){.opc{display:none!important}.zonas button{padding:11px 9px}.nums button{min-height:46px}.res .acc button{flex:1 1 auto;padding-inline:8px}.caja{padding:16px}#demo b{display:none}#demo>div{justify-content:space-between;gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .dias button:focus-visible{outline-offset:-3px}
+.con-foto .hero-img{background:#0d0c0c}.con-foto .hero-img img{animation:acerca 1.8s cubic-bezier(.2,.8,.2,1) both}
+.carta>.ancho{position:relative}.plato-carta{position:absolute;right:clamp(16px,4vw,48px);top:-10px;width:clamp(120px,24vw,230px)}
+.platos article:has(img){border-top:0;padding-top:0}
+@keyframes acerca{from{opacity:.2;transform:scale(1.05)}}

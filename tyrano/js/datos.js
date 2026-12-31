@@ -44,10 +44,10 @@ const MENU_DEMO = [
   ['entradas', 'Supplì mac & cheese', 'Tres piezas crujientes, rellenas de pasta y queso.', 215],
   ['entradas', 'Taco Tyrano', 'Dos piezas. La entrada que lleva el nombre de la casa.', 170],
   ['entradas', 'Ensalada de betabel', 'Betabel rostizado, queso de cabra, nuez y vinagreta de naranja.', 220],
-  ['entradas', 'Burrata con jitomate', 'Jitomates de temporada, albahaca y aceite de oliva.', 265, 1],
+  ['entradas', 'Caprese con pan tostado', 'Jitomates de temporada, mozzarella fresca y albahaca.', 265, 1],
   ['entradas', 'Carpaccio de res', 'Arúgula, alcaparras y parmesano en lascas.', 255],
-  ['pastas', 'Spaghetti al pomodoro', 'Salsa de jitomate a fuego lento, albahaca y parmesano.', 235, 1],
-  ['pastas', 'Cacio e pepe', 'Tonnarelli, pecorino romano y pimienta negra recién molida.', 255],
+  ['pastas', 'Spaghetti al pomodoro', 'Salsa de jitomate a fuego lento, albahaca y parmesano.', 235],
+  ['pastas', 'Carbonara', 'Tonnarelli, guanciale, yema y pecorino romano.', 275, 1],
   ['pastas', 'Rigatoni a la vodka', 'Crema de jitomate, vodka y un toque de peperoncino.', 265],
   ['pastas', 'Tagliatelle al ragù', 'Ragù de res y cerdo cocido seis horas.', 295],
   ['pastas', 'Linguine con camarón', 'Camarón, ajo, vino blanco y limón amarillo.', 325],
@@ -72,5 +72,9 @@ const MENU_DEMO = [
 const NOMBRES = ['Mariana Orozco', 'Diego Navarro', 'Fernanda Ruvalcaba', 'Alejandro Íñiguez', 'Sofía Camarena', 'Luis Gallardo', 'Valeria Padilla', 'Rodrigo Aceves', 'Ximena Covarrubias', 'Andrés Villaseñor', 'Paola Barragán', 'Jorge Plascencia', 'Daniela Sahagún', 'Emilio Preciado', 'Regina Arreola', 'Héctor Zepeda', 'Natalia Dueñas', 'Iván Partida', 'Camila Ochoa', 'Ricardo Anguiano', 'Lucía Topete', 'Sebastián Cárdenas', 'Ana Paula Vidrio', 'Miguel Curiel', 'Renata Godínez', 'Óscar Lomelí', 'Karla Michel', 'Pablo Verduzco', 'Jimena Robles', 'Arturo Santana', 'Mónica Limón', 'Gerardo Tejeda', 'Isabel Montaño', 'Santiago Corona', 'Adriana Uribe', 'Tomás Rentería', 'Claudia Flores', 'Mauricio Hermosillo', 'Elena Vizcaíno', 'Raúl Casillas'];
 const NOTAS = ['Alergia a la nuez', 'Mesa tranquila, por favor', 'Una silla para bebé', 'Llevamos pastel', 'Dos personas vegetarianas', 'Persona en silla de ruedas', 'Cerca de la ventana si se puede', 'Llegamos directo del trabajo'];
 
-/* Fotos. Si una falta, la vista usa la ilustración o se queda en texto. */
-const FOTOS = { hero: '', salon: '', platos: {} };
+/* Fotos de Unsplash, solo de muestra: reemplazar por las del restaurante. Si una falta, se usa la ilustración o solo texto.
+   La llave es el nombre del platillo. `salon` queda vacío a propósito hasta tener una foto real del lugar. */
+const FOTOS = {
+  hero: 'img/hero.jpg', heroAlt: 'Tagliatelle al ragù con parmesano rallado en un plato oscuro', salon: '',
+  platos: { 'Caprese con pan tostado': 'img/caprese.jpg', 'Carbonara': 'img/carbonara.jpg', 'Margherita': 'img/margherita.jpg', 'Tiramisú': 'img/tiramisu.jpg' },
+};

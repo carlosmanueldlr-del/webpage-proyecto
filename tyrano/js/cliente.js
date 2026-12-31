@@ -19,7 +19,7 @@ function vistaInicio() {
   const destacados = S.menu.filter(m => m.destacado && !m.agotado).slice(0, 4);
   return `
   <section class="hero ${FOTOS.hero ? 'con-foto' : ''}">
-    <div class="hero-img">${FOTOS.hero ? `<img src="${FOTOS.hero}" alt="Plato de pasta servido en la mesa">` : '<img class="plato" src="img/plato.svg" alt="Ilustración de un plato de spaghetti con jitomate y albahaca">'}</div>
+    <div class="hero-img">${FOTOS.hero ? `<img src="${FOTOS.hero}" alt="${FOTOS.heroAlt}">` : '<img class="plato" src="img/plato.svg" alt="Ilustración de un plato de spaghetti con jitomate y albahaca">'}</div>
     <div class="hero-txt">
       <h1>Pasta, vino y una mesa en la Americana</h1>
       <p>Cocina italiana en Pedro Moreno 1212. Elige tu hora, tu zona y listo: tu mesa queda confirmada al momento.</p>
@@ -72,6 +72,7 @@ function mesasProximas() {
 /* ---------- menú ---------- */
 function vistaMenu() {
   return `<section class="carta"><div class="ancho">
+    <img class="plato-carta" src="img/plato.svg" alt="">
     <img class="olivo" src="img/olivo.svg" alt="">
     <h1>Menú</h1>
     <p class="nota">Precios en pesos mexicanos. Platillos y precios de muestra.</p>

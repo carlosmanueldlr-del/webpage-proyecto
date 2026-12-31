@@ -14,3 +14,5 @@ Rutas: `#inicio`, `#menu`, `#reservar`, `#panel`, `#carta`, `#resumen`.
 Con dos ventanas del mismo navegador abiertas (cliente y equipo), los cambios se ven en ambas; para eso conviene servir la carpeta, por ejemplo con `npx serve tyrano`.
 
 Son de muestra los cupos por zona, la duración de mesa, la última reserva, las reservas y casi todo el menú.
+
+Fotos de Unsplash (licencia Unsplash), de muestra. Tipografías: Bodoni Moda e Instrument Sans (OFL).

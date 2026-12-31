@@ -1,5 +1,5 @@
 /* Estado local y motor de reservas. Sin backend: se guarda en localStorage. */
-const LLAVE = 'tyrano-demo-1';
+const LLAVE = 'tyrano-demo-2';
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 

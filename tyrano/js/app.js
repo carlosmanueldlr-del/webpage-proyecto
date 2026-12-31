@@ -20,7 +20,7 @@ function marco() {
   $('cabeza').innerHTML = `<div class="ancho"><a class="logo" href="#${eq ? 'panel' : 'inicio'}">Tyrano</a><nav aria-label="Principal">${eq
     ? `<a href="#panel" ${en('panel')}>Reservas</a><a href="#carta" ${en('carta')}>Menú</a><a href="#resumen" ${en('resumen')}>Resumen</a>`
     : `<a href="#menu" ${en('menu')}>Menú</a><a class="opc" href="#ubicacion">Ubicación</a><a class="btn chico" href="#reservar" ${en('reservar')}>Reservar</a>`}</nav></div>`;
-  $('pie').innerHTML = eq ? '' : `<div class="ancho"><span class="logo">Tyrano</span><p>${RESTAURANTE.direccion}<br><a href="tel:${RESTAURANTE.telLink}">${RESTAURANTE.tel}</a></p><p>Demo de Notable Labs. Las reservas, el menú y los precios son de muestra y se guardan solo en este navegador.</p></div>`;
+  $('pie').innerHTML = eq ? '' : `<div class="ancho"><span class="logo">Tyrano</span><p>${RESTAURANTE.direccion}<br><a href="tel:${RESTAURANTE.telLink}">${RESTAURANTE.tel}</a></p><p>Demo de Notable Labs. Las fotos, las reservas, el menú y los precios son de muestra y se guardan solo en este navegador.</p></div>`;
 }
 function ruta(arriba = true) {
   let h = location.hash.slice(1), ancla = '';
